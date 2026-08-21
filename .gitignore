@@ -89,5 +89,11 @@ installer/tools/nssm.zip
 installer/tools/nssm-2.24/
 installer/Cornerstone-test-minimal.iss
 
+# 知识库产物（原始手册 / 转换 MD / 大图 / 图录）；保留 README、脚本与 requirements
+BaoClaw/knowledge/raw/
+BaoClaw/knowledge/markdown/
+BaoClaw/knowledge/figures/
+BaoClaw/knowledge/catalogs/
+
 # 原始 C# 客户端：不纳入版本库（本地保留）
 Cornerstone_RemoteControlClient/

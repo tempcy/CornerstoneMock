@@ -97,8 +97,6 @@ read_when:
 
 ## 知识库（MarkItDown）
 
-- 工具：`markitdown==0.1.6`（Python 3.14 全局环境已装；文档类依赖已补）
-- 目录：`knowledge/raw/` → `py -3.14 knowledge/convert_docs.py` → `knowledge/markdown/`
+- 仓库只保存工作流：`knowledge/README.md`、`convert_docs.py`、`extract_figures_by_chapter.py`、`requirements-markitdown.txt`
+- 本机产物（不上库）：`raw/` → `py -3.14 knowledge/convert_docs.py` → `markdown/`；大图走 `extract_figures_by_chapter.py` → `figures/` + `catalogs/`
 - CLI：`py -3.14 -m markitdown file.pdf -o knowledge/markdown/file.md`
-- 大图：`knowledge/extract_figures_by_chapter.py` → `figures/<手册名>/<章>/` + `catalogs/`（CS844 约 186 页；索引 `catalogs/INDEX.md`）
-- 说明：`knowledge/README.md`；依赖清单：`knowledge/requirements-markitdown.txt`
