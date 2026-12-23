@@ -8,7 +8,7 @@ from collections import deque
 from dataclasses import dataclass, field
 from typing import Any, Deque, Dict, List, Optional
 
-from .bridge_logging import get_logger
+from .bridge_logging import get_logger, log_rq
 from .compac_protocol import (
     ACK,
     ENQ,
@@ -17,6 +17,7 @@ from .compac_protocol import (
     CompacRecvBuffer,
     CompacSampleFields,
     CompacStatusMessage,
+    build_framed_telegram,
     build_sample_telegram,
     build_status_request,
     build_status_response,
@@ -103,6 +104,9 @@ class CompacSerialService:
             verify_bct_cks=self.config.verify_bct_cks,
         )
         self._queue: Deque[PendingCompacSample] = deque(maxlen=max(1, self.config.queue_max))
+        self._echo: Dict[str, PendingCompacSample] = {}
+        self._echo_order: Deque[str] = deque()
+        self._echo_max = max(8, int(self.config.queue_max) * 2)
         self._state = CompacServiceState()
         self._port: Optional[SerialPortBase] = None
         self._reader_task: Optional[asyncio.Task[None]] = None
@@ -165,7 +169,32 @@ class CompacSerialService:
             sample_type=(sample_type or "")[:20],
         )
         self._queue.append(entry)
+        self.remember_echo(entry)
         return entry
+
+    def remember_echo(self, entry: PendingCompacSample) -> None:
+        key = (entry.sample_id or "").strip()
+        if not key:
+            return
+        if key not in self._echo:
+            self._echo_order.append(key)
+        self._echo[key] = entry
+        while len(self._echo_order) > self._echo_max:
+            old = self._echo_order.popleft()
+            if old != key:
+                self._echo.pop(old, None)
+
+    def lookup_echo(self, sample_id: str) -> Optional[PendingCompacSample]:
+        key = (sample_id or "").strip()
+        if not key:
+            return None
+        hit = self._echo.get(key)
+        if hit is not None:
+            return hit
+        for item in self._echo.values():
+            if (item.sample_id or "").strip() == key:
+                return item
+        return None
 
     def apply_config(self, cfg: CompacSerialConfig) -> None:
         self.config = cfg
@@ -175,6 +204,7 @@ class CompacSerialService:
             self._queue.popleft()
         new_deque: Deque[PendingCompacSample] = deque(self._queue, maxlen=max(1, cfg.queue_max))
         self._queue = new_deque
+        self._echo_max = max(8, int(cfg.queue_max) * 2)
 
     async def set_listen_enabled(self, enabled: bool) -> tuple[bool, str]:
         self.config.listen_enabled = bool(enabled)
@@ -227,6 +257,7 @@ class CompacSerialService:
             if self._port is not None:
                 self._port.close()
                 self._port = None
+                _log.info("COMPAC serial closed: %s", self.config.port)
             self._state.port_open = False
             self._state.listen_active = False
 
@@ -283,7 +314,11 @@ class CompacSerialService:
                 frame, ctrl=self.ctrl, verify_bct_cks=self.config.verify_bct_cks
             )
             if fields is None:
-                _log.warning("COMPAC bad telegram rx: %s", perr)
+                _log.warning(
+                    "COMPAC bad telegram rx: %s%s",
+                    perr,
+                    " (NAK sent)" if self.config.listen_enabled else "",
+                )
                 if self.config.listen_enabled:
                     await self._write(bytes([NAK]))
                 continue
@@ -291,10 +326,13 @@ class CompacSerialService:
                 await self._write(bytes([ACK]))
             self._state.last_received_sample = fields
             self._state.telegrams_received += 1
+            self.enqueue_sample(fields.sample_id, fields.sample_type, source="serial")
             _log.info(
-                "COMPAC sample rx id=%r type=%r",
+                "COMPAC sample rx id=%r type=%r (queued %d/%d)",
                 fields.sample_id,
                 fields.sample_type,
+                len(self._queue),
+                self.config.queue_max,
             )
 
         for line in dr.status_lines:
@@ -321,7 +359,7 @@ class CompacSerialService:
         chars, err = self._status_reply_payload()
         resp = build_status_response(chars, err, ctrl=self.ctrl)
         await self._write(resp)
-        _log.info("COMPAC A REQUEST replied status=%r error=%s", chars, err)
+        log_rq(_log, "AREQUEST", "COMPAC A REQUEST replied status=%r error=%s", chars, err)
 
     async def _write(self, data: bytes) -> None:
         if self._port is None or not self._port.is_open():
@@ -377,9 +415,20 @@ class CompacSerialService:
         hs_ok, hs_err = await self._send_with_handshake(telegram)
         if not hs_ok:
             self._state.last_error = hs_err
+            _log.warning("COMPAC sample tx id=%r type=%r failed: %s", sample_id, sample_type, hs_err)
             return {"ok": False, "error": hs_err}
         self._state.telegrams_sent += 1
         self._state.last_error = ""
+        _log.info("COMPAC sample tx id=%r type=%r", sample_id, sample_type)
+        self.remember_echo(
+            PendingCompacSample(
+                entry_id="",
+                received_at=time.time(),
+                source="send",
+                sample_id=(sample_id or "")[:15],
+                sample_type=(sample_type or "")[:20],
+            )
+        )
         return {
             "ok": True,
             "error": "",
@@ -387,6 +436,39 @@ class CompacSerialService:
             "sampleType": sample_type,
             "telegramHex": telegram.hex(),
         }
+
+    async def send_result_payload(
+        self,
+        data: bytes,
+        *,
+        handshake: bool = True,
+        include_frame: bool = True,
+        include_bct_cks: bool = True,
+    ) -> Dict[str, Any]:
+        if not self.config.enabled:
+            return {"ok": False, "error": "COMPAC 未启用"}
+        ok, err = await self.open_port()
+        if not ok:
+            return {"ok": False, "error": err}
+        payload = data
+        if include_frame:
+            payload = build_framed_telegram(
+                data, ctrl=self.ctrl, include_bct_cks=include_bct_cks
+            )
+        if handshake:
+            hs_ok, hs_err = await self._send_with_handshake(payload)
+            if not hs_ok:
+                self._state.last_error = hs_err
+                return {"ok": False, "error": hs_err}
+        else:
+            try:
+                await self._write(payload)
+            except Exception as e:
+                self._state.last_error = str(e)
+                return {"ok": False, "error": str(e)}
+        self._state.telegrams_sent += 1
+        self._state.last_error = ""
+        return {"ok": True, "error": "", "telegramHex": payload.hex()}
 
     async def query_status(self) -> Dict[str, Any]:
         if not self.config.enabled:
@@ -405,7 +487,15 @@ class CompacSerialService:
                 msg = await asyncio.wait_for(fut, timeout=timeout_s)
             except asyncio.TimeoutError:
                 self._state.last_error = "状态查询超时"
+                log_rq(_log, "STATUS", "COMPAC status query timeout")
                 return {"ok": False, "error": "状态查询超时"}
+            log_rq(
+                _log,
+                "STATUS",
+                "COMPAC status query status=%r error=%s",
+                msg.status_chars,
+                msg.error_code,
+            )
             return {
                 "ok": True,
                 "error": "",

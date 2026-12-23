@@ -19,6 +19,8 @@ from .paths import (
     new_default_bridge_config_path,
 )
 from .protocol import _normalize_encoding
+from .result_tcp_sender import CONFIG_PREFIX as _RESULT_TCP_PREFIX
+from .result_tcp_sender import TcpResultConfig
 
 _BRIDGE_PKG_DIR = Path(__file__).resolve().parents[2]
 
@@ -86,6 +88,30 @@ _BRIDGE_ALLOWED_KEYS = frozenset(
         "compac_reply_a_request",
         "compac_reply_status_chars",
         "compac_reply_status_error",
+        "compac_result_enabled",
+        "compac_result_listen_host",
+        "compac_result_listen_port",
+        "compac_result_serial_mode",
+        "compac_result_port",
+        "compac_result_baud_rate",
+        "compac_result_data_bits",
+        "compac_result_parity",
+        "compac_result_stop_bits",
+        "compac_result_handshake",
+        "compac_result_timeout_seconds",
+        "compac_result_retry_count",
+        "compac_result_include_frame",
+        "compac_result_include_bct_cks",
+        "compac_result_verify_length",
+        "compac_result_expected_length",
+        "compac_result_preset",
+        "compac_result_format_kind",
+        "compac_result_format",
+        "compac_result_field_map",
+        "compac_result_both_mode",
+        "compac_result_verify_format",
+        "compac_result_target",
+        *TcpResultConfig.config_keys(),
     }
 )
 
@@ -279,22 +305,56 @@ def load_bridge_config_defaults(config_path: Path) -> Dict[str, Any]:
             "compac_retry_count",
             "compac_queue_max",
             "compac_reply_status_error",
+            "compac_result_listen_port",
+            "compac_result_baud_rate",
+            "compac_result_data_bits",
+            "compac_result_stop_bits",
+            "compac_result_retry_count",
+            "compac_result_expected_length",
         ):
             out[k] = int(v)
             continue
-        if k in ("compac_timeout_seconds", "compac_recv_idle_clear_seconds"):
+        if k in (
+            "compac_timeout_seconds",
+            "compac_recv_idle_clear_seconds",
+            "compac_result_timeout_seconds",
+        ):
             out[k] = float(v)
             continue
-        if k in ("compac_enabled", "compac_listen_enabled", "compac_verify_bct_cks", "compac_reply_a_request"):
+        if k in (
+            "compac_enabled",
+            "compac_listen_enabled",
+            "compac_verify_bct_cks",
+            "compac_reply_a_request",
+            "compac_result_enabled",
+            "compac_result_handshake",
+            "compac_result_include_frame",
+            "compac_result_include_bct_cks",
+            "compac_result_verify_length",
+            "compac_result_verify_format",
+        ):
             out[k] = bool(v)
             continue
         if k in (
             "compac_port",
             "compac_parity",
             "compac_reply_status_chars",
+            "compac_result_listen_host",
+            "compac_result_serial_mode",
+            "compac_result_port",
+            "compac_result_parity",
+            "compac_result_preset",
+            "compac_result_format_kind",
+            "compac_result_format",
+            "compac_result_field_map",
+            "compac_result_both_mode",
+            "compac_result_target",
         ):
             if v is not None and str(v).strip() != "":
                 out[k] = str(v).strip()
+            continue
+        if k.startswith(_RESULT_TCP_PREFIX):
+            out[k] = TcpResultConfig.coerce_option(k, v)
             continue
         if k == "async_message_interval":
             out[k] = float(v)

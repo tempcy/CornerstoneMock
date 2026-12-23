@@ -1031,6 +1031,32 @@ async def handle_bridge_http(
             )
             return
 
+        if method == "POST" and path == "/api/compac/result":
+            try:
+                obj = json.loads(body.decode("utf-8", errors="replace") or "{}")
+            except json.JSONDecodeError:
+                await _http_send(
+                    writer,
+                    400,
+                    json.dumps({"ok": False, "error": "无效 JSON"}, ensure_ascii=False).encode("utf-8"),
+                    "application/json; charset=utf-8",
+                )
+                return
+            xml_text = ""
+            if isinstance(obj, dict):
+                xml_text = str(obj.get("xml") or obj.get("xmlText") or "")
+            if not xml_text.strip():
+                xml_text = body.decode("utf-8", errors="replace")
+            _log.info("COMPAC result manual submit by %s (%d chars)", req_peer, len(xml_text))
+            data = await hub.compac_handle_result_xml(xml_text)
+            await _http_send(
+                writer,
+                200,
+                json.dumps(data, ensure_ascii=False).encode("utf-8"),
+                "application/json; charset=utf-8",
+            )
+            return
+
         if method == "POST" and path == "/api/queue/send":
             try:
                 obj = json.loads(body.decode("utf-8", errors="replace") or "{}")

@@ -109,3 +109,83 @@ compac_reply_a_request = false
 compac_reply_status_chars = "1000000000"
 # 答复 STATUS 时使用的默认错误码 0–99
 compac_reply_status_error = 0
+
+# ========== COMPAC 结果转发（仪器 TCP XML → 串口 / TCP） ==========
+# 是否启用结果转发（监听仪器传送的 SampleSet XML）
+compac_result_enabled = false
+# 转发目标（二选一）：compac 经 COMPAC 串口发送；tcp 经 TCP 发送（见下方 result_tcp_*）
+# 两种目标共用结果监听地址/端口、格式预设、自定义格式、字段映射与格式/长度校验
+compac_result_target = "compac"
+# 结果 TCP 监听地址与端口（仪器作为 Client 连接；默认 18080）
+compac_result_listen_host = "0.0.0.0"
+compac_result_listen_port = 18080
+# 结果串口：shared 与指令共用 COMPAC 串口；dedicated 使用独立串口
+compac_result_serial_mode = "shared"
+compac_result_port = "COM4"
+compac_result_baud_rate = 9600
+compac_result_data_bits = 8
+compac_result_parity = "N"
+compac_result_stop_bits = 1
+# 发送结果时是否走 ENQ/ACK 握手
+compac_result_handshake = true
+compac_result_timeout_seconds = 5.0
+compac_result_retry_count = 5
+# 是否加 STX/ETX 帧；是否包含 BCT/CKS
+compac_result_include_frame = true
+compac_result_include_bct_cks = true
+# 是否校验 DATA 长度（expected_length=0 时不校验）
+compac_result_verify_length = false
+compac_result_expected_length = 0
+# 预设：protocol_on / protocol_cs / protocol_onh / compac_csv
+compac_result_preset = "protocol_on"
+# 自定义格式类型：regex 或 template；留空 format 则使用预设
+compac_result_format_kind = "regex"
+compac_result_format = ""
+# 字段映射 JSON，例如 {"Channel":"Method"}；留空使用默认映射
+compac_result_field_map = ""
+# 均值/单点发送方式：
+#   average     均值与单点并存时发均值
+#   replicates  均值与单点并存时逐条发单点（含排除状态）
+#   smart_split 智能拆单点：只逐条发包括状态的单点（超过 2 个取最后 2 个）；只有一个包括单点（或只有均值）时复制成两条，供 LIMS 取两点平均
+compac_result_both_mode = "average"
+# 生成后是否用格式正则校验
+compac_result_verify_format = true
+
+# ========== TCP 结果转发（compac_result_target = "tcp" 时生效） ==========
+# 接收方（LIMS / 上位机）地址与端口，Bridge 作为 Client 主动连接
+result_tcp_host = "127.0.0.1"
+result_tcp_port = 9100
+# 连接方式：long 长连接（断开后下次发送自动重连）；short 每发送完一条（含等待应答）即断开
+result_tcp_connection_mode = "long"
+# 只处理 XML 中的哪类结果：average 只发均值；replicates 只发单点（每个单点一条）；XML 中没有该类结果时不发送
+result_tcp_record_mode = "average"
+# replicates 模式下是否也发送排除状态的单点
+result_tcp_include_excluded = false
+# 每发送一条后的等待方式：ack 等待应答；delay 固定延迟 result_tcp_delay_ms 后发下一条
+result_tcp_wait_mode = "ack"
+# 肯定应答内容（收到的数据包含即视为成功；留空表示收到任意数据即成功）
+# 控制字符可写成 <STX> <ETX> <ACK> <NAK> <CR> <LF> 等记号，或 \r \n \t \x06 转义（TOML 中反斜杠需写成 \\）
+result_tcp_ack = "<ACK>"
+# 否定应答内容（收到即视为失败并重发；留空表示不识别 NAK）
+result_tcp_nak = "<NAK>"
+# 等待应答超时（秒）
+result_tcp_ack_timeout_seconds = 5.0
+# delay 模式为每条发送后的延迟；ack 模式为收到应答后再额外等待的间隔（毫秒，0 不等待）
+result_tcp_delay_ms = 500
+# 发送失败（连接失败、应答超时、NAK、对方断开）后的重发次数；耗尽后本次 XML 剩余结果不再发送
+result_tcp_retry_count = 3
+# 重发间隔（秒）
+result_tcp_retry_interval_seconds = 1.0
+# 建立连接超时（秒）
+result_tcp_connect_timeout_seconds = 5.0
+# 发送编码：ascii / utf-8 / gbk / latin-1 等
+result_tcp_encoding = "ascii"
+# 每条电文前缀与后缀，例如 "<STX>" 与 "<ETX>"，或后缀 "<CR><LF>"；留空不加（记号写法同 ACK）
+result_tcp_prefix = ""
+result_tcp_suffix = ""
+# 是否启用 TCP KeepAlive（长连接探测对端掉线）
+result_tcp_keepalive = true
+# 是否禁用 Nagle 算法（TCP_NODELAY，小包立即发出）
+result_tcp_nodelay = true
+# 长连接空闲超过该秒数则发送前重建连接（0 表示不限，适合对端会静默踢掉空闲连接的场景）
+result_tcp_idle_reconnect_seconds = 0

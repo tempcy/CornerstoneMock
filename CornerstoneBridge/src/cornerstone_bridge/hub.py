@@ -15,7 +15,7 @@ import urllib.parse
 from collections import deque
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple, Union
+from typing import Any, Dict, List, Mapping, Optional, Set, Tuple, Union
 from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape as _xml_escape
 
@@ -34,6 +34,13 @@ from .hub_helpers import *
 from .bridge_logging import get_logger, log_gateway_xml, log_throttled_warning
 from .upstream_framing import DrainAnomaly, DrainResult, UpstreamRecvBuffer
 from .compac_service import CompacSerialConfig, CompacSerialService, PendingCompacSample
+from .compac_result_service import (
+    RESULT_TARGETS,
+    CompacResultConfig,
+    CompacResultService,
+    normalize_result_target,
+)
+from .result_tcp_sender import TcpResultConfig
 
 _log = get_logger("gateway")
 
@@ -111,6 +118,30 @@ class GatewayHub:
         compac_reply_a_request: bool = False,
         compac_reply_status_chars: str = "1000000000",
         compac_reply_status_error: int = 0,
+        compac_result_enabled: bool = False,
+        compac_result_listen_host: str = "0.0.0.0",
+        compac_result_listen_port: int = 18080,
+        compac_result_serial_mode: str = "shared",
+        compac_result_port: str = "COM4",
+        compac_result_baud_rate: int = 9600,
+        compac_result_data_bits: int = 8,
+        compac_result_parity: str = "N",
+        compac_result_stop_bits: int = 1,
+        compac_result_handshake: bool = True,
+        compac_result_timeout_seconds: float = 5.0,
+        compac_result_retry_count: int = 5,
+        compac_result_include_frame: bool = True,
+        compac_result_include_bct_cks: bool = True,
+        compac_result_verify_length: bool = False,
+        compac_result_expected_length: int = 0,
+        compac_result_preset: str = "protocol_on",
+        compac_result_format_kind: str = "regex",
+        compac_result_format: str = "",
+        compac_result_field_map: str = "",
+        compac_result_both_mode: str = "average",
+        compac_result_verify_format: bool = True,
+        compac_result_target: str = "compac",
+        result_tcp_options: Optional[Mapping[str, Any]] = None,
     ) -> None:
         self._upstream_host = upstream_host
         self._upstream_port = upstream_port
@@ -245,6 +276,35 @@ class GatewayHub:
                 reply_status_chars=str(compac_reply_status_chars or "1000000000"),
                 reply_status_error=int(compac_reply_status_error),
             )
+        )
+        self._compac_result = CompacResultService(
+            CompacResultConfig(
+                enabled=bool(compac_result_enabled),
+                target=normalize_result_target(compac_result_target),
+                listen_host=str(compac_result_listen_host or "0.0.0.0"),
+                listen_port=int(compac_result_listen_port),
+                serial_mode=str(compac_result_serial_mode or "shared"),
+                port=str(compac_result_port or "COM4"),
+                baud_rate=int(compac_result_baud_rate),
+                data_bits=int(compac_result_data_bits),
+                parity=str(compac_result_parity or "N"),
+                stop_bits=int(compac_result_stop_bits),
+                handshake=bool(compac_result_handshake),
+                timeout_seconds=float(compac_result_timeout_seconds),
+                retry_count=int(compac_result_retry_count),
+                include_frame=bool(compac_result_include_frame),
+                include_bct_cks=bool(compac_result_include_bct_cks),
+                verify_length=bool(compac_result_verify_length),
+                expected_length=int(compac_result_expected_length),
+                preset=str(compac_result_preset or "protocol_on"),
+                format_kind=str(compac_result_format_kind or "regex"),
+                format_spec=str(compac_result_format or ""),
+                field_map=str(compac_result_field_map or ""),
+                both_mode=str(compac_result_both_mode or "average"),
+                verify_format=bool(compac_result_verify_format),
+            ),
+            command_serial=self._compac,
+            tcp_config=TcpResultConfig.from_options(result_tcp_options or {}),
         )
 
     def pending_snapshot(self) -> List[PendingAddSamples]:
@@ -647,6 +707,7 @@ class GatewayHub:
     async def shutdown_gracefully(self) -> None:
         """主动退出：停止上游心跳/重连，Logoff 仪器会话，断开上游 TCP。"""
         self._persist_add_samples_queue()
+        await self._compac_result.stop()
         await self._compac.shutdown()
         self._shutting_down = True
         self._upstream_auto_reconnect = False
@@ -778,6 +839,18 @@ class GatewayHub:
                         _log.warning("COMPAC startup listen: %s", err)
 
                 loop.create_task(_compac_boot(), name="compac_startup_listen")
+        if self._compac_result.config.enabled:
+            try:
+                loop = asyncio.get_running_loop()
+            except RuntimeError:
+                loop = None
+            if loop is not None:
+                async def _result_boot() -> None:
+                    ok, err = await self._compac_result.start()
+                    if not ok and err:
+                        _log.warning("COMPAC result listen: %s", err)
+
+                loop.create_task(_result_boot(), name="compac_result_listen")
 
     async def _upstream_stale_check_loop(self) -> None:
         interval = max(float(self._upstream_stale_check_interval_s), 5.0)
@@ -2480,9 +2553,37 @@ class GatewayHub:
             "ok": True,
             **self._compac.config.to_public_dict(),
             **self._compac.state_snapshot(),
+            **self._compac_result.to_public_dict(),
+            **self._compac_result.state_snapshot(),
         }
 
-    async def compac_apply_settings(self, body: Dict[str, Any]) -> Dict[str, Any]:
+    def _compac_config_public(self) -> Dict[str, Any]:
+        return {
+            **self._compac.config.to_public_dict(),
+            **self._compac_result.to_public_dict(),
+        }
+
+    async def compac_apply_settings(
+        self, body: Dict[str, Any], *, operator: str = "?"
+    ) -> Dict[str, Any]:
+        before = self._compac_config_public()
+        out = await self._compac_apply_settings(body)
+        after = self._compac_config_public()
+        changes = [
+            f"{k}: {before.get(k)!r} -> {after.get(k)!r}"
+            for k in sorted(set(before) | set(after))
+            if before.get(k) != after.get(k)
+        ]
+        _log.info(
+            "COMPAC settings updated by %s: %s",
+            operator,
+            "; ".join(changes) or "no change",
+        )
+        if not out.get("ok"):
+            _log.warning("COMPAC settings apply failed: %s", out.get("error"))
+        return out
+
+    async def _compac_apply_settings(self, body: Dict[str, Any]) -> Dict[str, Any]:
         cfg = self._compac.config
         notes: List[str] = []
         listen_changed = False
@@ -2536,6 +2637,76 @@ class GatewayHub:
             notes.append("串口监听已" + ("启动" if cfg.listen_enabled else "停止") + "。")
             if cfg.listen_enabled:
                 await self._compac.open_port()
+        rcfg = self._compac_result.config
+        result_restart = False
+        if "resultEnabled" in body:
+            rcfg.enabled = bool(body.get("resultEnabled"))
+            result_restart = True
+        if "resultListenHost" in body:
+            rcfg.listen_host = str(body.get("resultListenHost") or rcfg.listen_host)
+            result_restart = True
+        if "resultListenPort" in body:
+            rcfg.listen_port = int(body.get("resultListenPort") or rcfg.listen_port)
+            result_restart = True
+        if "resultSerialMode" in body:
+            rcfg.serial_mode = str(body.get("resultSerialMode") or rcfg.serial_mode)
+        if "resultPort" in body:
+            rcfg.port = str(body.get("resultPort") or rcfg.port)
+        if "resultBaudRate" in body:
+            rcfg.baud_rate = int(body.get("resultBaudRate") or rcfg.baud_rate)
+        if "resultDataBits" in body:
+            rcfg.data_bits = int(body.get("resultDataBits") or rcfg.data_bits)
+        if "resultParity" in body:
+            rcfg.parity = str(body.get("resultParity") or rcfg.parity)
+        if "resultStopBits" in body:
+            rcfg.stop_bits = int(body.get("resultStopBits") or rcfg.stop_bits)
+        if "resultHandshake" in body:
+            rcfg.handshake = bool(body.get("resultHandshake"))
+        if "resultTimeoutSeconds" in body:
+            rcfg.timeout_seconds = float(body.get("resultTimeoutSeconds") or rcfg.timeout_seconds)
+        if "resultRetryCount" in body:
+            rcfg.retry_count = int(body.get("resultRetryCount") or rcfg.retry_count)
+        if "resultIncludeFrame" in body:
+            rcfg.include_frame = bool(body.get("resultIncludeFrame"))
+        if "resultIncludeBctCks" in body:
+            rcfg.include_bct_cks = bool(body.get("resultIncludeBctCks"))
+        if "resultVerifyLength" in body:
+            rcfg.verify_length = bool(body.get("resultVerifyLength"))
+        if "resultExpectedLength" in body:
+            rcfg.expected_length = int(body.get("resultExpectedLength") or 0)
+        if "resultPreset" in body:
+            rcfg.preset = str(body.get("resultPreset") or rcfg.preset)
+        if "resultFormatKind" in body:
+            rcfg.format_kind = str(body.get("resultFormatKind") or rcfg.format_kind)
+        if "resultFormat" in body:
+            rcfg.format_spec = str(body.get("resultFormat") or "")
+        if "resultFieldMap" in body:
+            rcfg.field_map = str(body.get("resultFieldMap") or "")
+        if "resultBothMode" in body:
+            rcfg.both_mode = str(body.get("resultBothMode") or rcfg.both_mode)
+        if "resultVerifyFormat" in body:
+            rcfg.verify_format = bool(body.get("resultVerifyFormat"))
+        if "resultTarget" in body:
+            target = str(body.get("resultTarget") or "").strip().lower()
+            if target not in RESULT_TARGETS:
+                return {"ok": False, "error": f"resultTarget 须为 {'/'.join(RESULT_TARGETS)}", "notes": notes}
+            if target != rcfg.target:
+                rcfg.target = target
+                await self._compac_result.reset_tcp_connection()
+                notes.append("结果转发目标已切换为 " + ("TCP" if target == "tcp" else "COMPAC 串口") + "。")
+        if self._compac_result.tcp_config.apply_public(body):
+            await self._compac_result.reset_tcp_connection()
+            notes.append("TCP 结果转发参数已更新，下次发送时重新建立连接。")
+        self._compac_result.apply_config(rcfg)
+        if result_restart:
+            if rcfg.enabled:
+                ok, err = await self._compac_result.restart()
+                if not ok:
+                    return {"ok": False, "error": err, "notes": notes}
+                notes.append("结果监听已启动。")
+            else:
+                await self._compac_result.stop()
+                notes.append("结果监听已停止。")
         return {"ok": True, "notes": notes, "settings": self.compac_settings_dict()}
 
     async def compac_set_listen(self, enabled: bool) -> Dict[str, Any]:
@@ -2557,6 +2728,9 @@ class GatewayHub:
 
     async def compac_send_queued(self, ids: set[str]) -> Dict[str, Any]:
         return await self._compac.send_queued(ids)
+
+    async def compac_handle_result_xml(self, xml_text: str) -> Dict[str, Any]:
+        return await self._compac_result.handle_xml(xml_text)
 
     # --- 操作员建议下行（Agent / 智宝 → Bridge UI）---
 

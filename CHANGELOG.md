@@ -11,6 +11,16 @@
 `CornerstoneAgent` 独立编号，不写入安装包 `VERSION`。
 
 ## [Unreleased]
+## [1.3.2] - 2026-12-23
+
+| 包 | 版本 |
+| --- | --- |
+| cornerstone-bridge | 1.3.2 |
+| cornerstone-web | 1.3.2 |
+| cornerstone-cli | 1.3.2 |
+
+- **TCP 结果转发**（`compac_result_target = "tcp"`，与 COMPAC 串口结果转发二选一）：仍监听仪器 SampleSet XML，按同一套格式预设/自定义格式/字段映射生成电文，经 TCP 发给 LIMS 等接收方。可选长连接或每条发完即断开（`result_tcp_connection_mode`）；只处理均值或只处理单点（`result_tcp_record_mode`，单点可选是否含排除点）；每条等待 ACK（可配 ACK/NAK 内容与超时）或固定延迟（`result_tcp_wait_mode` / `result_tcp_delay_ms`）；另有重发次数与间隔、连接超时、编码、前后缀（支持 `<STX>`/`<CR><LF>` 记号）、KeepAlive、TCP_NODELAY、空闲重连等。配置项见 `cornerstone-bridge.config.example.toml` 的 `result_tcp_*`，Bridge UI 配置页新增「TCP 结果转发」分组，REST `/api/compac/settings` 支持 `resultTarget` 与 `resultTcp*`。
+
 
 - 项目说明已按当前版本重写：安装包 **1.3.2**，Agent **0.4.10**。README、计划、安装说明和 Agent 说明补上 COMPAC、软件更新、网桥控制台和 Agent 网关。
 

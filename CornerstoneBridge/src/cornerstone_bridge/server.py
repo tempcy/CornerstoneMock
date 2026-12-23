@@ -19,6 +19,7 @@ from .http_api import handle_bridge_http
 from .asyncio_util import async_yield_shutdown
 from .hub import GatewayHub
 from .protocol import _normalize_encoding
+from .result_tcp_sender import TcpResultConfig
 
 _bridge_log = None
 
@@ -100,6 +101,30 @@ async def run_bridge(
     compac_reply_a_request: bool = False,
     compac_reply_status_chars: str = "1000000000",
     compac_reply_status_error: int = 0,
+    compac_result_enabled: bool = False,
+    compac_result_listen_host: str = "0.0.0.0",
+    compac_result_listen_port: int = 18080,
+    compac_result_serial_mode: str = "shared",
+    compac_result_port: str = "COM4",
+    compac_result_baud_rate: int = 9600,
+    compac_result_data_bits: int = 8,
+    compac_result_parity: str = "N",
+    compac_result_stop_bits: int = 1,
+    compac_result_handshake: bool = True,
+    compac_result_timeout_seconds: float = 5.0,
+    compac_result_retry_count: int = 5,
+    compac_result_include_frame: bool = True,
+    compac_result_include_bct_cks: bool = True,
+    compac_result_verify_length: bool = False,
+    compac_result_expected_length: int = 0,
+    compac_result_preset: str = "protocol_on",
+    compac_result_format_kind: str = "regex",
+    compac_result_format: str = "",
+    compac_result_field_map: str = "",
+    compac_result_both_mode: str = "average",
+    compac_result_verify_format: bool = True,
+    compac_result_target: str = "compac",
+    result_tcp_options: Optional[Dict[str, Any]] = None,
 ) -> None:
     hub = GatewayHub(
         upstream_host=upstream_host,
@@ -149,6 +174,30 @@ async def run_bridge(
         compac_reply_a_request=compac_reply_a_request,
         compac_reply_status_chars=compac_reply_status_chars,
         compac_reply_status_error=compac_reply_status_error,
+        compac_result_enabled=compac_result_enabled,
+        compac_result_listen_host=compac_result_listen_host,
+        compac_result_listen_port=compac_result_listen_port,
+        compac_result_serial_mode=compac_result_serial_mode,
+        compac_result_port=compac_result_port,
+        compac_result_baud_rate=compac_result_baud_rate,
+        compac_result_data_bits=compac_result_data_bits,
+        compac_result_parity=compac_result_parity,
+        compac_result_stop_bits=compac_result_stop_bits,
+        compac_result_handshake=compac_result_handshake,
+        compac_result_timeout_seconds=compac_result_timeout_seconds,
+        compac_result_retry_count=compac_result_retry_count,
+        compac_result_include_frame=compac_result_include_frame,
+        compac_result_include_bct_cks=compac_result_include_bct_cks,
+        compac_result_verify_length=compac_result_verify_length,
+        compac_result_expected_length=compac_result_expected_length,
+        compac_result_preset=compac_result_preset,
+        compac_result_format_kind=compac_result_format_kind,
+        compac_result_format=compac_result_format,
+        compac_result_field_map=compac_result_field_map,
+        compac_result_both_mode=compac_result_both_mode,
+        compac_result_verify_format=compac_result_verify_format,
+        compac_result_target=compac_result_target,
+        result_tcp_options=result_tcp_options,
     )
 
     async def client_cb(r: asyncio.StreamReader, w: asyncio.StreamWriter) -> None:
@@ -511,6 +560,56 @@ def main() -> int:
                     getattr(args, "compac_reply_status_chars", "1000000000") or "1000000000"
                 ),
                 compac_reply_status_error=int(getattr(args, "compac_reply_status_error", 0)),
+                compac_result_enabled=bool(getattr(args, "compac_result_enabled", False)),
+                compac_result_listen_host=str(
+                    getattr(args, "compac_result_listen_host", "0.0.0.0") or "0.0.0.0"
+                ),
+                compac_result_listen_port=int(getattr(args, "compac_result_listen_port", 18080)),
+                compac_result_serial_mode=str(
+                    getattr(args, "compac_result_serial_mode", "shared") or "shared"
+                ),
+                compac_result_port=str(getattr(args, "compac_result_port", "COM4") or "COM4"),
+                compac_result_baud_rate=int(getattr(args, "compac_result_baud_rate", 9600)),
+                compac_result_data_bits=int(getattr(args, "compac_result_data_bits", 8)),
+                compac_result_parity=str(getattr(args, "compac_result_parity", "N") or "N"),
+                compac_result_stop_bits=int(getattr(args, "compac_result_stop_bits", 1)),
+                compac_result_handshake=bool(getattr(args, "compac_result_handshake", True)),
+                compac_result_timeout_seconds=float(
+                    getattr(args, "compac_result_timeout_seconds", 5.0)
+                ),
+                compac_result_retry_count=int(getattr(args, "compac_result_retry_count", 5)),
+                compac_result_include_frame=bool(getattr(args, "compac_result_include_frame", True)),
+                compac_result_include_bct_cks=bool(
+                    getattr(args, "compac_result_include_bct_cks", True)
+                ),
+                compac_result_verify_length=bool(
+                    getattr(args, "compac_result_verify_length", False)
+                ),
+                compac_result_expected_length=int(
+                    getattr(args, "compac_result_expected_length", 0)
+                ),
+                compac_result_preset=str(
+                    getattr(args, "compac_result_preset", "protocol_on") or "protocol_on"
+                ),
+                compac_result_format_kind=str(
+                    getattr(args, "compac_result_format_kind", "regex") or "regex"
+                ),
+                compac_result_format=str(getattr(args, "compac_result_format", "") or ""),
+                compac_result_field_map=str(getattr(args, "compac_result_field_map", "") or ""),
+                compac_result_both_mode=str(
+                    getattr(args, "compac_result_both_mode", "average") or "average"
+                ),
+                compac_result_verify_format=bool(
+                    getattr(args, "compac_result_verify_format", True)
+                ),
+                compac_result_target=str(
+                    getattr(args, "compac_result_target", "compac") or "compac"
+                ),
+                result_tcp_options={
+                    k: getattr(args, k)
+                    for k in TcpResultConfig.config_keys()
+                    if hasattr(args, k)
+                },
             )
         )
     except KeyboardInterrupt:

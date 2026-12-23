@@ -229,6 +229,21 @@ def _compute_cks(stx_bct_data: bytes) -> str:
     return f"{total:03d}"
 
 
+def build_framed_telegram(
+    data: bytes,
+    *,
+    ctrl: CompacControlChars = CompacControlChars(),
+    include_bct_cks: bool = True,
+) -> bytes:
+    """编码变长电文。``include_bct_cks`` 为真时为 STX+BCT+DATA+CKS+ETX，否则为 STX+DATA+ETX。"""
+    if include_bct_cks:
+        bct = _compute_bct(data, ctrl.stx)
+        stx_bct_data = bytes([ctrl.stx]) + bct.encode("ascii") + data
+        cks = _compute_cks(stx_bct_data)
+        return stx_bct_data + cks.encode("ascii") + bytes([ctrl.etx])
+    return bytes([ctrl.stx]) + data + bytes([ctrl.etx])
+
+
 def build_sample_telegram(
     sample_id: str,
     sample_type: str,
@@ -237,10 +252,7 @@ def build_sample_telegram(
 ) -> bytes:
     """编码完整试样电文 STX+BCT+DATA+CKS+ETX。"""
     data = build_sample_data(sample_id, sample_type, sp=ctrl.sp)
-    bct = _compute_bct(data, ctrl.stx)
-    stx_bct_data = bytes([ctrl.stx]) + bct.encode("ascii") + data
-    cks = _compute_cks(stx_bct_data)
-    return stx_bct_data + cks.encode("ascii") + bytes([ctrl.etx])
+    return build_framed_telegram(data, ctrl=ctrl, include_bct_cks=True)
 
 
 def parse_sample_telegram(
