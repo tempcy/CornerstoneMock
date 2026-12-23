@@ -14,13 +14,13 @@ metadata:
 
 **不要**直连仪器机 Bridge REST（`127.0.0.1:8081`）或工控网 `<L1_HOST>:8080`。对话侧只调编排 DNAT。现场基址见本机 `BaoClaw/skill.json` 的 `orchestrator_base_url`（该文件不入库）；下文示例用占位符 `http://<PF_SENSE>:8090`。
 
-完整 schema 见同目录 [`baoclaw-tools.v1.json`](baoclaw-tools.v1.json)（与仓库 `CornerstoneAgent/schemas/baoclaw-tools.v1.json` / [INTERFACE.md](../../../CornerstoneAgent/INTERFACE.md) 对齐）。边缘 Agent 版本：**0.3.4+**。
+完整 schema 见同目录 [`baoclaw-tools.v1.json`](baoclaw-tools.v1.json)（与仓库 `CornerstoneAgent/schemas/baoclaw-tools.v1.json` / [INTERFACE.md](../../../CornerstoneAgent/INTERFACE.md) 对齐）。边缘 Agent 版本：**0.4.0+**。
 
 ## 前置
 
 ```bash
 curl -s http://<PF_SENSE>:8090/health
-# 期望：ok=true, service=cornerstone-agent-orchestrator, version≥0.3.4
+# 期望：ok=true, service=cornerstone-agent-orchestrator, version≥0.4.0
 ```
 
 ## Tool 调用方式
