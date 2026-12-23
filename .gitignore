@@ -84,6 +84,17 @@ BaoClaw/memory_file_metadata.json
 /docs/_ppt_render/
 /docs/_ppt_unpacked/
 
+# 项目汇报：文档、脚本、素材均不上传
+/docs/*汇报*
+/docs/report-assets/
+/docs/_build_baoclaw_ppt.py
+/docs/_render_ppt.ps1
+/docs/_convert_pot.ps1
+/docs/*.pptx
+/docs/*.pot
+/tools/update_report_ppt.py
+/Cornerstone项目汇报*.pptx
+
 # 占位符与真实值对照（仅本机，不上传）
 /docs/local-hosts.md
 /docs/placeholder-map.md
