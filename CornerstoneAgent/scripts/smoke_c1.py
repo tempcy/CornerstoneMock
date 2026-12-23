@@ -18,7 +18,7 @@ from cornerstone_agent.bridge_client import BridgeClient  # noqa: E402
 
 def main() -> int:
     cfg = load_config(str(ROOT / "cornerstone-agent.config.json"))
-    registry = AgentRegistry(cfg.orchestrator.registry_path, cfg.orchestrator.online_ttl_s)
+    registry = AgentRegistry(cfg.registry_file(), cfg.orchestrator.online_ttl_s)
     bridge = BridgeClient(cfg.bridge.base_url, timeout_s=min(10.0, cfg.bridge.timeout_s))
     reachable = bridge.ping()
     rec = registry.register(

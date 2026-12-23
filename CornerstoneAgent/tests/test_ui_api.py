@@ -65,6 +65,8 @@ class UiApiTests(unittest.TestCase):
 
             cfg_view = build_config_view(cfg)
             self.assertFalse(cfg_view["read_only"])
+            self.assertTrue(cfg_view["needs_generate"])
+            self.assertFalse(cfg_view["config_exists"])
             self.assertEqual(len(cfg_view["instruments"]), 2)
             catalog = cfg_view.get("catalog") or []
             aliases = {c["alias"] for c in catalog}

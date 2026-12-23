@@ -283,6 +283,65 @@ body {
 .kv dt { color: var(--muted); }
 .kv dd { margin: 0; word-break: break-all; }
 
+.cfg-form {
+  display: grid;
+  gap: 0.4rem;
+}
+.cfg-form label {
+  display: grid;
+  grid-template-columns: 8.2rem 1fr;
+  gap: 0.35rem;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.cfg-form input[type="text"],
+.cfg-form input[type="password"],
+.cfg-form input[type="number"],
+.cfg-form select,
+.cfg-inst-input {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.2rem 0.35rem;
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+}
+.cfg-form label.check {
+  grid-template-columns: auto 1fr;
+  justify-content: start;
+}
+.cfg-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+  justify-self: start;
+}
+
+.wizard-steps {
+  display: flex;
+  gap: 1rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.wizard-steps li.active {
+  color: var(--accent);
+  font-weight: 600;
+}
+.wizard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+.wiz-ok { color: #8d8; }
+.wiz-bad { color: #f88; }
+
 .json-block {
   margin-top: 0.75rem;
   padding: 0.75rem;

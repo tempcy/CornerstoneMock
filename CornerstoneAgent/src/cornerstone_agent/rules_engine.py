@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import sys
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -71,7 +72,15 @@ class RuleDef:
 
 
 def bundled_rules_path() -> Path:
-    """仓库内 ``CornerstoneAgent/rules/default.json``（相对包源码定位）。"""
+    """仓库内 ``CornerstoneAgent/rules/default.json``；安装包则优先 exe 旁的 rules 目录。"""
+    if getattr(sys, "frozen", False):
+        exe_dir = Path(sys.executable).resolve().parent
+        for beside in (
+            exe_dir / "rules" / "default.json",
+            exe_dir / "_internal" / "rules" / "default.json",
+        ):
+            if beside.is_file():
+                return beside
     return Path(__file__).resolve().parents[2] / "rules" / "default.json"
 
 

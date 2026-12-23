@@ -8,7 +8,7 @@ from typing import Any
 from . import __version__
 from .bridge_client import BridgeClient
 from .collect import list_query_catalog
-from .config import AgentConfig, timeseries_to_mapping
+from .config import AgentConfig, config_file_status, timeseries_to_mapping
 from .registry import AgentRegistry
 
 
@@ -131,7 +131,7 @@ def build_overview(
 
 
 def build_config_view(cfg: AgentConfig) -> dict[str, Any]:
-    """只读配置视图（当前无密钥字段）。"""
+    """配置页视图。身份、仪器、Bridge 可写；监听地址等需重启的项另行标明。"""
     instruments = [
         {
             "instrument_id": ep.instrument_id,
@@ -142,10 +142,15 @@ def build_config_view(cfg: AgentConfig) -> dict[str, Any]:
         }
         for ep in cfg.local_instruments()
     ]
+    file_status = config_file_status(cfg)
     return {
         "ok": True,
         "read_only": False,
-        "config_path": cfg.config_path,
+        "config_path": file_status["config_path"],
+        "loaded_from": file_status["loaded_from"],
+        "config_exists": file_status["config_exists"],
+        "loaded_example": file_status["loaded_example"],
+        "needs_generate": file_status["needs_generate"],
         "identity": {
             "org_id": cfg.identity.org_id,
             "lab_id": cfg.identity.lab_id,
@@ -169,6 +174,26 @@ def build_config_view(cfg: AgentConfig) -> dict[str, Any]:
         "timeseries": timeseries_to_mapping(cfg.timeseries),
         "privacy": {
             "redact_sample_names": cfg.privacy.redact_sample_names,
+            "zhibao_require_key": cfg.privacy.zhibao_require_key,
+            "zhibao_key_set": bool((cfg.privacy.zhibao_api_key or "").strip()),
+        },
+        "update": {
+            "enabled": cfg.update.enabled,
+            "share_path": cfg.update.share_path,
+            "username": cfg.update.username,
+            "password_set": bool(cfg.update.password),
+            "ftp_path_encoding": cfg.update.ftp_path_encoding,
+            "check_interval_s": cfg.update.check_interval_s,
+            "auto_apply": cfg.update.auto_apply,
+            "apply_after": cfg.update.apply_after,
+            "apply_before": cfg.update.apply_before,
+        },
+        "instrument_update": {
+            "enabled": cfg.instrument_update.enabled,
+            "share_path": cfg.instrument_update.share_path,
+            "username": cfg.instrument_update.username,
+            "password_set": bool(cfg.instrument_update.password),
+            "ftp_path_encoding": cfg.instrument_update.ftp_path_encoding,
         },
         "catalog": list_query_catalog(),
     }

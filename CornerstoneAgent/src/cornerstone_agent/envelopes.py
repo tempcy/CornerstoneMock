@@ -20,6 +20,15 @@ TOOL_TO_JOB = {
     "eval_instrument_rules": "rules_eval",
     "tail_instrument_logs": "log_tail",
     "inspect_instrument_ui": "ui_inspect",
+    "get_instrument_identity": "get_identity",
+    "get_runtime_status": "get_runtime",
+    "get_environment": "get_environment",
+    "get_maintenance_io": "get_maintenance_io",
+    "get_analysis_data": "get_analysis_data",
+    "get_configuration": "get_configuration",
+    "get_registers": "get_registers",
+    "get_instrument_logs": "get_instrument_logs",
+    "list_rq_catalog": "list_rq_catalog",
 }
 
 

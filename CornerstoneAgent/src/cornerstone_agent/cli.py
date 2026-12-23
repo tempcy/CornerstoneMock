@@ -30,7 +30,7 @@ def cmd_run(args: argparse.Namespace) -> int:
 
 def cmd_register(args: argparse.Namespace) -> int:
     cfg = load_config(args.config)
-    registry = AgentRegistry(cfg.orchestrator.registry_path, cfg.orchestrator.online_ttl_s)
+    registry = AgentRegistry(cfg.registry_file(), cfg.orchestrator.online_ttl_s)
     from .bridge_client import BridgeClient, extract_bridge_version
 
     bridge = BridgeClient(cfg.bridge.base_url, timeout_s=min(10.0, cfg.bridge.timeout_s))
@@ -55,7 +55,7 @@ def cmd_register(args: argparse.Namespace) -> int:
 
 def cmd_list(args: argparse.Namespace) -> int:
     cfg = load_config(args.config)
-    registry = AgentRegistry(cfg.orchestrator.registry_path, cfg.orchestrator.online_ttl_s)
+    registry = AgentRegistry(cfg.registry_file(), cfg.orchestrator.online_ttl_s)
     disp = ToolDispatcher(registry, redact_sample_names=cfg.privacy.redact_sample_names)
     _print_json(
         disp.list_instruments(
@@ -67,7 +67,7 @@ def cmd_list(args: argparse.Namespace) -> int:
 
 def cmd_tool(args: argparse.Namespace) -> int:
     cfg = load_config(args.config)
-    registry = AgentRegistry(cfg.orchestrator.registry_path, cfg.orchestrator.online_ttl_s)
+    registry = AgentRegistry(cfg.registry_file(), cfg.orchestrator.online_ttl_s)
     # ensure local agent present for offline CLI use
     if registry.lookup(cfg.identity.lab_id, cfg.identity.instrument_id) is None:
         from .bridge_client import BridgeClient
@@ -130,6 +130,7 @@ def cmd_tool(args: argparse.Namespace) -> int:
         timeseries_store=ts,
         timeseries_cfg=ts_cfg,
         rules_audit=rules_audit,
+        cli=cfg.cli.to_mapping(),
     )
     out = disp.dispatch_tool(args.name, payload)
     _print_json(out)
@@ -419,7 +420,36 @@ def build_parser() -> argparse.ArgumentParser:
     )
     rev.set_defaults(func=cmd_rules_eval)
 
+    ui = sub.add_parser("ui", help="打开本机控制台（托盘 + 服务/运行态/更新）")
+    ui.set_defaults(func=cmd_ui)
+
+    upd = sub.add_parser("update", help="检查更新源上的 Agent 安装包")
+    upd.add_argument("--apply", action="store_true", help="发现新版本后安装")
+    upd.set_defaults(func=cmd_update)
+
     return p
+
+
+def cmd_ui(args: argparse.Namespace) -> int:
+    from .ui.main import main as ui_main
+
+    return ui_main()
+
+
+def cmd_update(args: argparse.Namespace) -> int:
+    from .updater import begin_apply, check_for_update, remember_check
+
+    cfg = load_config(args.config)
+    report = check_for_update(cfg)
+    remember_check(report)
+    if not args.apply or report.get("action") != "upgrade":
+        _print_json(report)
+        if report.get("action") in {"up_to_date", "upgrade"}:
+            return 0
+        return 1
+    result = begin_apply(cfg, report, detached=False)
+    _print_json({"check": report, "apply": result})
+    return 0 if result.get("ok") else 1
 
 
 def main(argv: list[str] | None = None) -> int:

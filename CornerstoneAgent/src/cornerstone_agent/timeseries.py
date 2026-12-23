@@ -73,6 +73,21 @@ class TimeseriesStore:
         with self._lock:
             self._conn.close()
 
+    def _read_rows(self, sql: str, args: Sequence[Any]) -> list[Any]:
+        """只读连接，不占用写入锁。清理大库时运维台仍能查出仪器和曲线。"""
+        uri = self.path.resolve().as_uri() + "?mode=ro"
+        try:
+            conn = sqlite3.connect(uri, uri=True, timeout=1.0)
+        except sqlite3.Error:
+            return []
+        conn.row_factory = sqlite3.Row
+        try:
+            return list(conn.execute(sql, args).fetchall())
+        except sqlite3.Error:
+            return []
+        finally:
+            conn.close()
+
     def insert_sample(
         self,
         *,
@@ -138,26 +153,47 @@ class TimeseriesStore:
             self._conn.commit()
             return sample_id
 
-    def prune(self, retention_days: int, *, job_id: str | None = None) -> int:
+    def prune(
+        self,
+        retention_days: int,
+        *,
+        job_id: str | None = None,
+        batch_size: int = 400,
+    ) -> int:
+        """分批删除过期样本。单条 SQL 的占位符数量有上限，不能一次塞进全部 id。"""
         days = max(1, int(retention_days))
         cutoff = time.time() - days * 86400.0
-        with self._lock:
-            cur = self._conn.cursor()
-            if job_id is None:
-                cur.execute("SELECT id FROM samples WHERE ts_epoch < ?", (cutoff,))
-            else:
-                cur.execute(
-                    "SELECT id FROM samples WHERE job_id = ? AND ts_epoch < ?",
-                    (job_id, cutoff),
+        batch = max(1, min(int(batch_size), 500))
+        total = 0
+        while True:
+            with self._lock:
+                if job_id is None:
+                    rows = self._conn.execute(
+                        "SELECT id FROM samples WHERE ts_epoch < ? LIMIT ?",
+                        (cutoff, batch),
+                    ).fetchall()
+                else:
+                    rows = self._conn.execute(
+                        "SELECT id FROM samples WHERE job_id = ? AND ts_epoch < ? LIMIT ?",
+                        (job_id, cutoff, batch),
+                    ).fetchall()
+                ids = [int(row[0]) for row in rows]
+                if not ids:
+                    return total
+                qmarks = ",".join("?" * len(ids))
+                self._conn.execute(
+                    f"DELETE FROM points WHERE sample_id IN ({qmarks})",
+                    ids,
                 )
-            ids = [int(r[0]) for r in cur.fetchall()]
-            if not ids:
-                return 0
-            qmarks = ",".join("?" * len(ids))
-            cur.execute(f"DELETE FROM points WHERE sample_id IN ({qmarks})", ids)
-            cur.execute(f"DELETE FROM samples WHERE id IN ({qmarks})", ids)
-            self._conn.commit()
-            return len(ids)
+                self._conn.execute(
+                    f"DELETE FROM samples WHERE id IN ({qmarks})",
+                    ids,
+                )
+                self._conn.commit()
+                total += len(ids)
+            if len(ids) < batch:
+                return total
+            time.sleep(0.01)
 
     def prune_jobs(self, jobs: Sequence[tuple[str, int]], *, orphan_days: int = 30) -> int:
         total = 0
@@ -181,9 +217,8 @@ class TimeseriesStore:
             sql += " AND job_id = ?"
             args.append(job_id)
         sql += " ORDER BY ts_epoch DESC LIMIT 1"
-        with self._lock:
-            row = self._conn.execute(sql, args).fetchone()
-        return dict(row) if row else None
+        rows = self._read_rows(sql, args)
+        return dict(rows[0]) if rows else None
 
     def list_samples(
         self,
@@ -206,9 +241,7 @@ class TimeseriesStore:
             args.append(job_id)
         sql += " ORDER BY ts_epoch DESC LIMIT ?"
         args.append(lim)
-        with self._lock:
-            rows = self._conn.execute(sql, args).fetchall()
-        return [dict(r) for r in rows]
+        return [dict(r) for r in self._read_rows(sql, args)]
 
     def list_metrics(
         self,
@@ -228,9 +261,7 @@ class TimeseriesStore:
             sql += " AND s.job_id = ?"
             args.append(job_id)
         sql += " ORDER BY p.metric"
-        with self._lock:
-            rows = self._conn.execute(sql, args).fetchall()
-        return [str(r[0]) for r in rows]
+        return [str(r[0]) for r in self._read_rows(sql, args)]
 
     def query_series(
         self,
@@ -255,8 +286,7 @@ class TimeseriesStore:
             args.append(job_id)
         sql += " ORDER BY p.ts_epoch ASC LIMIT ?"
         args.append(lim)
-        with self._lock:
-            rows = self._conn.execute(sql, args).fetchall()
+        rows = self._read_rows(sql, args)
         out: list[dict[str, Any]] = []
         for r in rows:
             val: Any = r["value_num"]
@@ -276,20 +306,17 @@ class TimeseriesStore:
 
     def sample_values(self, sample_id: int) -> dict[str, Any]:
         sid = int(sample_id)
-        with self._lock:
-            row = self._conn.execute(
-                "SELECT * FROM samples WHERE id = ?",
-                (sid,),
-            ).fetchone()
-            if not row:
-                return {"sample": None, "values": []}
-            pts = self._conn.execute(
-                """
-                SELECT metric, value_num, value_bool, value_text, unit
-                FROM points WHERE sample_id = ? ORDER BY metric
-                """,
-                (sid,),
-            ).fetchall()
+        row_rows = self._read_rows("SELECT * FROM samples WHERE id = ?", (sid,))
+        if not row_rows:
+            return {"sample": None, "values": []}
+        row = row_rows[0]
+        pts = self._read_rows(
+            """
+            SELECT metric, value_num, value_bool, value_text, unit
+            FROM points WHERE sample_id = ? ORDER BY metric
+            """,
+            (sid,),
+        )
         sample = dict(row)
         values = []
         for r in pts:
@@ -323,8 +350,8 @@ class TimeseriesStore:
         if job_id:
             sql += " AND job_id = ?"
             args.append(job_id)
-        with self._lock:
-            row = self._conn.execute(sql, args).fetchone()
+        rows = self._read_rows(sql, args)
+        row = rows[0] if rows else None
         n = int(row["n"] or 0) if row else 0
         ok_n = int(row["ok_n"] or 0) if row else 0
         return {"samples": n, "ok": ok_n, "fail": max(0, n - ok_n), "hours": hours}
@@ -352,8 +379,7 @@ class TimeseriesStore:
             sql += " AND s.job_id = ?"
             args.append(job_id)
         sql += " ORDER BY p.ts_epoch ASC, p.metric ASC"
-        with self._lock:
-            rows = self._conn.execute(sql, args).fetchall()
+        rows = self._read_rows(sql, args)
         buf = io.StringIO()
         w = csv.writer(buf)
         w.writerow(["ts", "instrument_id", "job_id", "metric", "value_num", "value_bool", "value_text", "unit"])

@@ -69,6 +69,15 @@ DEFAULT_CAPABILITIES = [
     "operator_notice",
     "rules_eval",
     "log_tail",
+    "get_identity",
+    "get_runtime",
+    "get_environment",
+    "get_maintenance_io",
+    "get_analysis_data",
+    "get_configuration",
+    "get_registers",
+    "get_instrument_logs",
+    "list_rq_catalog",
 ]
 
 

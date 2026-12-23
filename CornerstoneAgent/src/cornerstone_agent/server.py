@@ -11,7 +11,14 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 from . import __version__
 from .collector import TimeseriesScheduler, collect_once
-from .config import AgentConfig, _parse_timeseries, save_timeseries_config
+from .config import (
+    AgentConfig,
+    _parse_timeseries,
+    merge_config_from_ui,
+    save_config_file,
+    save_timeseries_config,
+    zhibao_access_error,
+)
 from .dispatcher import ToolDispatcher
 from .envelopes import make_uplink
 from .registry import DEFAULT_CAPABILITIES, AgentRegistry
@@ -21,6 +28,9 @@ from .rules_scheduler import RulesScheduler
 from .timeseries import TimeseriesStore
 from .operator_notices import OperatorNoticeAudit
 from .ui_api import build_config_view, build_overview, ping_instrument, resolve_bridge_url
+
+# 对端先关掉连接时，Windows 会在写响应体时抛出这些错误。
+_CLIENT_DISCONNECT = (BrokenPipeError, ConnectionResetError, ConnectionAbortedError)
 
 UI_STATIC_DIR = Path(__file__).resolve().parent / "ui_static"
 
@@ -88,6 +98,7 @@ class OrchestratorState:
         self.notice_audit = notice_audit
         self.rules_audit = rules_audit
         self.rules_scheduler = rules_scheduler
+        self.heartbeater: LocalAgentHeartbeater | None = None
         self.started_at = time.time()
 
 
@@ -111,6 +122,76 @@ def _safe_ui_file(rel: str) -> Path | None:
     return target
 
 
+def _activate_config(state: OrchestratorState, new_cfg: AgentConfig, old: AgentConfig) -> list[str]:
+    """把已写入的配置应用到当前进程。监听端口和已打开的库文件不在这里重绑。"""
+    extra: list[str] = []
+    state.cfg = new_cfg
+    state.dispatcher.redact_sample_names = new_cfg.privacy.redact_sample_names
+    state.dispatcher.default_timeout_s = max(1, int(new_cfg.bridge.timeout_s))
+    state.dispatcher.timeseries_cfg = new_cfg.timeseries if new_cfg.timeseries.enabled else None
+    state.dispatcher.snapshot_dir = _resolve_snapshot_dir(new_cfg)
+    state.registry.online_ttl_s = float(new_cfg.orchestrator.online_ttl_s)
+
+    if (
+        new_cfg.timeseries.db_path != old.timeseries.db_path
+        and state.timeseries is not None
+    ):
+        extra.append("时序数据库路径在下次启动后生效")
+    if new_cfg.timeseries.enabled and state.timeseries is None:
+        state.timeseries = TimeseriesStore(_resolve_timeseries_db(new_cfg))
+        state.dispatcher.timeseries_store = state.timeseries
+
+    if state.timeseries is not None:
+        if state.scheduler is None:
+            state.scheduler = TimeseriesScheduler(
+                new_cfg, state.timeseries, registry=state.registry
+            )
+            if new_cfg.timeseries.enabled:
+                state.scheduler.start()
+        else:
+            state.scheduler.reload(new_cfg)
+
+    want_embed = bool(new_cfg.orchestrator.embed_local_agent)
+    heart = state.heartbeater
+    if want_embed and heart is None:
+        heart = LocalAgentHeartbeater(state)
+        state.heartbeater = heart
+        heart.start(immediate=False)
+        heart.kick()
+    elif want_embed and heart is not None:
+        heart.kick()
+    elif heart is not None:
+        heart.stop()
+        state.heartbeater = None
+    return extra
+
+
+def _commit_ui_config(
+    state: OrchestratorState,
+    body: dict[str, Any],
+    *,
+    create_only: bool,
+) -> dict[str, Any]:
+    from .config import config_write_target
+
+    old = state.cfg
+    new_cfg, reasons = merge_config_from_ui(old, body or {})
+    target = config_write_target(old)
+    created = not target.is_file()
+    written = save_config_file(old, new_cfg, create_only=create_only)
+    new_cfg.config_path = str(written)
+    if Path(written).resolve() != Path(target).resolve():
+        created = True
+    reasons.extend(_activate_config(state, new_cfg, old))
+    return {
+        "ok": True,
+        "created": created,
+        "config_path": str(written),
+        "restart_required": reasons,
+        "config": build_config_view(new_cfg),
+    }
+
+
 def make_handler(state: OrchestratorState):
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -131,16 +212,29 @@ def make_handler(state: OrchestratorState):
             return data
 
         def _send(self, status: int, body: bytes, content_type: str) -> None:
-            self.send_response(status)
-            self.send_header("Content-Type", content_type)
-            self.send_header("Content-Length", str(len(body)))
-            self.send_header("Cache-Control", "no-store")
-            self.end_headers()
-            self.wfile.write(body)
+            try:
+                self.send_response(status)
+                self.send_header("Content-Type", content_type)
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(body)
+            except _CLIENT_DISCONNECT:
+                return
 
         def _send_json(self, obj: Any, status: int = 200) -> None:
             st, body, ct = _json_bytes(obj, status)
             self._send(st, body, ct)
+
+        def _deny_zhibao(self) -> bool:
+            message = zhibao_access_error(state.cfg.privacy, self.headers)
+            if not message:
+                return False
+            self._send_json(
+                {"ok": False, "error": "unauthorized", "message": message},
+                status=401,
+            )
+            return True
 
         def _send_redirect(self, location: str, status: int = 302) -> None:
             body = b""
@@ -184,7 +278,12 @@ def make_handler(state: OrchestratorState):
                 return
             new_ts.db_path = state.cfg.timeseries.db_path
             try:
-                save_timeseries_config(state.cfg, new_ts)
+                existed = False
+                from .config import config_write_target
+
+                target = config_write_target(state.cfg)
+                existed = target.is_file()
+                written = save_timeseries_config(state.cfg, new_ts)
             except FileNotFoundError as e:
                 self._send_json({"ok": False, "error": "config_missing", "message": str(e)}, status=400)
                 return
@@ -192,6 +291,7 @@ def make_handler(state: OrchestratorState):
                 self._send_json({"ok": False, "error": "config_write_failed", "message": str(e)}, status=500)
                 return
             state.cfg.timeseries = new_ts
+            state.cfg.config_path = str(written)
             if state.scheduler is not None:
                 state.scheduler.reload(state.cfg)
             elif new_ts.enabled and state.timeseries is not None:
@@ -202,6 +302,8 @@ def make_handler(state: OrchestratorState):
             self._send_json(
                 {
                     "ok": True,
+                    "created": not existed,
+                    "config_path": str(written),
                     "timeseries": {
                         "enabled": new_ts.enabled,
                         "db_path": new_ts.db_path,
@@ -211,6 +313,34 @@ def make_handler(state: OrchestratorState):
                     "reloaded": True,
                 }
             )
+
+        def _save_ui_config(self, body: dict[str, Any], *, create_only: bool) -> None:
+            try:
+                payload = _commit_ui_config(state, body, create_only=create_only)
+            except FileExistsError as e:
+                self._send_json(
+                    {
+                        "ok": False,
+                        "error": "config_exists",
+                        "message": f"配置文件已存在: {e}",
+                        "config_path": str(e),
+                    },
+                    status=409,
+                )
+                return
+            except ValueError as e:
+                self._send_json(
+                    {"ok": False, "error": "invalid_config", "message": str(e)},
+                    status=400,
+                )
+                return
+            except OSError as e:
+                self._send_json(
+                    {"ok": False, "error": "config_write_failed", "message": str(e)},
+                    status=500,
+                )
+                return
+            self._send_json(payload)
 
         def do_PUT(self) -> None:  # noqa: N802
             parsed = urlparse(self.path)
@@ -222,6 +352,9 @@ def make_handler(state: OrchestratorState):
                 return
             if path in ("/api/ui/timeseries/jobs", "/api/ui/timeseries/config"):
                 self._save_timeseries_jobs(body)
+                return
+            if path == "/api/ui/config":
+                self._save_ui_config(body, create_only=False)
                 return
             self._send_json({"ok": False, "error": "not_found", "path": path}, status=404)
 
@@ -257,19 +390,43 @@ def make_handler(state: OrchestratorState):
                 )
                 return
 
+            if path == "/api/ui/console":
+                from .console_status import build_console_status
+
+                self._send_json(build_console_status(state))
+                return
+
+            if path == "/api/ui/instrument-update":
+                from .instrument_push import overview as instrument_update_overview
+
+                self._send_json(instrument_update_overview(state.cfg))
+                return
+
             if path == "/api/ui/overview":
                 last_tick = None
+                job_ticks = None
                 if state.scheduler is not None:
-                    last_tick = state.scheduler.last_tick
-                self._send_json(
-                    build_overview(
-                        state.cfg,
-                        state.registry,
-                        started_at=state.started_at,
-                        timeseries_store=state.timeseries,
-                        timeseries_last_tick=last_tick,
-                    )
+                    with state.scheduler._tick_lock:
+                        if state.scheduler.last_tick:
+                            last_tick = dict(state.scheduler.last_tick)
+                        job_ticks = {
+                            key: {
+                                field: value
+                                for field, value in (item or {}).items()
+                                if field != "results"
+                            }
+                            for key, item in state.scheduler.last_ticks.items()
+                        }
+                payload = build_overview(
+                    state.cfg,
+                    state.registry,
+                    started_at=state.started_at,
+                    timeseries_store=state.timeseries,
+                    timeseries_last_tick=last_tick,
                 )
+                if job_ticks is not None:
+                    payload["orchestrator"]["timeseries"]["last_ticks"] = job_ticks
+                self._send_json(payload)
                 return
 
             if path == "/api/ui/timeseries/metrics":
@@ -373,6 +530,31 @@ def make_handler(state: OrchestratorState):
                 self._send_json(build_config_view(state.cfg))
                 return
 
+            if path == "/api/ui/setup/network":
+                from .setup_wizard import network_snapshot
+
+                port = int(state.cfg.orchestrator.listen_port)
+                raw_port = (qs.get("port") or [None])[0]
+                if raw_port not in (None, ""):
+                    try:
+                        port = int(raw_port)
+                    except (TypeError, ValueError):
+                        self._send_json(
+                            {"ok": False, "error": "invalid_port", "message": "端口必须是整数"},
+                            status=400,
+                        )
+                        return
+                try:
+                    snap = network_snapshot(
+                        listen_host=state.cfg.orchestrator.listen_host,
+                        listen_port=port,
+                    )
+                except ValueError as e:
+                    self._send_json({"ok": False, "error": "invalid_port", "message": str(e)}, status=400)
+                    return
+                self._send_json(snap)
+                return
+
             if path == "/api/ui/operator-notices":
                 audit = state.notice_audit
                 if audit is None:
@@ -427,6 +609,8 @@ def make_handler(state: OrchestratorState):
                 return
 
             if path == "/v1/instruments":
+                if self._deny_zhibao():
+                    return
                 lab = (qs.get("lab_id") or [None])[0]
                 online_only = (qs.get("online_only") or ["true"])[0].lower() not in (
                     "0",
@@ -462,6 +646,34 @@ def make_handler(state: OrchestratorState):
                 out = ping_instrument(state.cfg, state.registry, instrument_id)
                 status = 200 if out.get("ok") else 404
                 self._send_json(out, status=status)
+                return
+
+            if path == "/api/ui/config/generate":
+                self._save_ui_config(body, create_only=True)
+                return
+
+            if path == "/api/ui/setup/firewall":
+                from .setup_wizard import open_listen_firewall
+
+                try:
+                    port = int(body.get("port") if body.get("port") not in (None, "") else state.cfg.orchestrator.listen_port)
+                    result = open_listen_firewall(port)
+                except ValueError as e:
+                    self._send_json({"ok": False, "error": "invalid_port", "message": str(e)}, status=400)
+                    return
+                status = 200 if result.get("ok") else 403
+                self._send_json(result, status=status)
+                return
+
+            if path == "/api/ui/setup/probe":
+                from .setup_wizard import probe_bridge
+
+                try:
+                    result = probe_bridge(str(body.get("bridge_url") or ""))
+                except ValueError as e:
+                    self._send_json({"ok": False, "error": "invalid_url", "message": str(e)}, status=400)
+                    return
+                self._send_json(result)
                 return
 
             if path == "/api/ui/timeseries/collect-once":
@@ -549,6 +761,60 @@ def make_handler(state: OrchestratorState):
 
             if path in ("/api/ui/timeseries/jobs", "/api/ui/timeseries/config"):
                 self._save_timeseries_jobs(body)
+                return
+
+            if path == "/api/ui/instrument-update/check":
+                from .instrument_push import check_mock_release, overview as instrument_update_overview
+
+                report = check_mock_release(state.cfg)
+                out = instrument_update_overview(state.cfg)
+                out["check"] = report
+                self._send_json(out, status=200 if report.get("ok") else 502)
+                return
+
+            if path == "/api/ui/instrument-update/push":
+                from .instrument_push import start_push
+
+                ids = body.get("instrument_ids")
+                if ids is not None and not isinstance(ids, list):
+                    self._send_json({"ok": False, "error": "instrument_ids must be list"}, status=400)
+                    return
+                result = start_push(
+                    state.cfg,
+                    instrument_ids=[str(x) for x in (ids or [])],
+                    confirm=bool(body.get("confirm")),
+                )
+                status = 202 if result.get("ok") else 400
+                if result.get("error") == "busy":
+                    status = 409
+                self._send_json(result, status=status)
+                return
+
+            if path == "/api/ui/instrument-update/retry":
+                from .instrument_push import retry_failed
+
+                result = retry_failed(state.cfg, confirm=bool(body.get("confirm")))
+                status = 202 if result.get("ok") else 400
+                self._send_json(result, status=status)
+                return
+
+            if path == "/api/ui/instrument-update/tokens":
+                from .config import load_config
+                from .instrument_push import set_instrument_tokens
+
+                tokens_raw = body.get("tokens")
+                if not isinstance(tokens_raw, dict):
+                    self._send_json({"ok": False, "error": "tokens must be object"}, status=400)
+                    return
+                tokens = {str(k): str(v or "") for k, v in tokens_raw.items()}
+                result = set_instrument_tokens(
+                    tokens,
+                    cfg=state.cfg,
+                    replace=bool(body.get("replace")),
+                )
+                if result.get("ok"):
+                    state.cfg = load_config(state.cfg.config_path or None)
+                self._send_json(result, status=200 if result.get("ok") else 400)
                 return
 
             if path == "/api/ui/operator-notices/sync":
@@ -662,6 +928,8 @@ def make_handler(state: OrchestratorState):
                 return
 
             if path.startswith("/v1/tools/"):
+                if self._deny_zhibao():
+                    return
                 name = path[len("/v1/tools/") :].strip("/")
                 if not name:
                     self._send_json({"ok": False, "error": "missing tool name"}, status=400)
@@ -678,6 +946,8 @@ def make_handler(state: OrchestratorState):
                 return
 
             if path == "/v1/jobs":
+                if self._deny_zhibao():
+                    return
                 lab_id = str(body.get("lab_id") or "").strip()
                 instrument_id = str(body.get("instrument_id") or "").strip()
                 job = body.get("job")
@@ -697,7 +967,7 @@ def make_handler(state: OrchestratorState):
 
 def create_server(cfg: AgentConfig) -> tuple[ThreadingHTTPServer, OrchestratorState]:
     registry = AgentRegistry(
-        cfg.orchestrator.registry_path,
+        cfg.registry_file(),
         online_ttl_s=cfg.orchestrator.online_ttl_s,
     )
     ts_store: TimeseriesStore | None = None
@@ -713,6 +983,7 @@ def create_server(cfg: AgentConfig) -> tuple[ThreadingHTTPServer, OrchestratorSt
         timeseries_cfg=cfg.timeseries if cfg.timeseries.enabled else None,
         notice_audit=notice_audit,
         rules_audit=rules_audit,
+        cli=cfg.cli.to_mapping(),
     )
     state = OrchestratorState(
         cfg,
@@ -738,12 +1009,14 @@ class LocalAgentHeartbeater:
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
 
-    def start(self) -> None:
-        self._tick(force_register=True)
-        interval = max(5.0, float(self.state.cfg.orchestrator.heartbeat_interval_s))
+    def start(self, *, immediate: bool = True) -> None:
+        if self._thread is not None and self._thread.is_alive():
+            return
+        self._stop.clear()
+        if immediate:
+            self._tick(force_register=True)
         self._thread = threading.Thread(
             target=self._loop,
-            args=(interval,),
             name="local-agent-heartbeat",
             daemon=True,
         )
@@ -752,8 +1025,20 @@ class LocalAgentHeartbeater:
     def stop(self) -> None:
         self._stop.set()
 
-    def _loop(self, interval: float) -> None:
-        while not self._stop.wait(interval):
+    def kick(self) -> None:
+        """按当前配置重新注册，不阻塞 HTTP 请求。"""
+        threading.Thread(
+            target=self._tick,
+            kwargs={"force_register": True},
+            name="local-agent-reregister",
+            daemon=True,
+        ).start()
+
+    def _loop(self) -> None:
+        while True:
+            interval = max(5.0, float(self.state.cfg.orchestrator.heartbeat_interval_s))
+            if self._stop.wait(interval):
+                break
             self._tick(force_register=False)
 
     def _tick(self, *, force_register: bool) -> None:
@@ -803,12 +1088,14 @@ class LocalAgentHeartbeater:
                     )
 
 
-def serve_forever(cfg: AgentConfig) -> None:
-    server, state = create_server(cfg)
+def _start_sidecars(cfg: AgentConfig, state: OrchestratorState) -> LocalAgentHeartbeater | None:
+    """心跳、时序清理和规则都在 HTTP 开始接请求之后跑，避免堵住 /health。"""
     heart: LocalAgentHeartbeater | None = None
     if cfg.orchestrator.embed_local_agent:
         heart = LocalAgentHeartbeater(state)
-        heart.start()
+        state.heartbeater = heart
+        heart.start(immediate=False)
+        heart.kick()
     if state.timeseries is not None and cfg.timeseries.enabled:
         state.scheduler = TimeseriesScheduler(cfg, state.timeseries, registry=state.registry)
         state.scheduler.start()
@@ -834,17 +1121,36 @@ def serve_forever(cfg: AgentConfig) -> None:
             + ",".join(f"{r.id}:{int(r.interval_s)}s" for r in rules if r.enabled)
             + f" audit={_resolve_rules_audit_path(cfg)}"
         )
+    return heart
+
+
+def serve_forever(cfg: AgentConfig) -> None:
+    server, state = create_server(cfg)
+    http_thread = threading.Thread(
+        target=server.serve_forever,
+        name="orch-http",
+        daemon=True,
+    )
+    http_thread.start()
     host, port = cfg.orchestrator.listen_host, cfg.orchestrator.listen_port
-    print(f"[orch] listening http://{host}:{port}/  config={cfg.config_path}")
+    print(
+        f"[orch] listening http://{host}:{port}/  config={cfg.config_path}  "
+        f"registry={state.registry.path}"
+    )
     print(
         "[orch] endpoints: /ui/ /api/ui/* /health /v1/instruments "
         "/v1/agents/register|heartbeat /v1/tools/*"
     )
+    heart: LocalAgentHeartbeater | None = None
     try:
-        server.serve_forever()
+        heart = _start_sidecars(cfg, state)
+        while http_thread.is_alive():
+            http_thread.join(timeout=0.5)
     except KeyboardInterrupt:
         print("\n[orch] shutting down")
     finally:
+        server.shutdown()
+        http_thread.join(timeout=5)
         if heart:
             heart.stop()
         if state.scheduler:

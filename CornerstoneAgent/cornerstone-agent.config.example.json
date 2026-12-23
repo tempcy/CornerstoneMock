@@ -25,7 +25,9 @@
     "embed_local_agent": true
   },
   "privacy": {
-    "redact_sample_names": true
+    "redact_sample_names": true,
+    "zhibao_require_key": false,
+    "zhibao_api_key": ""
   },
   "timeseries": {
     "enabled": true,
@@ -60,5 +62,36 @@
     "audit_path": "rules_audit.jsonl",
     "post_notice": false,
     "record_ok": false
+  },
+  "cli": {
+    "port": 54321,
+    "username": "",
+    "password": ""
+  },
+  "update": {
+    "enabled": true,
+    "share_path": "",
+    "username": "",
+    "password": "",
+    "ftp_path_encoding": "gbk",
+    "check_interval_s": 3600,
+    "auto_apply": false,
+    "apply_after": "",
+    "apply_before": ""
+  },
+  "instrument_update": {
+    "enabled": true,
+    "share_path": "",
+    "username": "",
+    "password": "",
+    "ftp_path_encoding": "gbk",
+    "update_tokens": {},
+    "auto_push": false,
+    "max_retries": 2,
+    "retry_delay_s": 30,
+    "apply_after": "",
+    "apply_before": "",
+    "push_timeout_s": 600,
+    "poll_interval_s": 5
   }
 }

@@ -4,13 +4,49 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Optional
 
+from datetime import datetime, timedelta, timezone
+
 from .bridge_client import BridgeClient, BridgeError
 from .collect import ENDPOINT_SPECS, build_endpoint_queries, resolve_endpoint_aliases
 from .envelopes import make_result, utc_iso
 from .privacy import redact_value
+from .rq_catalog import catalog_payload
+from .rq_client import query_rq
 from .snapshots import SnapshotStore, new_snapshot_id
 
 Handler = Callable[[BridgeClient, dict[str, Any], dict[str, Any]], dict[str, Any]]
+
+
+def _cli_cfg(ctx: dict[str, Any]) -> dict[str, Any]:
+    c = ctx.get("cli")
+    return dict(c) if isinstance(c, dict) else {}
+
+
+def _rq(
+    bridge: BridgeClient,
+    ctx: dict[str, Any],
+    alias: str,
+    *,
+    query: dict[str, Any] | None = None,
+    xml_params: dict[str, Any] | None = None,
+    timeout_s: float = 120.0,
+) -> dict[str, Any]:
+    return query_rq(
+        bridge,
+        alias,
+        query=query,
+        xml_params=xml_params,
+        cli=_cli_cfg(ctx),
+        timeout_s=timeout_s,
+    )
+
+
+def _gmt_window(hours: float = 24.0) -> tuple[str, str]:
+    """LogData/MondoData 用的 GMT 字符串（MM/DD/YYYY HH:MM:SS.fffff）。"""
+    end = datetime.now(timezone.utc) + timedelta(hours=1)
+    start = end - timedelta(hours=hours + 1)
+    fmt = "%m/%d/%Y %H:%M:%S.00000"
+    return start.strftime(fmt), end.strftime(fmt)
 
 
 def _status_summary(status: dict[str, Any]) -> dict[str, Any]:
@@ -338,6 +374,210 @@ def handle_operator_notice(
     }
 
 
+def handle_get_identity(bridge: BridgeClient, params: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
+    return {"instrument_info": _rq(bridge, ctx, "instrument-info", timeout_s=float(params.get("timeout_s") or 60))}
+
+
+def handle_get_runtime(bridge: BridgeClient, params: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
+    include = params.get("include") or ["status", "status-check", "automation-status", "gas-state", "next-to-analyze"]
+    if isinstance(include, str):
+        include = [x.strip() for x in include.split(",") if x.strip()]
+    allowed = {
+        "status",
+        "status-check",
+        "automation-status",
+        "gas-state",
+        "next-to-analyze",
+        "qc-status",
+    }
+    out: dict[str, Any] = {}
+    for alias in include:
+        a = str(alias).strip().lower()
+        if a not in allowed:
+            out[a] = {"ok": False, "error": f"include not allowed: {a}"}
+            continue
+        q: dict[str, Any] = {}
+        xp: dict[str, Any] = {}
+        if a == "qc-status":
+            mk = str(params.get("method_key") or "").strip()
+            if not mk:
+                out[a] = {"ok": False, "error": "qc-status needs method_key"}
+                continue
+            q["method_key"] = mk
+            xp["method_key"] = mk
+        out[a] = _rq(bridge, ctx, a, query=q or None, xml_params=xp or None)
+    return {"runtime": out}
+
+
+def handle_get_environment(bridge: BridgeClient, params: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
+    data: dict[str, Any] = {
+        "ambients": _rq(bridge, ctx, "ambients"),
+        "status_widgets": _rq(bridge, ctx, "status-widgets"),
+    }
+    key = str(params.get("ambient_key") or params.get("key") or "").strip()
+    if key:
+        data["ambient"] = _rq(bridge, ctx, "ambient", query={"key": key}, xml_params={"key": key})
+    return data
+
+
+def handle_get_maintenance_io(bridge: BridgeClient, params: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
+    scope = params.get("scope") or ["counters", "prerequisites", "digital-io", "detectors"]
+    if isinstance(scope, str):
+        scope = [x.strip() for x in scope.split(",") if x.strip()]
+    allowed = {
+        "counters",
+        "counter",
+        "prerequisites",
+        "prerequisite",
+        "digital-io",
+        "detectors",
+        "solenoid",
+        "switch",
+        "valve-states",
+    }
+    out: dict[str, Any] = {}
+    for alias in scope:
+        a = str(alias).strip().lower()
+        if a not in allowed:
+            out[a] = {"ok": False, "error": f"scope not allowed: {a}"}
+            continue
+        q: dict[str, Any] = {}
+        xp: dict[str, Any] = {}
+        if a in ("counter", "prerequisite", "solenoid", "switch"):
+            key = str(params.get("key") or "").strip()
+            if not key:
+                out[a] = {"ok": False, "error": f"{a} needs key"}
+                continue
+            q["key"] = key
+            xp["key"] = key
+        out[a] = _rq(bridge, ctx, a, query=q or None, xml_params=xp or None)
+    return {"maintenance_io": out}
+
+
+def handle_get_analysis_data(bridge: BridgeClient, params: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
+    """扩展分析结果：sets / set / reps / stats / plot / detail。"""
+    op = str(params.get("op") or "sets").strip().lower()
+    if op == "sets":
+        return handle_get_sets(bridge, params, ctx)
+    if op == "set_reps":
+        return handle_get_set_reps(bridge, params, ctx)
+    if op == "set":
+        key = str(params.get("set_key") or params.get("key") or "").strip()
+        if not key:
+            raise ValueError("set_key is required")
+        return {"set": _rq(bridge, ctx, "set", query={"key": key}, xml_params={"key": key})}
+    if op == "set_keys":
+        return {"set_keys_ex2": _rq(bridge, ctx, "set-keys-ex2")}
+    if op in ("rep_plot", "rep_detail"):
+        set_key = str(params.get("set_key") or "").strip()
+        tag = str(params.get("tag") if params.get("tag") is not None else "").strip()
+        if not set_key or tag == "":
+            raise ValueError("set_key and tag are required")
+        alias = "rep-plot" if op == "rep_plot" else "rep-detail"
+        q = {"set_key": set_key, "tag": tag}
+        return {op: _rq(bridge, ctx, alias, query=q, xml_params=q)}
+    raise ValueError(f"invalid op '{op}'; expected sets|set|set_reps|set_keys|rep_plot|rep_detail")
+
+
+def handle_get_configuration(bridge: BridgeClient, params: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
+    kind = str(params.get("kind") or "system-parameters").strip().lower()
+    list_kinds = {
+        "system-parameters",
+        "methods",
+        "standards",
+        "transports",
+        "sequences",
+        "reports",
+        "filters",
+        "fields",
+    }
+    detail = {
+        "method": "method",
+        "standard": "standard",
+        "transport": "transport",
+        "sequence": "sequence",
+        "report": "report",
+        "field": "field",
+    }
+    if kind in list_kinds:
+        return {"kind": kind, "data": _rq(bridge, ctx, kind)}
+    if kind in detail:
+        key = str(params.get("key") or params.get("name") or "").strip()
+        if not key:
+            raise ValueError(f"{kind} needs key/name")
+        qn = "name" if kind == "sequence" else "key"
+        q = {qn: key}
+        xp = {"name": key} if kind == "sequence" else {"key": key}
+        return {"kind": kind, "data": _rq(bridge, ctx, detail[kind], query=q, xml_params=xp)}
+    raise ValueError(f"invalid kind '{kind}'")
+
+
+def handle_get_registers(bridge: BridgeClient, params: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
+    reg_type = str(params.get("type") or "double-values").strip().lower()
+    key = str(params.get("key") or "").strip()
+    if reg_type in ("double", "double-value", "double-values"):
+        alias = "double-value" if key else "double-values"
+    elif reg_type in ("string", "string-value", "string-values"):
+        alias = "string-value" if key else "string-values"
+    else:
+        raise ValueError("type must be double-values|string-values (or singular with key)")
+    q = {"key": key} if key else None
+    xp = {"key": key} if key else None
+    return {"type": alias, "data": _rq(bridge, ctx, alias, query=q, xml_params=xp)}
+
+
+def handle_get_instrument_logs(bridge: BridgeClient, params: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
+    op = str(params.get("op") or "list").strip().lower()
+    if op in ("list", "available"):
+        return {"available_logs": _rq(bridge, ctx, "available-logs")}
+    if op == "directory":
+        return {"log_directory": _rq(bridge, ctx, "log-directory")}
+    if op == "message_history":
+        return {"message_history": _rq(bridge, ctx, "message-history")}
+    if op == "exception_directory":
+        return {"exception_directory": _rq(bridge, ctx, "exception-directory")}
+    if op == "mondo_directory":
+        return {"mondo_directory": _rq(bridge, ctx, "mondo-directory")}
+    if op == "mondo_data":
+        pic = str(params.get("pic_id") or "").strip()
+        if not pic:
+            raise ValueError("mondo_data needs pic_id")
+        start = str(params.get("start") or "").strip()
+        end = str(params.get("end") or "").strip()
+        if not start or not end:
+            start, end = _gmt_window(float(params.get("hours") or 24))
+        q = {
+            "pic_id": pic,
+            "start": start,
+            "end": end,
+            "max_entries": int(params.get("max_entries") or 100),
+        }
+        return {"mondo_data": _rq(bridge, ctx, "mondo-data", query=q, xml_params=q)}
+    if op == "data":
+        log = str(params.get("log") or params.get("name") or "").strip()
+        if not log:
+            raise ValueError("log-data needs log/name")
+        start = str(params.get("start") or "").strip()
+        end = str(params.get("end") or "").strip()
+        if not start or not end:
+            start, end = _gmt_window(float(params.get("hours") or 24))
+        q = {
+            "log": log,
+            "start": start,
+            "end": end,
+            "max_entries": int(params.get("max_entries") or 100),
+        }
+        return {"log_data": _rq(bridge, ctx, "log-data", query=q, xml_params=q)}
+    raise ValueError(
+        "invalid op; expected list|directory|data|message_history|exception_directory|mondo_directory|mondo_data"
+    )
+
+
+def handle_list_rq_catalog(bridge: BridgeClient, params: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
+    _ = bridge, params, ctx
+    return catalog_payload()
+
+
 HANDLERS: dict[str, Handler] = {
     "get_status": handle_get_status,
     "get_sets": handle_get_sets,
@@ -345,6 +585,15 @@ HANDLERS: dict[str, Handler] = {
     "collect": handle_collect,
     "operator_notice": handle_operator_notice,
     "rules_eval": handle_rules_eval,
+    "get_identity": handle_get_identity,
+    "get_runtime": handle_get_runtime,
+    "get_environment": handle_get_environment,
+    "get_maintenance_io": handle_get_maintenance_io,
+    "get_analysis_data": handle_get_analysis_data,
+    "get_configuration": handle_get_configuration,
+    "get_registers": handle_get_registers,
+    "get_instrument_logs": handle_get_instrument_logs,
+    "list_rq_catalog": handle_list_rq_catalog,
 }
 
 
@@ -360,6 +609,7 @@ def execute_job(
     lab_id: str = "",
     notice_audit: Any = None,
     rules_audit: Any = None,
+    cli: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     started = time.time()
     job_type = str(job.get("type") or "")
@@ -379,6 +629,7 @@ def execute_job(
         "instrument_id": instrument_id,
         "agent_id": agent_id,
         "lab_id": lab_id,
+        "cli": dict(cli or {}),
     }
     if snapshot_dir:
         ctx["snapshot_store"] = SnapshotStore(snapshot_dir)

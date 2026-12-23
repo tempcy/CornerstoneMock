@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -194,6 +195,23 @@ class TimeseriesStoreTests(unittest.TestCase):
             store._conn.commit()
             self.assertEqual(store.prune(retention_days=1), 1)
             self.assertEqual(store.sample_stats("GC8", hours=24)["samples"], 0)
+            store.close()
+
+    def test_prune_uses_more_than_one_batch(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            store = TimeseriesStore(Path(td) / "ts.sqlite3")
+            old = time.time() - 10 * 86400
+            for i in range(5):
+                store.insert_sample(
+                    instrument_id="GC8",
+                    ok=True,
+                    ts_epoch=old,
+                    job_id="status",
+                )
+            store.insert_sample(instrument_id="GC8", ok=True, job_id="status")
+            removed = store.prune(retention_days=1, job_id="status", batch_size=2)
+            self.assertEqual(removed, 5)
+            self.assertEqual(store.sample_stats("GC8", hours=1)["samples"], 1)
             store.close()
 
     def test_migrate_job_id_on_legacy_db(self) -> None:

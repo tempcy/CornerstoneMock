@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Cornerstone Agent</title>
+  <title>Cornerstone Agent网关</title>
   <link rel="stylesheet" href="/ui/styles.css"/>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">Cornerstone <span class="accent">Agent</span></div>
+      <div class="brand">Cornerstone <span class="accent">Agent网关</span></div>
       <div class="topbar-meta">
         <span id="hdr-lab" class="meta-pill">—</span>
         <span id="hdr-ver" class="meta-muted">—</span>
@@ -21,6 +21,7 @@
     <nav class="main-nav" role="navigation" aria-label="主导航">
       <button type="button" class="nav-top active" data-view="status">状态</button>
       <button type="button" class="nav-top" data-view="timeseries">时序</button>
+      <button type="button" class="nav-top" data-view="push">仪器更新</button>
       <button type="button" class="nav-top" data-view="config">配置</button>
     </nav>
   </header>
@@ -169,35 +170,134 @@
     </section>
   </main>
 
+  <main id="view-push" class="view hidden">
+    <section class="panel">
+      <div class="panel-toolbar">
+        <h1 class="panel-title">仪器整包推送</h1>
+        <div class="toolbar-actions">
+          <button type="button" id="btn-push-refresh" class="btn">刷新</button>
+          <button type="button" id="btn-push-check" class="btn">检查在线包</button>
+          <button type="button" id="btn-push-save-src" class="btn primary">保存设置</button>
+          <button type="button" id="btn-push-go" class="btn">推送所选</button>
+          <button type="button" id="btn-push-retry" class="btn">重试失败项</button>
+          <button type="button" id="btn-push-all" class="btn">全选可推送</button>
+          <button type="button" id="btn-push-none" class="btn">全不选</button>
+        </div>
+      </div>
+      <div id="push-banner" class="banner hidden"></div>
+      <p class="hint">把 Cornerstone Mock 安装包推到所选仪器的网桥。仪器侧仍要在网桥控制台确认安装。Agent网关自身的更新在控制台执行。改完安装包地址等设置后先点「保存设置」。</p>
+      <div class="cfg-form">
+        <label>仪器安装包地址 <input id="push-share" type="text" placeholder="http://…/MockReleases 或 ftp:// 或共享目录"/></label>
+        <label>用户名 <input id="push-user" type="text"/></label>
+        <label>密码 <input id="push-pass" type="password" autocomplete="new-password" placeholder="留空则不修改"/></label>
+        <label>FTP 路径编码 <input id="push-enc" type="text" value="gbk"/></label>
+        <label class="check"><input id="push-enabled" type="checkbox" checked/> 启用仪器包更新</label>
+      </div>
+      <p id="push-meta" class="meta-line"></p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>仪器</th>
+              <th>Bridge</th>
+              <th>状态</th>
+              <th>Token</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="push-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
   <main id="view-config" class="view hidden">
     <section class="panel">
       <div class="panel-toolbar">
         <h1 class="panel-title">配置</h1>
         <div class="toolbar-actions">
           <button type="button" id="btn-cfg-refresh" class="btn">刷新</button>
+          <button type="button" id="btn-cfg-generate" class="btn" hidden>生成配置文件</button>
+          <button type="button" id="btn-cfg-save" class="btn primary">保存配置</button>
           <button type="button" id="btn-cfg-copy" class="btn">复制 JSON</button>
         </div>
       </div>
       <div id="config-banner" class="banner hidden"></div>
-      <p class="hint">身份 / 编排仍只读。采集任务可在此保存并热加载（只改配置文件的 timeseries，不碰 instruments[]）。各仪器 Bridge 地址见下方 instruments[]。</p>
+      <p class="hint">没有正式配置文件时，按向导先设本机监听并放行防火墙，再填写仪器并测试连接。已有配置则在下面直接修改。身份、仪器和采集任务保存后立即生效；监听地址写入后需重启 Agent 才生效。</p>
 
+      <div id="cfg-wizard" class="cfg-card cfg-card-wide" hidden>
+        <ol class="wizard-steps">
+          <li id="wiz-mark-net" class="active">1 本机网络</li>
+          <li id="wiz-mark-inst">2 仪器连接</li>
+        </ol>
+        <div id="wiz-pane-net">
+          <p class="hint">监听选「全部网卡」后，其他电脑才能打开运维台，需要放行对应端口的入站防火墙。选「仅本机」时不必放行。</p>
+          <div id="wiz-net-banner" class="banner hidden"></div>
+          <div class="cfg-form">
+            <label>监听地址 <select id="wiz-host"></select></label>
+            <label>端口 <input id="wiz-port" type="number" min="1" max="65535" value="8090"/></label>
+          </div>
+          <p id="wiz-addrs" class="hint"></p>
+          <p id="wiz-fw" class="hint">正在检查防火墙…</p>
+          <div class="toolbar-actions wizard-actions">
+            <button type="button" id="wiz-fw-open" class="btn">开通防火墙</button>
+            <button type="button" id="wiz-next" class="btn primary">下一步：仪器连接</button>
+          </div>
+        </div>
+        <div id="wiz-pane-inst" hidden>
+          <p class="hint">每台仪器填写编号和 Bridge 地址后点测试。测试失败仍可生成配置，仪器恢复后再测。</p>
+          <div id="wiz-inst-banner" class="banner hidden"></div>
+          <div class="cfg-form">
+            <label>单位 org_id <input id="wiz-org" type="text"/></label>
+            <label>实验室 lab_id <input id="wiz-lab" type="text"/></label>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>仪器</th>
+                  <th>Bridge 地址</th>
+                  <th>测试结果</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="wiz-inst-tbody"></tbody>
+            </table>
+          </div>
+          <div class="toolbar-actions wizard-actions">
+            <button type="button" id="wiz-inst-add" class="btn">添加仪器</button>
+            <button type="button" id="wiz-test-all" class="btn">测试全部</button>
+            <button type="button" id="wiz-back" class="btn">上一步</button>
+            <button type="button" id="wiz-generate" class="btn primary">生成配置文件</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="cfg-editor">
       <div class="cfg-grid">
         <div class="cfg-card">
           <h2>实验室身份</h2>
-          <dl id="cfg-identity" class="kv"></dl>
+          <div id="cfg-identity" class="cfg-form"></div>
         </div>
         <div class="cfg-card">
           <h2>编排</h2>
-          <dl id="cfg-orch" class="kv"></dl>
+          <div id="cfg-orch" class="cfg-form"></div>
         </div>
         <div class="cfg-card">
           <h2>隐私</h2>
-          <dl id="cfg-privacy" class="kv"></dl>
+          <div id="cfg-privacy" class="cfg-form"></div>
         </div>
         <div class="cfg-card">
           <h2>时序 A1</h2>
-          <dl id="cfg-ts" class="kv"></dl>
+          <div id="cfg-ts" class="cfg-form"></div>
         </div>
+      </div>
+
+      <div class="cfg-card cfg-card-wide">
+        <h2>安装包更新</h2>
+        <p class="hint">这里只保存 Agent 安装包的更新设置。检查和安装在本机控制台进行。</p>
+        <div id="cfg-update" class="cfg-form"></div>
       </div>
 
       <div class="cfg-card cfg-card-wide">
@@ -214,7 +314,13 @@
       </div>
 
       <div class="cfg-card cfg-card-wide">
-        <h2>instruments[]</h2>
+        <div class="panel-toolbar">
+          <h2>instruments[]</h2>
+          <div class="toolbar-actions">
+            <button type="button" id="btn-inst-add" class="btn">添加仪器</button>
+          </div>
+        </div>
+        <p class="hint">每台仪器单独填写 Bridge 地址。agent_id / lab_id / org_id 可留空，留空时按实验室身份自动生成。</p>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
@@ -222,7 +328,9 @@
                 <th>instrument_id</th>
                 <th>agent_id</th>
                 <th>lab_id</th>
+                <th>org_id</th>
                 <th>bridge_url</th>
+                <th></th>
               </tr>
             </thead>
             <tbody id="cfg-inst-tbody"></tbody>
@@ -232,6 +340,7 @@
 
       <p id="config-meta" class="meta-line"></p>
       <pre id="cfg-json" class="json-block" hidden></pre>
+      </div>
     </section>
   </main>
 

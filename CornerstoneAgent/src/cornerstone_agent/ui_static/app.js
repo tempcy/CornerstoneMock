@@ -6,6 +6,7 @@
   var lastInstruments = [];
   var lastCatalog = [];
   var draftJobs = [];
+  var draftInstruments = null;
   var lastTsPayload = null;
   var selectedSampleId = null;
   var tsApplyGen = 0;
@@ -242,7 +243,9 @@
     var host = $("jobs-editor");
     if (!host) return;
     var catalog = lastCatalog.length ? lastCatalog : [];
-    var insts = (lastConfigJson && lastConfigJson.instruments) || lastInstruments || [];
+    var insts = draftInstruments != null
+      ? draftInstruments
+      : ((lastConfigJson && lastConfigJson.instruments) || lastInstruments || []);
     host.innerHTML = "";
     if (!draftJobs.length) {
       host.innerHTML = '<p class="muted">暂无任务。点「添加任务」或保存默认 Widgets / Ambients。</p>';
@@ -283,62 +286,420 @@
     });
   }
 
+  function cfgInput(id, label, value, kind) {
+    var type = kind || "text";
+    return '<label>' + escapeHtml(label) +
+      '<input id="' + id + '" type="' + type + '" value="' + escapeHtml(value == null ? "" : value) + '"/></label>';
+  }
+
+  function cfgCheck(id, label, checked) {
+    return '<label class="check"><span><input id="' + id + '" type="checkbox"' +
+      (checked ? " checked" : "") + "/> " + escapeHtml(label) + "</span></label>";
+  }
+
+  function cfgSecret(id, label, alreadySet) {
+    return '<label>' + escapeHtml(label) +
+      '<input id="' + id + '" type="password" value="" autocomplete="new-password" placeholder="' +
+      escapeHtml(alreadySet ? "已设置，留空则不修改" : "未设置") + '"/></label>';
+  }
+
+  function renderInstrumentRows() {
+    var tbody = $("cfg-inst-tbody");
+    if (!tbody) return;
+    tbody.innerHTML = "";
+    draftInstruments.forEach(function (row, idx) {
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td><input class="cfg-inst-input" data-inst="' + idx + '" data-field="instrument_id" value="' + escapeHtml(row.instrument_id || "") + '"/></td>' +
+        '<td><input class="cfg-inst-input" data-inst="' + idx + '" data-field="agent_id" value="' + escapeHtml(row.agent_id || "") + '"/></td>' +
+        '<td><input class="cfg-inst-input" data-inst="' + idx + '" data-field="lab_id" value="' + escapeHtml(row.lab_id || "") + '"/></td>' +
+        '<td><input class="cfg-inst-input" data-inst="' + idx + '" data-field="org_id" value="' + escapeHtml(row.org_id || "") + '"/></td>' +
+        '<td><input class="cfg-inst-input" data-inst="' + idx + '" data-field="bridge_url" value="' + escapeHtml(row.bridge_url || "") + '"/></td>' +
+        '<td><button type="button" class="btn" data-del-inst="' + idx + '">删除</button></td>';
+      tbody.appendChild(tr);
+    });
+  }
+
   function renderConfig(data) {
     lastConfigJson = data;
     var idn = data.identity || {};
     var orch = data.orchestrator || {};
     var priv = data.privacy || {};
-
-    fillKv($("cfg-identity"), [
-      ["org_id", idn.org_id],
-      ["lab_id", idn.lab_id],
-      ["instrument_id", idn.instrument_id],
-      ["agent_id", idn.agent_id],
-    ]);
-    fillKv($("cfg-orch"), [
-      ["listen", (orch.listen_host || "") + ":" + (orch.listen_port || "")],
-      ["heartbeat_interval_s", orch.heartbeat_interval_s],
-      ["online_ttl_s", orch.online_ttl_s],
-      ["embed_local_agent", orch.embed_local_agent],
-      ["registry_path", orch.registry_path],
-      ["snapshot_dir", orch.snapshot_dir],
-    ]);
-    fillKv($("cfg-privacy"), [
-      ["redact_sample_names", priv.redact_sample_names],
-    ]);
+    var upd = data.update || {};
     var ts = data.timeseries || {};
+
+    if ($("cfg-identity")) {
+      $("cfg-identity").innerHTML =
+        cfgInput("cfg-org", "org_id", idn.org_id) +
+        cfgInput("cfg-lab", "lab_id", idn.lab_id) +
+        cfgInput("cfg-iid", "instrument_id", idn.instrument_id) +
+        cfgInput("cfg-agent", "agent_id", idn.agent_id);
+    }
+    if ($("cfg-orch")) {
+      $("cfg-orch").innerHTML =
+        cfgInput("cfg-listen-host", "listen_host", orch.listen_host) +
+        cfgInput("cfg-listen-port", "listen_port", orch.listen_port, "number") +
+        cfgInput("cfg-hb", "heartbeat_s", orch.heartbeat_interval_s, "number") +
+        cfgInput("cfg-ttl", "online_ttl_s", orch.online_ttl_s, "number") +
+        cfgCheck("cfg-embed", "embed_local_agent", orch.embed_local_agent !== false) +
+        cfgInput("cfg-registry", "registry_path", orch.registry_path) +
+        cfgInput("cfg-snapshot", "snapshot_dir", orch.snapshot_dir);
+    }
+    if ($("cfg-privacy")) {
+      $("cfg-privacy").innerHTML =
+        cfgCheck("cfg-redact", "隐藏样品名称", priv.redact_sample_names !== false) +
+        cfgCheck("cfg-zhibao-key", "智宝访问需要密钥", !!priv.zhibao_require_key) +
+        cfgSecret("cfg-zhibao-secret", "智宝密钥", !!priv.zhibao_key_set) +
+        '<p class="hint">开启后，智宝调用 /v1/tools 须带 Authorization: Bearer 密钥，或请求头 X-Api-Key。运维网页不使用这把密钥。</p>';
+    }
+    if ($("cfg-update")) {
+      $("cfg-update").innerHTML =
+        cfgCheck("cfg-update-enabled", "启用检查", upd.enabled !== false) +
+        cfgInput("cfg-update-url", "更新地址", upd.share_path) +
+        cfgInput("cfg-update-user", "用户名", upd.username) +
+        cfgSecret("cfg-update-pass", "密码", !!upd.password_set) +
+        cfgInput("cfg-update-enc", "FTP 路径编码", upd.ftp_path_encoding || "gbk") +
+        cfgInput("cfg-update-interval", "检查间隔(秒)", upd.check_interval_s || 3600, "number") +
+        cfgInput("cfg-update-after", "维护窗口起", upd.apply_after || "") +
+        cfgInput("cfg-update-before", "维护窗口止", upd.apply_before || "") +
+        cfgCheck("cfg-update-auto", "允许自动安装", !!upd.auto_apply);
+    }
     if ($("cfg-ts")) {
       var jobs = ts.jobs || [];
-      fillKv($("cfg-ts"), [
-        ["enabled", ts.enabled],
-        ["timeout_s", ts.timeout_s],
-        ["db_path", ts.db_path],
-        ["jobs", jobs.length],
-      ]);
+      $("cfg-ts").innerHTML =
+        cfgCheck("cfg-ts-enabled", "enabled", ts.enabled !== false) +
+        cfgInput("cfg-ts-timeout", "timeout_s", ts.timeout_s, "number") +
+        cfgInput("cfg-ts-db", "db_path", ts.db_path) +
+        '<p class="hint">任务 ' + jobs.length + ' 个，在下方采集任务里改。</p>';
     }
     lastCatalog = data.catalog || lastCatalog || [];
     draftJobs = (ts.jobs || []).map(function (j) { return Object.assign({}, j, {
       endpoints: (j.endpoints || []).slice(),
       instrument_ids: (j.instrument_ids || []).slice(),
     }); });
-    renderJobsEditor();
-
-    var tbody = $("cfg-inst-tbody");
-    tbody.innerHTML = "";
-    (data.instruments || []).forEach(function (row) {
-      var tr = document.createElement("tr");
-      tr.innerHTML =
-        "<td><strong>" + escapeHtml(row.instrument_id) + "</strong></td>" +
-        '<td class="mono muted">' + escapeHtml(row.agent_id || "") + "</td>" +
-        "<td>" + escapeHtml(row.lab_id || "") + "</td>" +
-        '<td class="mono">' + escapeHtml(row.bridge_url || "") + "</td>";
-      tbody.appendChild(tr);
+    draftInstruments = (data.instruments || []).map(function (row) {
+      return {
+        instrument_id: row.instrument_id || "",
+        agent_id: row.agent_id || "",
+        lab_id: row.lab_id || "",
+        org_id: row.org_id || "",
+        bridge_url: row.bridge_url || "",
+      };
     });
+    renderJobsEditor();
+    renderInstrumentRows();
 
-    $("config-meta").textContent =
-      (data.read_only ? "只读 · " : "采集任务可保存 · ") + (data.config_path || "");
+    var gen = $("btn-cfg-generate");
+    if (gen) gen.hidden = !data.needs_generate;
+    var where = data.config_path || "";
+    var prefix = data.needs_generate ? "尚未生成配置文件 · 将写入 " : "配置文件 · ";
+    if (data.loaded_example && data.loaded_from) {
+      prefix = "当前加载示例，生成后写入 ";
+    }
+    $("config-meta").textContent = prefix + where;
+    if ($("ft-config") && where) {
+      $("ft-config").textContent = where;
+      $("ft-config").title = where;
+    }
     $("cfg-json").textContent = JSON.stringify(data, null, 2);
     setBanner("config-banner", "", "");
+    applyWizard(data);
+  }
+
+  var wizardStarted = false;
+  var wizardRows = [];
+
+  function applyWizard(data) {
+    var wiz = $("cfg-wizard");
+    var editor = $("cfg-editor");
+    if (!wiz || !editor) return;
+    var show = !!data.needs_generate;
+    wiz.hidden = !show;
+    editor.hidden = show;
+    if ($("btn-cfg-save")) $("btn-cfg-save").hidden = show;
+    if ($("btn-cfg-generate")) $("btn-cfg-generate").hidden = true;
+    if (!show || wizardStarted) return;
+    wizardStarted = true;
+    var idn = data.identity || {};
+    var orch = data.orchestrator || {};
+    if ($("wiz-org")) $("wiz-org").value = idn.org_id || "";
+    if ($("wiz-lab")) $("wiz-lab").value = idn.lab_id || "";
+    if ($("wiz-port")) $("wiz-port").value = orch.listen_port || 8090;
+    wizardRows = [{ instrument_id: "", bridge_url: "http://", result: "", ok: null }];
+    renderWizardRows();
+    showWizardPane("net");
+    loadWizardNetwork(data.loaded_example ? "0.0.0.0" : (orch.listen_host || "0.0.0.0"));
+  }
+
+  function showWizardPane(name) {
+    var net = $("wiz-pane-net");
+    var inst = $("wiz-pane-inst");
+    if (net) net.hidden = name !== "net";
+    if (inst) inst.hidden = name !== "inst";
+    var markNet = $("wiz-mark-net");
+    var markInst = $("wiz-mark-inst");
+    if (markNet) markNet.classList.toggle("active", name === "net");
+    if (markInst) markInst.classList.toggle("active", name === "inst");
+  }
+
+  function fillWizardHosts(addresses, preferred) {
+    var sel = $("wiz-host");
+    if (!sel) return;
+    var current = sel.value;
+    var options = [
+      { value: "0.0.0.0", label: "0.0.0.0（全部网卡）" },
+      { value: "127.0.0.1", label: "127.0.0.1（仅本机）" },
+    ];
+    (addresses || []).forEach(function (ip) {
+      options.push({ value: ip, label: ip });
+    });
+    sel.innerHTML = "";
+    options.forEach(function (opt) {
+      var node = document.createElement("option");
+      node.value = opt.value;
+      node.textContent = opt.label;
+      sel.appendChild(node);
+    });
+    var want = current || preferred || "0.0.0.0";
+    sel.value = want;
+    if (!sel.value) sel.value = "0.0.0.0";
+  }
+
+  function paintFirewall(fw) {
+    var el = $("wiz-fw");
+    if (!el) return;
+    var host = $("wiz-host") ? $("wiz-host").value : "";
+    var text = (fw && fw.message) || "";
+    if (host === "127.0.0.1") text += "。仅本机监听时，其他电脑无法访问，不必放行入站。";
+    else if (fw && !fw.enabled) text += "。其他电脑要访问运维台，请开通防火墙。";
+    el.textContent = text;
+  }
+
+  async function loadWizardNetwork(preferredHost) {
+    var port = Number($("wiz-port") && $("wiz-port").value) || 8090;
+    try {
+      var out = await fetchJson("/api/ui/setup/network?port=" + encodeURIComponent(port));
+      var data = out.data || {};
+      if (!data.ok) {
+        setBanner("wiz-net-banner", data.message || data.error || "读取本机网络失败", "err");
+        return;
+      }
+      fillWizardHosts(data.addresses || [], preferredHost || data.listen_host);
+      var addrs = data.addresses || [];
+      if ($("wiz-addrs")) {
+        $("wiz-addrs").textContent = addrs.length
+          ? "本机地址：" + addrs.join("、")
+          : "没有发现可供其他电脑访问的 IPv4 地址。";
+      }
+      paintFirewall(data.firewall || {});
+      setBanner("wiz-net-banner", "", "");
+    } catch (e) {
+      setBanner("wiz-net-banner", String(e.message || e), "err");
+    }
+  }
+
+  function renderWizardRows() {
+    var tbody = $("wiz-inst-tbody");
+    if (!tbody) return;
+    tbody.innerHTML = "";
+    wizardRows.forEach(function (row, idx) {
+      var tr = document.createElement("tr");
+      var klass = row.ok === true ? "wiz-ok" : (row.ok === false ? "wiz-bad" : "");
+      tr.innerHTML =
+        '<td><input class="cfg-inst-input" data-wiz="' + idx + '" data-field="instrument_id" value="' + escapeHtml(row.instrument_id || "") + '"/></td>' +
+        '<td><input class="cfg-inst-input" data-wiz="' + idx + '" data-field="bridge_url" value="' + escapeHtml(row.bridge_url || "") + '"/></td>' +
+        '<td class="' + klass + '">' + escapeHtml(row.result || "未测试") + "</td>" +
+        '<td><button type="button" class="btn" data-wiz-test="' + idx + '">测试</button> ' +
+        '<button type="button" class="btn" data-wiz-del="' + idx + '">删除</button></td>';
+      tbody.appendChild(tr);
+    });
+  }
+
+  function syncWizardRowsFromDom() {
+    document.querySelectorAll("#wiz-inst-tbody tr").forEach(function (tr, idx) {
+      if (!wizardRows[idx]) return;
+      tr.querySelectorAll("input").forEach(function (input) {
+        wizardRows[idx][input.getAttribute("data-field")] = input.value;
+      });
+    });
+  }
+
+  async function probeWizardRow(idx) {
+    syncWizardRowsFromDom();
+    var row = wizardRows[idx];
+    if (!row) return;
+    row.result = "测试中…";
+    row.ok = null;
+    renderWizardRows();
+    try {
+      var out = await fetchJson("/api/ui/setup/probe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ bridge_url: row.bridge_url }),
+      });
+      var data = out.data || {};
+      row.result = data.message || data.error || "测试失败";
+      row.ok = !!(data.ok && data.bridge_reachable);
+    } catch (e) {
+      row.result = String(e.message || e);
+      row.ok = false;
+    }
+    renderWizardRows();
+  }
+
+  async function generateFromWizard() {
+    syncWizardRowsFromDom();
+    var org = ($("wiz-org") && $("wiz-org").value || "").trim();
+    var lab = ($("wiz-lab") && $("wiz-lab").value || "").trim();
+    var host = ($("wiz-host") && $("wiz-host").value || "").trim();
+    var port = Number($("wiz-port") && $("wiz-port").value);
+    if (!host || !(port >= 1 && port <= 65535)) {
+      setBanner("wiz-inst-banner", "监听地址或端口无效", "err");
+      return;
+    }
+    if (!org || !lab) {
+      setBanner("wiz-inst-banner", "请填写单位和实验室", "err");
+      return;
+    }
+    var rows = wizardRows.map(function (row) {
+      return {
+        instrument_id: String(row.instrument_id || "").trim(),
+        bridge_url: String(row.bridge_url || "").trim(),
+        agent_id: "",
+        lab_id: lab,
+        org_id: org,
+      };
+    }).filter(function (row) { return row.instrument_id && row.bridge_url; });
+    if (!rows.length) {
+      setBanner("wiz-inst-banner", "至少填写一台仪器的编号和 Bridge 地址", "err");
+      return;
+    }
+    var base = lastConfigJson || {};
+    var payload = {
+      identity: {
+        org_id: org,
+        lab_id: lab,
+        instrument_id: rows[0].instrument_id,
+        agent_id: (base.identity && base.identity.agent_id) || "",
+      },
+      bridge: {
+        base_url: rows[0].bridge_url,
+        timeout_s: (base.bridge && base.bridge.timeout_s) || 60,
+      },
+      orchestrator: Object.assign({}, base.orchestrator || {}, {
+        listen_host: host,
+        listen_port: port,
+      }),
+      instruments: rows,
+      privacy: base.privacy || { redact_sample_names: true },
+      timeseries: base.timeseries,
+    };
+    var btn = $("wiz-generate");
+    if (btn) btn.disabled = true;
+    try {
+      var out = await fetchJson("/api/ui/config/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      var data = out.data || {};
+      if (!data.ok) {
+        setBanner("wiz-inst-banner", data.message || data.error || "生成失败", "err");
+        return;
+      }
+      var failed = wizardRows.filter(function (row) { return row.ok === false; }).length;
+      var extra = (data.restart_required || []).join("；");
+      var text = "已生成配置文件" + (data.config_path ? " · " + data.config_path : "");
+      if (failed) text += "。有 " + failed + " 台仪器测试未通过";
+      if (extra) text += "。" + extra;
+      if (data.config) renderConfig(data.config);
+      setBanner("config-banner", text, failed ? "" : "ok");
+    } catch (e) {
+      setBanner("wiz-inst-banner", String(e.message || e), "err");
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  function valOf(id) {
+    var el = $(id);
+    return el ? String(el.value || "").trim() : "";
+  }
+
+  function checkedOf(id) {
+    var el = $(id);
+    return !!(el && el.checked);
+  }
+
+  function collectConfigPayload() {
+    var ts = (lastConfigJson && lastConfigJson.timeseries) || {};
+    return {
+      identity: {
+        org_id: valOf("cfg-org"),
+        lab_id: valOf("cfg-lab"),
+        instrument_id: valOf("cfg-iid"),
+        agent_id: valOf("cfg-agent"),
+      },
+      orchestrator: {
+        listen_host: valOf("cfg-listen-host"),
+        listen_port: Number(valOf("cfg-listen-port")) || 8090,
+        heartbeat_interval_s: Number(valOf("cfg-hb")) || 30,
+        online_ttl_s: Number(valOf("cfg-ttl")) || 90,
+        embed_local_agent: checkedOf("cfg-embed"),
+        registry_path: valOf("cfg-registry"),
+        snapshot_dir: valOf("cfg-snapshot"),
+      },
+      privacy: {
+        redact_sample_names: checkedOf("cfg-redact"),
+        zhibao_require_key: checkedOf("cfg-zhibao-key"),
+        zhibao_api_key: valOf("cfg-zhibao-secret"),
+      },
+      update: {
+        enabled: checkedOf("cfg-update-enabled"),
+        share_path: valOf("cfg-update-url"),
+        username: valOf("cfg-update-user"),
+        password: valOf("cfg-update-pass"),
+        ftp_path_encoding: valOf("cfg-update-enc") || "gbk",
+        check_interval_s: Number(valOf("cfg-update-interval")) || 3600,
+        apply_after: valOf("cfg-update-after"),
+        apply_before: valOf("cfg-update-before"),
+        auto_apply: checkedOf("cfg-update-auto"),
+      },
+      instruments: (draftInstruments || []).map(function (row) {
+        return {
+          instrument_id: String(row.instrument_id || "").trim(),
+          agent_id: String(row.agent_id || "").trim(),
+          lab_id: String(row.lab_id || "").trim(),
+          org_id: String(row.org_id || "").trim(),
+          bridge_url: String(row.bridge_url || "").trim(),
+        };
+      }),
+      timeseries: {
+        enabled: checkedOf("cfg-ts-enabled"),
+        timeout_s: Number(valOf("cfg-ts-timeout")) || ts.timeout_s || 90,
+        db_path: valOf("cfg-ts-db") || ts.db_path || "agent_timeseries.sqlite3",
+        jobs: readJobsFromEditor(),
+      },
+    };
+  }
+
+  async function submitConfig(path, okText) {
+    var out = await fetchJson(path, {
+      method: path.indexOf("generate") >= 0 ? "POST" : "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(collectConfigPayload()),
+    });
+    var d = out.data || {};
+    if (!d.ok) {
+      var msg = d.message || d.error || "保存失败";
+      setBanner("config-banner", msg, "err");
+      return;
+    }
+    var extra = (d.restart_required || []).join("；");
+    var text = okText + (d.config_path ? " · " + d.config_path : "");
+    if (extra) text += "。 " + extra;
+    if (d.config) renderConfig(d.config);
+    setBanner("config-banner", text, "ok");
   }
 
   async function refreshConfig() {
@@ -542,6 +903,20 @@
     syncTsScrollHeight();
   }
 
+  function formatNumericValue(v) {
+    if (v == null || v === "") return "—";
+    if (typeof v === "boolean") return String(v);
+    var n = Number(v);
+    if (isNaN(n) || !isFinite(n)) return String(v);
+    if (Number.isInteger(n)) return String(n);
+    var a = Math.abs(n);
+    if (a >= 1000) return String(Math.round(n));
+    if (a >= 100) return n.toFixed(1);
+    if (a >= 10) return n.toFixed(2);
+    if (a >= 1) return n.toFixed(3);
+    return n.toFixed(4);
+  }
+
   function renderLatestPoints(bundle) {
     var ltb = $("ts-latest-tbody");
     var cap = $("ts-latest-caption");
@@ -566,7 +941,7 @@
       var tr = document.createElement("tr");
       tr.innerHTML =
         '<td class="mono">' + escapeHtml(metricLabel(row.metric)) + "</td>" +
-        "<td>" + escapeHtml(row.value) + "</td>" +
+        "<td>" + escapeHtml(formatNumericValue(row.value)) + "</td>" +
         "<td class=\"muted\">" + escapeHtml(row.unit || "") + "</td>";
       ltb.appendChild(tr);
     });
@@ -657,8 +1032,8 @@
     ctx.stroke();
     ctx.fillStyle = "#9aa0a6";
     ctx.font = "11px sans-serif";
-    ctx.fillText(String(max), 2, pad + 4);
-    ctx.fillText(String(min), 2, h - 4);
+    ctx.fillText(formatNumericValue(max), 2, pad + 4);
+    ctx.fillText(formatNumericValue(min), 2, h - 4);
   }
 
   async function refreshTimeseries(opts) {
@@ -741,16 +1116,168 @@
   }
 
   function showView(name) {
-    $("view-status").classList.toggle("hidden", name !== "status");
-    $("view-config").classList.toggle("hidden", name !== "config");
-    var tsView = $("view-timeseries");
-    if (tsView) tsView.classList.toggle("hidden", name !== "timeseries");
+    ["status", "timeseries", "push", "config"].forEach(function (id) {
+      var el = $("view-" + id);
+      if (el) el.classList.toggle("hidden", name !== id);
+    });
     document.querySelectorAll(".nav-top").forEach(function (btn) {
       btn.classList.toggle("active", btn.getAttribute("data-view") === name);
     });
+    if (name !== "push" && pushTimer) {
+      clearInterval(pushTimer);
+      pushTimer = null;
+    }
     if (name === "config") refreshConfig();
     else if (name === "timeseries") refreshTimeseries();
+    else if (name === "push") refreshPush();
     else refreshStatus();
+  }
+
+  var pushTimer = null;
+  var pushOverview = null;
+
+  function pushCheckedIds() {
+    return Array.prototype.map.call(document.querySelectorAll(".push-check:checked"), function (el) {
+      return el.getAttribute("data-id");
+    }).filter(Boolean);
+  }
+
+  function renderPush(data) {
+    pushOverview = data || {};
+    var iu = (lastConfigJson && lastConfigJson.instrument_update) || {};
+    var share = $("push-share");
+    if (share && document.activeElement !== share) share.value = data.share_path || iu.share_path || "";
+    var user = $("push-user");
+    if (user && document.activeElement !== user) user.value = data.username || iu.username || "";
+    var enc = $("push-enc");
+    if (enc && document.activeElement !== enc) enc.value = data.ftp_path_encoding || iu.ftp_path_encoding || "gbk";
+    var enabled = $("push-enabled");
+    if (enabled && document.activeElement !== enabled) enabled.checked = data.enabled !== false;
+    var pers = data.persisted || {};
+    var job = data.job || {};
+    var meta = "更新源 " + (data.share_path || "未配置");
+    if (pers.remote_version) meta += " · 在线 " + pers.remote_version;
+    if (job.phase) meta += " · " + job.phase + (job.message ? " " + job.message : "");
+    $("push-meta").textContent = meta;
+    var tbody = $("push-tbody");
+    var hadRows = tbody.children.length > 0;
+    var checked = {};
+    if (hadRows) pushCheckedIds().forEach(function (id) { checked[id] = true; });
+    tbody.innerHTML = "";
+    var items = {};
+    (job.items || []).forEach(function (it) { items[it.instrument_id] = it; });
+    (data.instruments || []).forEach(function (row) {
+      var iid = row.instrument_id || "";
+      var jobItem = items[iid] || {};
+      var tr = document.createElement("tr");
+      var state = row.reachable ? "在线" : "离线";
+      if (!row.update_api && row.reachable) state += " · 无更新接口";
+      if (jobItem.status) state += " · " + jobItem.status + (jobItem.message ? " " + jobItem.message : "");
+      tr.innerHTML =
+        '<td><input type="checkbox" class="push-check" data-pushable="' + (row.update_api ? "1" : "0") + '" data-id="' + escapeHtml(iid) + '"' +
+          ((hadRows ? checked[iid] : row.update_api) ? " checked" : "") + "/></td>" +
+        "<td>" + escapeHtml(iid) + "</td>" +
+        '<td class="url-cell" title="' + escapeHtml(row.bridge_url || "") + '">' + escapeHtml(row.bridge_url || "") + "</td>" +
+        "<td>" + escapeHtml(state) + "</td>" +
+        '<td><input type="password" class="push-token" data-id="' + escapeHtml(iid) + '" placeholder="' +
+          (row.token_set ? "已设置，留空则清除" : "未设置") + '" autocomplete="new-password"/></td>' +
+        '<td><button type="button" class="btn" data-push-token="' + escapeHtml(iid) + '">保存 Token</button></td>';
+      tbody.appendChild(tr);
+    });
+    var phase = String(job.phase || "");
+    if (phase === "downloading" || phase === "pushing") {
+      if (!pushTimer) pushTimer = setInterval(refreshPush, 3000);
+    } else if (pushTimer) {
+      clearInterval(pushTimer);
+      pushTimer = null;
+    }
+  }
+
+  async function refreshPush(keepBanner) {
+    try {
+      var out = await fetchJson("/api/ui/instrument-update");
+      if (!out.data || !out.data.ok) {
+        setBanner("push-banner", (out.data && (out.data.message || out.data.error)) || "读取失败", "err");
+        return;
+      }
+      if (!keepBanner) setBanner("push-banner", "", "");
+      renderPush(out.data);
+    } catch (e) {
+      setBanner("push-banner", String(e.message || e), "err");
+    }
+  }
+
+  async function savePushSource() {
+    var out = await fetchJson("/api/ui/config", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        instrument_update: {
+          enabled: checkedOf("push-enabled"),
+          share_path: valOf("push-share"),
+          username: valOf("push-user"),
+          password: valOf("push-pass"),
+          ftp_path_encoding: valOf("push-enc") || "gbk",
+        },
+      }),
+    });
+    var d = out.data || {};
+    if (!d.ok) {
+      setBanner("push-banner", d.message || d.error || "保存失败", "err");
+      return;
+    }
+    if (d.config) lastConfigJson = d.config;
+    var pass = $("push-pass");
+    if (pass) pass.value = "";
+    setBanner("push-banner", "已保存仪器包更新设置", "ok");
+    refreshPush(true);
+  }
+
+  async function savePushToken(iid) {
+    var input = document.querySelector('.push-token[data-id="' + iid + '"]');
+    var token = input ? String(input.value || "") : "";
+    var out = await fetchJson("/api/ui/instrument-update/tokens", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tokens: (function () { var o = {}; o[iid] = token; return o; })() }),
+    });
+    var d = out.data || {};
+    if (!d.ok) {
+      setBanner("push-banner", d.message || d.error || "保存 Token 失败", "err");
+      return;
+    }
+    setBanner("push-banner", (d.message || "已保存") + " · " + iid, "ok");
+    if (d.overview) renderPush(d.overview);
+    else refreshPush();
+  }
+
+  async function pushSelected() {
+    var ids = pushCheckedIds();
+    if (!ids.length) {
+      setBanner("push-banner", "请先勾选要推送的仪器", "err");
+      return;
+    }
+    if (!window.confirm("把在线的 Cornerstone Mock 安装包推送到：\n" + ids.join("、") + "\n\n仪器侧需要在 Bridge 控制台确认安装。")) return;
+    var out = await fetchJson("/api/ui/instrument-update/push", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ confirm: true, instrument_ids: ids }),
+    });
+    var d = out.data || {};
+    setBanner("push-banner", d.message || d.error || (d.ok ? "已开始推送" : "推送失败"), d.ok ? "ok" : "err");
+    refreshPush();
+  }
+
+  async function retryPush() {
+    if (!window.confirm("只重试上次失败的仪器？")) return;
+    var out = await fetchJson("/api/ui/instrument-update/retry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ confirm: true }),
+    });
+    var d = out.data || {};
+    setBanner("push-banner", d.message || d.error || (d.ok ? "已开始重试" : "重试失败"), d.ok ? "ok" : "err");
+    refreshPush();
   }
 
   function schedulePoll() {
@@ -769,6 +1296,35 @@
   document.querySelectorAll(".nav-top").forEach(function (btn) {
     btn.addEventListener("click", function () {
       showView(btn.getAttribute("data-view"));
+    });
+  });
+
+  if ($("btn-push-refresh")) $("btn-push-refresh").addEventListener("click", refreshPush);
+  if ($("btn-push-check")) $("btn-push-check").addEventListener("click", async function () {
+    var out = await fetchJson("/api/ui/instrument-update/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+    var d = out.data || {};
+    var check = d.check || d;
+    setBanner("push-banner", check.message || d.message || d.error || "检查完成", (check.ok || d.ok) ? "ok" : "err");
+    if (d.instruments) renderPush(d);
+    else refreshPush();
+  });
+  if ($("btn-push-go")) $("btn-push-go").addEventListener("click", function () { pushSelected().catch(function (e) { setBanner("push-banner", String(e.message || e), "err"); }); });
+  if ($("btn-push-retry")) $("btn-push-retry").addEventListener("click", function () { retryPush().catch(function (e) { setBanner("push-banner", String(e.message || e), "err"); }); });
+  if ($("btn-push-all")) $("btn-push-all").addEventListener("click", function () {
+    document.querySelectorAll(".push-check").forEach(function (el) {
+      el.checked = el.getAttribute("data-pushable") === "1";
+    });
+  });
+  if ($("btn-push-none")) $("btn-push-none").addEventListener("click", function () {
+    document.querySelectorAll(".push-check").forEach(function (el) { el.checked = false; });
+  });
+  if ($("btn-push-save-src")) $("btn-push-save-src").addEventListener("click", function () { savePushSource().catch(function (e) { setBanner("push-banner", String(e.message || e), "err"); }); });
+  var pushBody = $("push-tbody");
+  if (pushBody) pushBody.addEventListener("click", function (ev) {
+    var btn = ev.target.closest ? ev.target.closest("[data-push-token]") : null;
+    if (!btn) return;
+    savePushToken(btn.getAttribute("data-push-token")).catch(function (e) {
+      setBanner("push-banner", String(e.message || e), "err");
     });
   });
 
@@ -792,6 +1348,153 @@
       setBanner("config-banner", "已展开 JSON，请手动复制", "ok");
     }
   });
+
+  async function runConfigWrite(btn, path, okText) {
+    if (!btn) return;
+    btn.disabled = true;
+    try {
+      await submitConfig(path, okText);
+    } catch (e) {
+      setBanner("config-banner", String(e.message || e), "err");
+    } finally {
+      btn.disabled = false;
+    }
+  }
+  if ($("btn-cfg-generate")) {
+    $("btn-cfg-generate").addEventListener("click", function () {
+      runConfigWrite($("btn-cfg-generate"), "/api/ui/config/generate", "已生成配置文件");
+    });
+  }
+  if ($("wiz-port")) {
+    $("wiz-port").addEventListener("change", function () { loadWizardNetwork(""); });
+  }
+  if ($("wiz-host")) {
+    $("wiz-host").addEventListener("change", function () {
+      var fw = $("wiz-fw");
+      if (fw) paintFirewall({ message: fw.textContent.split("。")[0], enabled: fw.textContent.indexOf("已放行") >= 0 });
+    });
+  }
+  if ($("wiz-fw-open")) {
+    $("wiz-fw-open").addEventListener("click", async function () {
+      var btn = $("wiz-fw-open");
+      var port = Number($("wiz-port") && $("wiz-port").value);
+      btn.disabled = true;
+      try {
+        var out = await fetchJson("/api/ui/setup/firewall", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ port: port }),
+        });
+        var data = out.data || {};
+        paintFirewall(data);
+        setBanner("wiz-net-banner", data.message || (data.ok ? "已开通" : "开通失败"), data.ok ? "ok" : "err");
+      } catch (e) {
+        setBanner("wiz-net-banner", String(e.message || e), "err");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+  if ($("wiz-next")) {
+    $("wiz-next").addEventListener("click", function () {
+      var port = Number($("wiz-port") && $("wiz-port").value);
+      if (!(port >= 1 && port <= 65535)) {
+        setBanner("wiz-net-banner", "端口须在 1–65535", "err");
+        return;
+      }
+      setBanner("wiz-net-banner", "", "");
+      showWizardPane("inst");
+    });
+  }
+  if ($("wiz-back")) {
+    $("wiz-back").addEventListener("click", function () { showWizardPane("net"); });
+  }
+  if ($("wiz-inst-add")) {
+    $("wiz-inst-add").addEventListener("click", function () {
+      syncWizardRowsFromDom();
+      wizardRows.push({ instrument_id: "", bridge_url: "http://", result: "", ok: null });
+      renderWizardRows();
+    });
+  }
+  if ($("wiz-test-all")) {
+    $("wiz-test-all").addEventListener("click", async function () {
+      syncWizardRowsFromDom();
+      for (var i = 0; i < wizardRows.length; i++) {
+        if (String(wizardRows[i].bridge_url || "").trim()) await probeWizardRow(i);
+      }
+    });
+  }
+  if ($("wiz-generate")) {
+    $("wiz-generate").addEventListener("click", function () { generateFromWizard(); });
+  }
+  if ($("wiz-inst-tbody")) {
+    $("wiz-inst-tbody").addEventListener("input", function (ev) {
+      var input = ev.target;
+      if (!input || input.getAttribute("data-wiz") == null) return;
+      var idx = Number(input.getAttribute("data-wiz"));
+      if (!wizardRows[idx]) return;
+      wizardRows[idx][input.getAttribute("data-field")] = input.value;
+      wizardRows[idx].result = "";
+      wizardRows[idx].ok = null;
+    });
+    $("wiz-inst-tbody").addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button");
+      if (!btn) return;
+      if (btn.getAttribute("data-wiz-test") != null) probeWizardRow(Number(btn.getAttribute("data-wiz-test")));
+      if (btn.getAttribute("data-wiz-del") != null) {
+        syncWizardRowsFromDom();
+        wizardRows.splice(Number(btn.getAttribute("data-wiz-del")), 1);
+        if (!wizardRows.length) wizardRows.push({ instrument_id: "", bridge_url: "http://", result: "", ok: null });
+        renderWizardRows();
+      }
+    });
+  }
+  if ($("btn-cfg-save")) {
+    $("btn-cfg-save").addEventListener("click", function () {
+      runConfigWrite($("btn-cfg-save"), "/api/ui/config", "已保存配置");
+    });
+  }
+  if ($("btn-inst-add")) {
+    $("btn-inst-add").addEventListener("click", function () {
+      var lab = valOf("cfg-lab");
+      var org = valOf("cfg-org");
+      if (!draftInstruments) draftInstruments = [];
+      draftInstruments.push({
+        instrument_id: "",
+        agent_id: "",
+        lab_id: lab,
+        org_id: org,
+        bridge_url: valOf("cfg-bridge-url") || "http://127.0.0.1:8081",
+      });
+      renderInstrumentRows();
+    });
+  }
+  if ($("cfg-inst-tbody")) {
+    $("cfg-inst-tbody").addEventListener("input", function (ev) {
+      var t = ev.target;
+      if (!t || !t.getAttribute) return;
+      var idx = parseInt(t.getAttribute("data-inst"), 10);
+      var field = t.getAttribute("data-field");
+      if (isNaN(idx) || !field || !draftInstruments[idx]) return;
+      draftInstruments[idx][field] = t.value;
+    });
+    $("cfg-inst-tbody").addEventListener("focusout", function (ev) {
+      var t = ev.target;
+      if (!t || !t.getAttribute) return;
+      if (t.getAttribute("data-field") === "instrument_id") renderJobsEditor();
+    });
+    $("cfg-inst-tbody").addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (!t || !t.getAttribute) return;
+      var del = t.getAttribute("data-del-inst");
+      if (del == null) return;
+      var idx = parseInt(del, 10);
+      if (isNaN(idx)) return;
+      draftInstruments.splice(idx, 1);
+      renderInstrumentRows();
+      renderJobsEditor();
+    });
+  }
 
   $("inst-tbody").addEventListener("click", function (ev) {
     var t = ev.target;
@@ -982,7 +1685,7 @@
           setBanner("jobs-banner", d.error || d.message || "保存失败", "err");
           return;
         }
-        setBanner("jobs-banner", "已保存并热加载 " + ((d.timeseries && d.timeseries.jobs) || []).length + " 个任务", "ok");
+        setBanner("jobs-banner", (d.created ? "已生成配置文件并热加载 " : "已保存并热加载 ") + ((d.timeseries && d.timeseries.jobs) || []).length + " 个任务", "ok");
         await refreshConfig();
       } catch (e) {
         setBanner("jobs-banner", String(e.message || e), "err");

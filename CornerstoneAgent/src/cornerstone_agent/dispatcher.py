@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -66,6 +67,7 @@ class ToolDispatcher:
         timeseries_cfg: Any = None,
         notice_audit: Any = None,
         rules_audit: Any = None,
+        cli: dict[str, Any] | None = None,
     ):
         self.registry = registry
         self.redact_sample_names = redact_sample_names
@@ -74,11 +76,23 @@ class ToolDispatcher:
         self.timeseries_cfg = timeseries_cfg
         self.notice_audit = notice_audit
         self.rules_audit = rules_audit
+        self.cli = dict(cli or {})
+        self._jobs_lock = threading.Lock()
+        self.jobs_inflight = 0
         if snapshot_dir:
             self.snapshot_dir = snapshot_dir
         else:
             # 与注册表同目录下的 acquisition_snapshots/
             self.snapshot_dir = str(Path(registry.path).resolve().parent / "acquisition_snapshots")
+
+    def _execute_job(self, job: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
+        with self._jobs_lock:
+            self.jobs_inflight += 1
+        try:
+            return execute_job(job, **kwargs)
+        finally:
+            with self._jobs_lock:
+                self.jobs_inflight = max(0, self.jobs_inflight - 1)
 
     def list_instruments(self, args: dict[str, Any] | None = None) -> dict[str, Any]:
         args = args or {}
@@ -328,7 +342,7 @@ class ToolDispatcher:
         job = make_job(job_type, strip_routing_fields(args), timeout_s=timeout_s)
         bridge_url = rec.bridge_url or "http://127.0.0.1:8081"
         bridge = BridgeClient(bridge_url, timeout_s=float(timeout_s))
-        result = execute_job(
+        result = self._execute_job(
             job,
             bridge=bridge,
             agent_id=rec.agent_id,
@@ -339,6 +353,7 @@ class ToolDispatcher:
             lab_id=rec.lab_id,
             notice_audit=self.notice_audit,
             rules_audit=self.rules_audit,
+            cli=self.cli,
         )
         return {
             "tool": name,
@@ -362,7 +377,7 @@ class ToolDispatcher:
                 error={"code": "instrument_not_found", "message": "not registered"},
             )
         bridge = BridgeClient(rec.bridge_url or "http://127.0.0.1:8081", timeout_s=float(job.get("timeout_s") or 60))
-        return execute_job(
+        return self._execute_job(
             job,
             bridge=bridge,
             agent_id=rec.agent_id,
@@ -373,4 +388,5 @@ class ToolDispatcher:
             lab_id=rec.lab_id,
             notice_audit=self.notice_audit,
             rules_audit=self.rules_audit,
+            cli=self.cli,
         )

@@ -89,15 +89,22 @@ class TimeseriesScheduler:
         self.last_tick: dict[str, Any] = {}
         self.last_ticks: dict[str, dict[str, Any]] = {}
         self._tick_lock = threading.Lock()
+        self.inflight = 0
 
     def start(self) -> None:
         self._stop = threading.Event()
         self._threads = []
         jobs = [(j.id, j.retention_days) for j in self.cfg.timeseries.enabled_jobs()]
         if jobs:
-            n = self.store.prune_jobs(jobs, orphan_days=30)
-            if n:
-                print(f"[ts] startup prune {n} expired samples")
+            # 清理大库会占满 CPU。放到后台，避免启动时把 /health 饿死。
+            prune_thread = threading.Thread(
+                target=self._prune_startup,
+                args=(jobs,),
+                name="timeseries-prune",
+                daemon=True,
+            )
+            self._threads.append(prune_thread)
+            prune_thread.start()
         for job in self.cfg.timeseries.enabled_jobs():
             t = threading.Thread(
                 target=self._loop_job,
@@ -107,6 +114,15 @@ class TimeseriesScheduler:
             )
             self._threads.append(t)
             t.start()
+
+    def _prune_startup(self, jobs: list) -> None:
+        try:
+            n = self.store.prune_jobs(jobs, orphan_days=30)
+        except Exception as exc:  # noqa: BLE001 — 清理失败不得拖垮采集
+            print(f"[ts] startup prune failed: {exc}")
+            return
+        if n:
+            print(f"[ts] startup prune {n} expired samples")
 
     def stop(self) -> None:
         self._stop.set()
@@ -144,10 +160,16 @@ class TimeseriesScheduler:
                 next_due = time.time()
 
     def _tick_job(self, job: TimeseriesJobConfig) -> None:
+        with self._tick_lock:
+            self.inflight += 1
         try:
-            self._tick_job_inner(job)
-        except Exception as exc:  # noqa: BLE001
-            print(f"[ts] job {job.id} tick failed: {exc}")
+            try:
+                self._tick_job_inner(job)
+            except Exception as exc:  # noqa: BLE001
+                print(f"[ts] job {job.id} tick failed: {exc}")
+        finally:
+            with self._tick_lock:
+                self.inflight = max(0, self.inflight - 1)
 
     def _tick_job_inner(self, job: TimeseriesJobConfig) -> None:
         cfg = self.cfg
