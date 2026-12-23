@@ -39,15 +39,11 @@ SUMMARY:GO4生产样偏高
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20191211T140000
 DTEND;TZID=Asia/Shanghai:20191211T153000
-DESCRIPTION:两台设备对比GO4稳定偏高3-4ppm，现场怀疑是硅钢屑状样标样偏低，导致漂移系数偏高，两种可能，一是加样器缝隙问题导致
- 提前落样，或者卡样，二是落样通道电磁吸附样品。\n对落样器进行解体检查和维护，漏斗端面有试样颗粒粘附，中间有一定程度磨损，清理打磨后测试0.94
- 00样品经过落样器后重量变为0.9397，该误差可忽略。\n电极未发现电流通道异常，复制一份硅钢方法修改了步进功率，请现场测试两种方法差异。
+DESCRIPTION:两台设备对比GO4稳定偏高3-4ppm，现场怀疑是硅钢屑状样标样偏低，导致漂移系数偏高，两种可能，一是加样器缝隙问题导致提前落样，或者卡样，二是落样通道电磁吸附样品。\n对落样器进行解体检查和维护，漏斗端面有试样颗粒粘附，中间有一定程度磨损，清理打磨后测试0.9400样品经过落样器后重量变为0.9397，该误差可忽略。\n电极未发现电流通道异常，复制一份硅钢方法修改了步进功率，请现场测试两种方法差异。
 LOCATION:二炼钢
 X-SYNO-EVT-COLOR:#165AA5
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:puchenyu@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhanghui@local.hos
- t
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhanghui@local.host
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20191114T151616
@@ -125,8 +121,7 @@ SUMMARY:稳压源和插座盒更换
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191126T100000
 DTEND;TZID=Asia/Shanghai:20191126T150000
-DESCRIPTION:836稳压源电压指示150实际输出240，暂不处理\n444稳压源由旁路换回正常\n844稳压源更换\nTC600目前没
- 接稳压源，宝信准备买个15KW的\n从一炼钢拿来的APC10KW稳压源上电故障，已找LECO保修
+DESCRIPTION:836稳压源电压指示150实际输出240，暂不处理\n444稳压源由旁路换回正常\n844稳压源更换\nTC600目前没接稳压源，宝信准备买个15KW的\n从一炼钢拿来的APC10KW稳压源上电故障，已找LECO保修
 LOCATION:研究院化学
 END:VEVENT
 BEGIN:VEVENT
@@ -183,8 +178,7 @@ DTSTART;TZID=Asia/Shanghai:20191203T110000
 DTEND;TZID=Asia/Shanghai:20191203T130000
 DESCRIPTION:
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefine
- d,undefined
+X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20191204T150614
@@ -199,12 +193,9 @@ DTEND;TZID=Asia/Shanghai:20191204T143000
 DESCRIPTION:更换整个DB9接头（利旧自报废CS444）
 LOCATION:一炼钢
 X-SYNO-EVT-COLOR:#165AA5
-X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefine
- d,undefined
+X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefined,undefined
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:puchenyu@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhanghui@local.hos
- t
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhanghui@local.host
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20191209T080100
@@ -230,27 +221,12 @@ SUMMARY:CS844高碳池输出不稳
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20191211T123000
 DTEND;TZID=Asia/Shanghai:20191211T140000
-DESCRIPTION:序列号11001以下设备的老池体无法更换光源，可能插拔接头了，也可能是光源板上的驱动模块停机冷却了，装上后噪音只有到0.
- 001x水平，之前0.01x水平，不过相比正常0.0001还是差了一个数量级。需要紧急订购一个高碳池。\n对比新老光源元器件一样的，插口不一样说
- 明老美不想混用的。可能红外池工作机制有变。\n
+DESCRIPTION:序列号11001以下设备的老池体无法更换光源，可能插拔接头了，也可能是光源板上的驱动模块停机冷却了，装上后噪音只有到0.001x水平，之前0.01x水平，不过相比正常0.0001还是差了一个数量级。需要紧急订购一个高碳池。\n对比新老光源元器件一样的，插口不一样说明老美不想混用的。可能红外池工作机制有变。\n
 LOCATION:2050化学
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1669/1669/RAEZoCn7LNLFq3Y3byFtdtnI3qDu
- wrNs/b307f5153d1dd3f9272a2e52bcc4465.jpg;X-SYNO-FILE-SIZE=181375:http://
- 10.3.167.41:5000/webapi/entry.cgi/b307f5153d1dd3f9272a2e52bcc4465.jpg/?a
- pi=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Ca
- l.Application%22&SynoToken=uAac.VgnV57bY&file_rel_uri=NaN1669%2F1669%2FR
- AEZoCn7LNLFq3Y3byFtdtnI3qDuwrNs%2Fb307f5153d1dd3f9272a2e52bcc4465.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1669/1669/L0jzgCBSQ72us4RbbjfilgiYEyzw
- 8hZm/d90addffd9e51b53588c1c8f87900cd0.mp4;X-SYNO-FILE-SIZE=2072403:http:
- //10.3.167.41:5000/webapi/entry.cgi/d90addffd9e51b53588c1c8f87900cd0.mp4
- /?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO
- .Cal.Application%22&SynoToken=uAac.VgnV57bY&file_rel_uri=NaN1669%2F1669%
- 2FL0jzgCBSQ72us4RbbjfilgiYEyzw8hZm%2Fd90addffd9e51b53588c1c8f87900cd0.mp
- 4
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1669/1669/RAEZoCn7LNLFq3Y3byFtdtnI3qDuwrNs/b307f5153d1dd3f9272a2e52bcc4465.jpg;X-SYNO-FILE-SIZE=181375:http://<UPDATE_NAS>:5000/webapi/entry.cgi/b307f5153d1dd3f9272a2e52bcc4465.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1669%2F1669%2FRAEZoCn7LNLFq3Y3byFtdtnI3qDuwrNs%2Fb307f5153d1dd3f9272a2e52bcc4465.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1669/1669/L0jzgCBSQ72us4RbbjfilgiYEyzw8hZm/d90addffd9e51b53588c1c8f87900cd0.mp4;X-SYNO-FILE-SIZE=2072403:http://<UPDATE_NAS>:5000/webapi/entry.cgi/d90addffd9e51b53588c1c8f87900cd0.mp4/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1669%2F1669%2FL0jzgCBSQ72us4RbbjfilgiYEyzw8hZm%2Fd90addffd9e51b53588c1c8f87900cd0.mp4
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:puchenyu@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhanghui@local.hos
- t
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhanghui@local.host
 X-SYNO-EVT-COLOR:#02F1D2
 END:VEVENT
 BEGIN:VEVENT
@@ -334,8 +310,7 @@ DTSTART;TZID=Asia/Shanghai:20191223T090000
 DTEND;TZID=Asia/Shanghai:20191223T140000
 DESCRIPTION:电缆带2/5断裂，更换备件\n固态继电器和初级电缆烧焦，更换备件
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefine
- d,undefined
+X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefined,undefined
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
 BEGIN:VEVENT
@@ -365,8 +340,7 @@ DTEND;TZID=Asia/Shanghai:20191225T100000
 DESCRIPTION:
 LOCATION:一炼钢
 X-SYNO-EVT-COLOR:#165AA5
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20191231T181420
@@ -378,8 +352,7 @@ SUMMARY:CS844背压报警
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20191231T100000
 DTEND;TZID=Asia/Shanghai:20191231T110000
-DESCRIPTION:背压794报警，拆除出口电磁阀，背压788也报警，检查阀芯没有堵塞迹象。\n重新校准大气压780（今天气压异常高， 与背
- 压790控制点太近），校准背压。操作后背压恢复790不再报警。该版软件报警点设定严格（为<789或>791）
+DESCRIPTION:背压794报警，拆除出口电磁阀，背压788也报警，检查阀芯没有堵塞迹象。\n重新校准大气压780（今天气压异常高， 与背压790控制点太近），校准背压。操作后背压恢复790不再报警。该版软件报警点设定严格（为<789或>791）
 LOCATION:研究院化学
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -393,9 +366,7 @@ SUMMARY:GC3检漏异常
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20191231T123000
 DTEND;TZID=Asia/Shanghai:20191231T140000
-DESCRIPTION:检漏加压1500过慢，排除前面气路堵塞等因素，确认出口PV阀关不死。\n比例阀619-591-382暂无备件，1月紧急采
- 购。\n背压控制正常，仅影响检漏功能，请操作检漏时手动闷堵排气口，帮助出口压力快速提升至1500。\nLECO上海仓库无货，湛江有一个已入仓库，
- 预计元旦后发往上海。
+DESCRIPTION:检漏加压1500过慢，排除前面气路堵塞等因素，确认出口PV阀关不死。\n比例阀619-591-382暂无备件，1月紧急采购。\n背压控制正常，仅影响检漏功能，请操作检漏时手动闷堵排气口，帮助出口压力快速提升至1500。\nLECO上海仓库无货，湛江有一个已入仓库，预计元旦后发往上海。
 LOCATION:二炼钢
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -409,8 +380,7 @@ SUMMARY:梅钢串口通讯技术支撑
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200102T140000
 DTEND;TZID=Asia/Shanghai:20200102T150000
-DESCRIPTION:提供调试软件eltima serial port monitor和5600串口交换机说明书（Cable Wiring D
- iagrams），现场判断可能线缆问题，准备自己重新制作RJ45-RS232线缆
+DESCRIPTION:提供调试软件eltima serial port monitor和5600串口交换机说明书（Cable Wiring Diagrams），现场判断可能线缆问题，准备自己重新制作RJ45-RS232线缆
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -545,8 +515,7 @@ DTSTART;TZID=Asia/Shanghai:20200114T090000
 DTEND;TZID=Asia/Shanghai:20200114T113000
 DESCRIPTION:更换备件
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefine
- d,undefined
+X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200115T134428
@@ -558,11 +527,9 @@ SUMMARY:TC436有焦味
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200115T090000
 DTEND;TZID=Asia/Shanghai:20200115T110000
-DESCRIPTION:水泵不转，无备件，解体检查水泵电机转子头部磁铁碎裂，电机绕组ok，启动电容ok，泵头ok，电机旋转ok，从昨天下机的水泵
- 上拆了一个磁铁安装上去，测试水泵恢复正常，炉子工作正常。焦味推测是水泵停转后电极瞬间温度过高所致。
+DESCRIPTION:水泵不转，无备件，解体检查水泵电机转子头部磁铁碎裂，电机绕组ok，启动电容ok，泵头ok，电机旋转ok，从昨天下机的水泵上拆了一个磁铁安装上去，测试水泵恢复正常，炉子工作正常。焦味推测是水泵停转后电极瞬间温度过高所致。
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefine
- d,undefined
+X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200115T135005
@@ -600,8 +567,7 @@ SUMMARY:原料烧结点检及故障处理
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200115T100000
 DTEND;TZID=Asia/Shanghai:20200115T110000
-DESCRIPTION:二三、四烧结各三台料斗秤机械转动机构润滑。三烧结粒度秤校验重量，发现4号秤一直存在23公斤的值，放砝码校验，全部显示负的
- 度数，发现传感器下积灰，清灰后，故障消除。
+DESCRIPTION:二三、四烧结各三台料斗秤机械转动机构润滑。三烧结粒度秤校验重量，发现4号秤一直存在23公斤的值，放砝码校验，全部显示负的度数，发现传感器下积灰，清灰后，故障消除。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -627,8 +593,7 @@ SUMMARY:原料荧光马弗炉设备温控不准确
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200115T113000
 DTEND;TZID=Asia/Shanghai:20200115T114500
-DESCRIPTION:马弗炉原本在一炼钢，原理化组没有维护过\n故障现象为，温控控不住，设定700会往上冲\n\n温控仪表按键失灵，无法设定和
- 检查控温程序\n\n领导建议定备件解决问题
+DESCRIPTION:马弗炉原本在一炼钢，原理化组没有维护过\n故障现象为，温控控不住，设定700会往上冲\n\n温控仪表按键失灵，无法设定和检查控温程序\n\n领导建议定备件解决问题
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -656,8 +621,7 @@ DTSTART;TZID=Asia/Shanghai:20200113T120000
 DTEND;TZID=Asia/Shanghai:20200113T141500
 DESCRIPTION:清理炉内坩埚，重新安装
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefine
- d,undefined
+X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200114T083736
@@ -669,11 +633,9 @@ SUMMARY:氧氮仪、碳硫仪开箱清点就位
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200113T090000
 DTEND;TZID=Asia/Shanghai:20200113T120000
-DESCRIPTION:缺少SL10未发货\n临时位置就位调试，不影响生产\n一炼钢836未通电，未通气，减压阀至管道缺少转接头，冷却水没有，准
- 备使用旧的单体水冷机（少4分转3/8的快速接口）
+DESCRIPTION:缺少SL10未发货\n临时位置就位调试，不影响生产\n一炼钢836未通电，未通气，减压阀至管道缺少转接头，冷却水没有，准备使用旧的单体水冷机（少4分转3/8的快速接口）
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200117T140442
@@ -685,33 +647,12 @@ SUMMARY:原吸更换火焰探测器R2868
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200117T090000
 DTEND;TZID=Asia/Shanghai:20200117T141500
-DESCRIPTION:火焰探测器R2868昨天到货，使用灯座固定探测器并自制支架。\n技术中心5号楼原子吸收分析仪Thermo S4 AA S
- ystem 点火后不能保持的故障，更换火焰探测器后，设备恢复。\n\n更换新购的火焰探测器R2868后，\n\n
+DESCRIPTION:火焰探测器R2868昨天到货，使用灯座固定探测器并自制支架。\n技术中心5号楼原子吸收分析仪Thermo S4 AA System 点火后不能保持的故障，更换火焰探测器后，设备恢复。\n\n更换新购的火焰探测器R2868后，\n\n
 LOCATION:研究院化学
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1806/1806/QTqtjP3JmozlDCQO6CRMts7W7svf
- cPlk/20200114154358.pdf;X-SYNO-FILE-SIZE=217739:http://10.3.167.41:5000/
- webapi/entry.cgi/20200114154358.pdf/?api=SYNO.ShareLink.Download&method=
- download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=KbbmdBG
- zNR2KE&file_rel_uri=NaN1806%2F1806%2FQTqtjP3JmozlDCQO6CRMts7W7svfcPlk%2F
- 20200114154358.pdf
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1806/1806/QsheLx6iageYsHjVvZvgdsMLeHZH
- uqmC/更换后的样子.jpg;X-SYNO-FILE-SIZE=2946708:http://10.3.167.41:5000/webapi/
- entry.cgi/更换后的样子.jpg/?api=SYNO.ShareLink.Download&method=download&versio
- n=1&app_name=%22SYNO.Cal.Application%22&SynoToken=KbbmdBGzNR2KE&file_rel
- _uri=NaN1806%2F1806%2FQsheLx6iageYsHjVvZvgdsMLeHZHuqmC%2F%E6%9B%B4%E6%8D
- %A2%E5%90%8E%E7%9A%84%E6%A0%B7%E5%AD%90.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1806/1806/TZXmRK2YrxKplzfMZTF2Cu2roiCt
- 81oj/更换后的样子1.jpg;X-SYNO-FILE-SIZE=3021975:http://10.3.167.41:5000/webapi
- /entry.cgi/更换后的样子1.jpg/?api=SYNO.ShareLink.Download&method=download&vers
- ion=1&app_name=%22SYNO.Cal.Application%22&SynoToken=KbbmdBGzNR2KE&file_r
- el_uri=NaN1806%2F1806%2FTZXmRK2YrxKplzfMZTF2Cu2roiCt81oj%2F%E6%9B%B4%E6%
- 8D%A2%E5%90%8E%E7%9A%84%E6%A0%B7%E5%AD%901.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1806/1806/vTgJXF9Xi28vQN1lh5lWa9Gywa4u
- 2SfU/更换后的样子2.jpg;X-SYNO-FILE-SIZE=3223302:http://10.3.167.41:5000/webapi
- /entry.cgi/更换后的样子2.jpg/?api=SYNO.ShareLink.Download&method=download&vers
- ion=1&app_name=%22SYNO.Cal.Application%22&SynoToken=KbbmdBGzNR2KE&file_r
- el_uri=NaN1806%2F1806%2FvTgJXF9Xi28vQN1lh5lWa9Gywa4u2SfU%2F%E6%9B%B4%E6%
- 8D%A2%E5%90%8E%E7%9A%84%E6%A0%B7%E5%AD%902.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1806/1806/QTqtjP3JmozlDCQO6CRMts7W7svfcPlk/20200114154358.pdf;X-SYNO-FILE-SIZE=217739:http://<UPDATE_NAS>:5000/webapi/entry.cgi/20200114154358.pdf/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1806%2F1806%2FQTqtjP3JmozlDCQO6CRMts7W7svfcPlk%2F20200114154358.pdf
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1806/1806/QsheLx6iageYsHjVvZvgdsMLeHZHuqmC/更换后的样子.jpg;X-SYNO-FILE-SIZE=2946708:http://<UPDATE_NAS>:5000/webapi/entry.cgi/更换后的样子.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1806%2F1806%2FQsheLx6iageYsHjVvZvgdsMLeHZHuqmC%2F%E6%9B%B4%E6%8D%A2%E5%90%8E%E7%9A%84%E6%A0%B7%E5%AD%90.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1806/1806/TZXmRK2YrxKplzfMZTF2Cu2roiCt81oj/更换后的样子1.jpg;X-SYNO-FILE-SIZE=3021975:http://<UPDATE_NAS>:5000/webapi/entry.cgi/更换后的样子1.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1806%2F1806%2FTZXmRK2YrxKplzfMZTF2Cu2roiCt81oj%2F%E6%9B%B4%E6%8D%A2%E5%90%8E%E7%9A%84%E6%A0%B7%E5%AD%901.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1806/1806/vTgJXF9Xi28vQN1lh5lWa9Gywa4u2SfU/更换后的样子2.jpg;X-SYNO-FILE-SIZE=3223302:http://<UPDATE_NAS>:5000/webapi/entry.cgi/更换后的样子2.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1806%2F1806%2FvTgJXF9Xi28vQN1lh5lWa9Gywa4u2SfU%2F%E6%9B%B4%E6%8D%A2%E5%90%8E%E7%9A%84%E6%A0%B7%E5%AD%902.jpg
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200119T171426
@@ -736,8 +677,7 @@ SUMMARY:一炼钢ON836安装条件确认
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200119T140000
 DTEND;TZID=Asia/Shanghai:20200119T160000
-DESCRIPTION:氦气上来的应该是M24外螺纹（靠里面d18密封圈端面密封），研究院和盘古路都找了没有转接头，明天找机电解决。\n电还需要
- 确认电缆平方数，要求6平方，另外再拉一路给冷却水使用。\n
+DESCRIPTION:氦气上来的应该是M24外螺纹（靠里面d18密封圈端面密封），研究院和盘古路都找了没有转接头，明天找机电解决。\n电还需要确认电缆平方数，要求6平方，另外再拉一路给冷却水使用。\n
 LOCATION:一炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -752,8 +692,7 @@ DTSTART;TZID=Asia/Shanghai:20200120T090000
 DTEND;TZID=Asia/Shanghai:20200120T130000
 DESCRIPTION:通电，气源从另一台836旁接一路，水冷还未拉电（16A）\n
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200120T171336
@@ -804,8 +743,7 @@ SUMMARY:原料粉化还原装置中段不加热
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200121T093000
 DTEND;TZID=Asia/Shanghai:20200121T103000
-DESCRIPTION:故障设备编号633865\n原料常规试验室一台浙江福特粉化还原装置中段不加热的故障，\n检查加热棒，没有断裂。检查可控硅
- 发现可控硅的散热风扇裂化，转速降低，没有起到应有的散热作用。\n跟换整套可控硅和风扇后，设备故障消除。
+DESCRIPTION:故障设备编号633865\n原料常规试验室一台浙江福特粉化还原装置中段不加热的故障，\n检查加热棒，没有断裂。检查可控硅发现可控硅的散热风扇裂化，转速降低，没有起到应有的散热作用。\n跟换整套可控硅和风扇后，设备故障消除。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -833,8 +771,7 @@ DTSTART;TZID=Asia/Shanghai:20200123T110000
 DTEND;TZID=Asia/Shanghai:20200123T113000
 DESCRIPTION:微过滤器堵塞
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200123T140954
@@ -846,8 +783,7 @@ SUMMARY:二三烧结粒度秤动作异常
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200123T084500
 DTEND;TZID=Asia/Shanghai:20200123T110000
-DESCRIPTION:原料三烧结成品试验室一号料斗秤，开关挡板脱落。经过检查发现为，二三烧结生产的大于50的烧结明显增多，称重料斗开关挡板受冲
- 击次数多，导致脱落。\n\n将脱落的开关单板，拆下后，重新整形，并禁锢，安装与料斗秤设备，重新启动试验，设备恢复正常。
+DESCRIPTION:原料三烧结成品试验室一号料斗秤，开关挡板脱落。经过检查发现为，二三烧结生产的大于50的烧结明显增多，称重料斗开关挡板受冲击次数多，导致脱落。\n\n将脱落的开关单板，拆下后，重新整形，并禁锢，安装与料斗秤设备，重新启动试验，设备恢复正常。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -860,48 +796,14 @@ SUMMARY:氦气消耗异常
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200124T093000
 DTEND;TZID=Asia/Shanghai:20200124T143000
-DESCRIPTION:4台仪器检漏ok，1#TC600背部载气入口接头松动，处理后测试所有仪器侧减压阀至仪器加压测试ok。气瓶和管道不是我们管
- 理的，试验室准备等定修时再检查。请现场先观察一班氦气消耗情况。\n另外，1#TC600热导池30ppm噪音突然恶化，2#TCH600减压阀下面的
- 球阀中间位置由泄露。\n
+DESCRIPTION:4台仪器检漏ok，1#TC600背部载气入口接头松动，处理后测试所有仪器侧减压阀至仪器加压测试ok。气瓶和管道不是我们管理的，试验室准备等定修时再检查。请现场先观察一班氦气消耗情况。\n另外，1#TC600热导池30ppm噪音突然恶化，2#TCH600减压阀下面的球阀中间位置由泄露。\n
 LOCATION:一炼钢
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1821/1821/q2yXAdNzBqAsDf36oKPAX589usqg
- MKvm/微信图片_20200124141839.jpg;X-SYNO-FILE-SIZE=163510:http://10.3.167.41:
- 5000/webapi/entry.cgi/微信图片_20200124141839.jpg/?api=SYNO.ShareLink.Downlo
- ad&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoTok
- en=YxiQVL95dbRvk&file_rel_uri=NaN1821%2F1821%2Fq2yXAdNzBqAsDf36oKPAX589u
- sqgMKvm%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20200124141839.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1821/1821/No0j9kwaagJs07ZDzN1HE9roIKX0
- bXiu/微信图片_202001241418391.jpg;X-SYNO-FILE-SIZE=206937:http://10.3.167.41
- :5000/webapi/entry.cgi/微信图片_202001241418391.jpg/?api=SYNO.ShareLink.Down
- load&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoT
- oken=YxiQVL95dbRvk&file_rel_uri=NaN1821%2F1821%2FNo0j9kwaagJs07ZDzN1HE9r
- oIKX0bXiu%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_202001241418391.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1821/1821/HlHZMMZj38dfVPoxizmTiX59eqiZ
- Di4C/微信图片_202001241418392.jpg;X-SYNO-FILE-SIZE=161950:http://10.3.167.41
- :5000/webapi/entry.cgi/微信图片_202001241418392.jpg/?api=SYNO.ShareLink.Down
- load&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoT
- oken=YxiQVL95dbRvk&file_rel_uri=NaN1821%2F1821%2FHlHZMMZj38dfVPoxizmTiX5
- 9eqiZDi4C%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_202001241418392.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1821/1821/GqDOLuzv6CvAkb1YcJvxDVOc72EI
- wUOv/微信图片_202001241418393.jpg;X-SYNO-FILE-SIZE=152046:http://10.3.167.41
- :5000/webapi/entry.cgi/微信图片_202001241418393.jpg/?api=SYNO.ShareLink.Down
- load&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoT
- oken=YxiQVL95dbRvk&file_rel_uri=NaN1821%2F1821%2FGqDOLuzv6CvAkb1YcJvxDVO
- c72EIwUOv%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_202001241418393.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1821/1821/gHtDMhhI0SaHHwijo6G44C7Y2qiH
- 46es/532e8052c1810fba5342fcb25c642125.mp4;X-SYNO-FILE-SIZE=4267118:http:
- //10.3.167.41:5000/webapi/entry.cgi/532e8052c1810fba5342fcb25c642125.mp4
- /?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO
- .Cal.Application%22&SynoToken=YxiQVL95dbRvk&file_rel_uri=NaN1821%2F1821%
- 2FgHtDMhhI0SaHHwijo6G44C7Y2qiH46es%2F532e8052c1810fba5342fcb25c642125.mp
- 4
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1821/1821/ROaayHZxi46EuQYYhSDqVwvq6W38
- C09R/8ce45fde6e8cca917e0350bf9163ef4b.mp4;X-SYNO-FILE-SIZE=1331621:http:
- //10.3.167.41:5000/webapi/entry.cgi/8ce45fde6e8cca917e0350bf9163ef4b.mp4
- /?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO
- .Cal.Application%22&SynoToken=YxiQVL95dbRvk&file_rel_uri=NaN1821%2F1821%
- 2FROaayHZxi46EuQYYhSDqVwvq6W38C09R%2F8ce45fde6e8cca917e0350bf9163ef4b.mp
- 4
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1821/1821/q2yXAdNzBqAsDf36oKPAX589usqgMKvm/微信图片_20200124141839.jpg;X-SYNO-FILE-SIZE=163510:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_20200124141839.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1821%2F1821%2Fq2yXAdNzBqAsDf36oKPAX589usqgMKvm%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20200124141839.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1821/1821/No0j9kwaagJs07ZDzN1HE9roIKX0bXiu/微信图片_202001241418391.jpg;X-SYNO-FILE-SIZE=206937:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_202001241418391.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1821%2F1821%2FNo0j9kwaagJs07ZDzN1HE9roIKX0bXiu%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_202001241418391.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1821/1821/HlHZMMZj38dfVPoxizmTiX59eqiZDi4C/微信图片_202001241418392.jpg;X-SYNO-FILE-SIZE=161950:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_202001241418392.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1821%2F1821%2FHlHZMMZj38dfVPoxizmTiX59eqiZDi4C%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_202001241418392.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1821/1821/GqDOLuzv6CvAkb1YcJvxDVOc72EIwUOv/微信图片_202001241418393.jpg;X-SYNO-FILE-SIZE=152046:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_202001241418393.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1821%2F1821%2FGqDOLuzv6CvAkb1YcJvxDVOc72EIwUOv%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_202001241418393.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1821/1821/gHtDMhhI0SaHHwijo6G44C7Y2qiH46es/532e8052c1810fba5342fcb25c642125.mp4;X-SYNO-FILE-SIZE=4267118:http://<UPDATE_NAS>:5000/webapi/entry.cgi/532e8052c1810fba5342fcb25c642125.mp4/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1821%2F1821%2FgHtDMhhI0SaHHwijo6G44C7Y2qiH46es%2F532e8052c1810fba5342fcb25c642125.mp4
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1821/1821/ROaayHZxi46EuQYYhSDqVwvq6W38C09R/8ce45fde6e8cca917e0350bf9163ef4b.mp4;X-SYNO-FILE-SIZE=1331621:http://<UPDATE_NAS>:5000/webapi/entry.cgi/8ce45fde6e8cca917e0350bf9163ef4b.mp4/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1821%2F1821%2FROaayHZxi46EuQYYhSDqVwvq6W38C09R%2F8ce45fde6e8cca917e0350bf9163ef4b.mp4
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200130T161202
@@ -1004,8 +906,7 @@ SUMMARY:EMGA820报警和数据异常
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200203T130000
 DTEND;TZID=Asia/Shanghai:20200203T170000
-DESCRIPTION:数据变化很大，炉头漏气，CO2池输出6000+报警，应再10000以上，稳定性ok\n维护电极加样器等，泄露主要元婴是密
- 封圈上由过滤棉，红外池报警不影响使用。\n节后须做红外池备件，考虑请horiba上门清洗红外池。\n\n
+DESCRIPTION:数据变化很大，炉头漏气，CO2池输出6000+报警，应再10000以上，稳定性ok\n维护电极加样器等，泄露主要元婴是密封圈上由过滤棉，红外池报警不影响使用。\n节后须做红外池备件，考虑请horiba上门清洗红外池。\n\n
 LOCATION:硅钢四期机旁
 END:VEVENT
 BEGIN:VEVENT
@@ -1046,8 +947,7 @@ DTSTART;TZID=Asia/Shanghai:20200221T133000
 DTEND;TZID=Asia/Shanghai:20200221T143000
 DESCRIPTION:
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200221T160047
@@ -1111,8 +1011,7 @@ SUMMARY:原料炉渣粘度仪维修
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200227T100000
 DTEND;TZID=Asia/Shanghai:20200227T154500
-DESCRIPTION:原料常规炉渣粘度仪维修，大电流导线氧化严重，更换氧化导线，更换整个炉体，对旋转装置进行对中调试。\n对另一台炉渣粘度仪进
- 行更换试验瓷管，并并对旋转装置进行对中调试\n
+DESCRIPTION:原料常规炉渣粘度仪维修，大电流导线氧化严重，更换氧化导线，更换整个炉体，对旋转装置进行对中调试。\n对另一台炉渣粘度仪进行更换试验瓷管，并并对旋转装置进行对中调试\n
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -1125,8 +1024,7 @@ SUMMARY:原料常规试验室烘箱维修
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200227T094500
 DTEND;TZID=Asia/Shanghai:20200227T113000
-DESCRIPTION:烘箱开机后没有电器吸合，进过检查发现为接触器热保护烧毁，经查为设备的循环风马达劣化导致三相电流不平衡，马达运行声音大，需
- 要更换。\n\n因今日维修炉渣粘度仪，没有人手进行更换，可用烘箱足够使用，与现场作业区协调好，下周更换备件，
+DESCRIPTION:烘箱开机后没有电器吸合，进过检查发现为接触器热保护烧毁，经查为设备的循环风马达劣化导致三相电流不平衡，马达运行声音大，需要更换。\n\n因今日维修炉渣粘度仪，没有人手进行更换，可用烘箱足够使用，与现场作业区协调好，下周更换备件，
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -1178,8 +1076,7 @@ SUMMARY:原料四烧结1号秤抢修
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200301T093000
 DTEND;TZID=Asia/Shanghai:20200301T170000
-DESCRIPTION:原料四烧结一号秤挡板脱落，挡板的一侧掉落后丢失\n按照挡板的另一侧进行测绘后，寻找材料经机械加工后，重新焊接，安装调试后
- ，设备恢复正常\n已联系厂家，准备订购新的挡板备件\n\n想办法制作固定防脱装置
+DESCRIPTION:原料四烧结一号秤挡板脱落，挡板的一侧掉落后丢失\n按照挡板的另一侧进行测绘后，寻找材料经机械加工后，重新焊接，安装调试后，设备恢复正常\n已联系厂家，准备订购新的挡板备件\n\n想办法制作固定防脱装置
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -1220,8 +1117,7 @@ DTSTART;TZID=Asia/Shanghai:20200306T090000
 DTEND;TZID=Asia/Shanghai:20200306T120000
 DESCRIPTION:炉头大漏，加热炉小漏\n维护加样器，更换密封圈，重新安装加热炉试剂管，调整流量200 -> 300
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200306T084947
@@ -1363,8 +1259,7 @@ SUMMARY:EMGA820厂家上门
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200214T093000
 DTEND;TZID=Asia/Shanghai:20200214T140000
-DESCRIPTION:CO池马达更换，CO2池马达也更换（测试不良）\nCO2L更换光源强度未升高至正常，需要更换检测器，不影响分析\n测试分
- 析样品ok
+DESCRIPTION:CO池马达更换，CO2池马达也更换（测试不良）\nCO2L更换光源强度未升高至正常，需要更换检测器，不影响分析\n测试分析样品ok
 LOCATION:硅钢四期机旁
 END:VEVENT
 BEGIN:VEVENT
@@ -1429,8 +1324,7 @@ SUMMARY:EMGA830数据异常
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200330T100000
 DTEND;TZID=Asia/Shanghai:20200330T120000
-DESCRIPTION:稳定样氮高，标样N285正常，判断CuO试剂失效，上次操作更换时间约在1月。\n检漏载气净化部分大漏，检查维护试剂管和加
- 热炉，金属铜和氧化铜均失效，操作找1550试验室借调试剂，未验证漏气情况。
+DESCRIPTION:稳定样氮高，标样N285正常，判断CuO试剂失效，上次操作更换时间约在1月。\n检漏载气净化部分大漏，检查维护试剂管和加热炉，金属铜和氧化铜均失效，操作找1550试验室借调试剂，未验证漏气情况。
 LOCATION:硅钢四期
 END:VEVENT
 BEGIN:VEVENT
@@ -1443,8 +1337,7 @@ SUMMARY:原料二三烧结粉矿过多，导致数据异常
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200331T170000
 DTEND;TZID=Asia/Shanghai:20200331T193000
-DESCRIPTION:7号料斗秤内粉矿过多，导致一次排料无法排尽。引起了称量故障。\n手工排料，设备恢复正常，\n推测为清扫人员，将矿料倒入矿
- 筛中，导致粉料过多。\n已经通知清料人员下不再犯！
+DESCRIPTION:7号料斗秤内粉矿过多，导致一次排料无法排尽。引起了称量故障。\n手工排料，设备恢复正常，\n推测为清扫人员，将矿料倒入矿筛中，导致粉料过多。\n已经通知清料人员下不再犯！
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -1485,8 +1378,7 @@ DTSTART;TZID=Asia/Shanghai:20200401T090000
 DTEND;TZID=Asia/Shanghai:20200401T150000
 DESCRIPTION:
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200403T134638
@@ -1498,8 +1390,7 @@ SUMMARY:马弗炉维护
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200403T110000
 DTEND;TZID=Asia/Shanghai:20200403T124500
-DESCRIPTION:马弗炉不能升温至规定温度，并且升温至200度时温度显示不稳定\n现场更换热电偶，温度显示不稳定消除\n但是，不能升温到设
- 定的900℃，经过检查发现为，设备报警温度设定与试验温度，相差仅仅2℃。引起程序运行产生冲突。\n重新设定后，设备故障消除
+DESCRIPTION:马弗炉不能升温至规定温度，并且升温至200度时温度显示不稳定\n现场更换热电偶，温度显示不稳定消除\n但是，不能升温到设定的900℃，经过检查发现为，设备报警温度设定与试验温度，相差仅仅2℃。引起程序运行产生冲突。\n重新设定后，设备故障消除
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -1553,8 +1444,7 @@ DTSTART;TZID=Asia/Shanghai:20200402T090000
 DTEND;TZID=Asia/Shanghai:20200402T150000
 DESCRIPTION:
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200403T170430
@@ -1813,8 +1703,7 @@ SUMMARY:GC4机械手故障
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200420T090000
 DTEND;TZID=Asia/Shanghai:20200420T150000
-DESCRIPTION:无法完成初始化，（夹钳）旋转电机编程卡在0%，水平电机和转盘电机工作正常\n重新连接666-720电缆也不行，更换电机也
- 不行\n最后更换666-720电缆后故障排除
+DESCRIPTION:无法完成初始化，（夹钳）旋转电机编程卡在0%，水平电机和转盘电机工作正常\n重新连接666-720电缆也不行，更换电机也不行\n最后更换666-720电缆后故障排除
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -1881,12 +1770,7 @@ DTSTART;TZID=Asia/Shanghai:20200424T153000
 DTEND;TZID=Asia/Shanghai:20200424T163000
 DESCRIPTION:测试硫图像和炉头气路切换有显著相关变化，具体原因待查，高度怀疑是卤素捕集试剂
 LOCATION:研究院化学
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1959/1959/iVIQ7BgeFMj8K4YMpgOGBbQjUkYc
- PQOa/670a47d730294a556a4639c240a727e.jpg;X-SYNO-FILE-SIZE=10601097:http:
- //10.3.167.41:5000/webapi/entry.cgi/670a47d730294a556a4639c240a727e.jpg/
- ?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.
- Cal.Application%22&SynoToken=.xBIjZRxi99OI&file_rel_uri=NaN1959%2F1959%2
- FiVIQ7BgeFMj8K4YMpgOGBbQjUkYcPQOa%2F670a47d730294a556a4639c240a727e.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1959/1959/iVIQ7BgeFMj8K4YMpgOGBbQjUkYcPQOa/670a47d730294a556a4639c240a727e.jpg;X-SYNO-FILE-SIZE=10601097:http://<UPDATE_NAS>:5000/webapi/entry.cgi/670a47d730294a556a4639c240a727e.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1959%2F1959%2FiVIQ7BgeFMj8K4YMpgOGBbQjUkYcPQOa%2F670a47d730294a556a4639c240a727e.jpg
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200426T170541
@@ -1911,11 +1795,9 @@ SUMMARY:CS600#3无燃烧管压强
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200506T090000
 DTEND;TZID=Asia/Shanghai:20200506T110000
-DESCRIPTION:检漏无法加压，炉头漏气\n压紧阀动力气管脱出，重新连接\n炉头压紧螺钉和螺孔滑牙，螺孔重新攻丝更换m8粗牙螺钉，炉头解体
- 维护
+DESCRIPTION:检漏无法加压，炉头漏气\n压紧阀动力气管脱出，重新连接\n炉头压紧螺钉和螺孔滑牙，螺孔重新攻丝更换m8粗牙螺钉，炉头解体维护
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200507T135706
@@ -2097,7 +1979,6 @@ TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200511T090000
 DTEND;TZID=Asia/Shanghai:20200513T170000
 DESCRIPTION:解体检查和维护检测池、炉头等多部位，校准气路流量压力等参数，更换电磁阀数个。\n基线不稳问题改善，但是拖尾问题未完全解决
- 
 LOCATION:研究院化学
 END:VEVENT
 BEGIN:VEVENT
@@ -2123,8 +2004,7 @@ SUMMARY:TC436样品不熔融
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200516T101500
 DTEND;TZID=Asia/Shanghai:20200516T121500
-DESCRIPTION:测试功率4.8k，电压显示9.x，电流显示4xx，实测电压2.x\n测量线路ok，插拔、清洁功率控制板，维护金手指，故障
- 排除\n
+DESCRIPTION:测试功率4.8k，电压显示9.x，电流显示4xx，实测电压2.x\n测量线路ok，插拔、清洁功率控制板，维护金手指，故障排除\n
 LOCATION:一炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -2176,8 +2056,7 @@ SUMMARY:一炼钢ON836上电极更换
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200522T100000
 DTEND;TZID=Asia/Shanghai:20200522T113000
-DESCRIPTION:氧氮仪上电极更换，使加样更顺畅。\n预计下周TC436下线ON836上线\nTC436电极功率异常，经查电压信号线断裂，
- 重新连接\nON836屑样落样器到货，连同改造的喇叭口电极头上机
+DESCRIPTION:氧氮仪上电极更换，使加样更顺畅。\n预计下周TC436下线ON836上线\nTC436电极功率异常，经查电压信号线断裂，重新连接\nON836屑样落样器到货，连同改造的喇叭口电极头上机
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -2502,8 +2381,7 @@ SUMMARY:CS600流量压力报警
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200628T103000
 DTEND;TZID=Asia/Shanghai:20200628T160000
-DESCRIPTION:更换上游压力传感器，入口流量传感器接触不良紧固\n仪器进气流量压力不足，导致3L/min下无法维持35PSI，更换仪器上
- 级减压阀和管道\n重新调整和校准流量压力传感器
+DESCRIPTION:更换上游压力传感器，入口流量传感器接触不良紧固\n仪器进气流量压力不足，导致3L/min下无法维持35PSI，更换仪器上级减压阀和管道\n重新调整和校准流量压力传感器
 LOCATION:研究院化学
 END:VEVENT
 BEGIN:VEVENT
@@ -2583,8 +2461,7 @@ DTSTART;TZID=Asia/Shanghai:20200701T143000
 DTEND;TZID=Asia/Shanghai:20200701T153000
 DESCRIPTION:拆解维护炉头，更换氧枪密封圈
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefine
- d,undefined
+X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200702T170652
@@ -2635,8 +2512,7 @@ SUMMARY:CS844捡漏失败
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200628T133000
 DTEND;TZID=Asia/Shanghai:20200628T140000
-DESCRIPTION:出口PV阀关不死，加压失败\n查询已有紧急备件计划619-591-382比例阀*3，原订到货20200528目前还未到货
- ，欠湛江一个
+DESCRIPTION:出口PV阀关不死，加压失败\n查询已有紧急备件计划619-591-382比例阀*3，原订到货20200528目前还未到货，欠湛江一个
 LOCATION:研究院化学
 END:VEVENT
 BEGIN:VEVENT
@@ -2779,8 +2655,7 @@ SUMMARY:TC600#4氧元素图像双峰
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200805T093000
 DTEND;TZID=Asia/Shanghai:20200805T100000
-DESCRIPTION:数据ok，同样样品TC600#3和2都是单峰，样品为板材表面有复合氧化物。\n尝试升高电极功率无改善，疏通上电极气槽后图
- 像改善。
+DESCRIPTION:数据ok，同样样品TC600#3和2都是单峰，样品为板材表面有复合氧化物。\n尝试升高电极功率无改善，疏通上电极气槽后图像改善。
 LOCATION:1550化学
 END:VEVENT
 BEGIN:VEVENT
@@ -2808,8 +2683,7 @@ DTSTART;TZID=Asia/Shanghai:20200814T130000
 DTEND;TZID=Asia/Shanghai:20200814T140000
 DESCRIPTION:协助联络后现场自行从二炼钢和研究院借调相关备件。\n（氧枪头，刷子螺母）
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefine
- d,undefined
+X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200818T150219
@@ -2847,8 +2721,7 @@ SUMMARY:CS844检测器漏气
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200825T130000
 DTEND;TZID=Asia/Shanghai:20200825T140000
-DESCRIPTION:检测器漏气量15炉头漏气量8，维护试剂后检测器漏气量6，炉头漏气量4\n断堵气路主要在催化炉和后级试剂管，已更换2个77
- 2-520密封圈无改善
+DESCRIPTION:检测器漏气量15炉头漏气量8，维护试剂后检测器漏气量6，炉头漏气量4\n断堵气路主要在催化炉和后级试剂管，已更换2个772-520密封圈无改善
 LOCATION:2050化学
 END:VEVENT
 BEGIN:VEVENT
@@ -2861,8 +2734,7 @@ SUMMARY:820V无法分析
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200825T140000
 DTEND;TZID=Asia/Shanghai:20200825T150000
-DESCRIPTION:分析无数据，操作未正确开启检测电源。\n流量计指示不到1.0，炉头出口filter试剂处流量ok，过电磁阀后到MgClO
- 4处流量阻塞，须拆解电磁阀查看
+DESCRIPTION:分析无数据，操作未正确开启检测电源。\n流量计指示不到1.0，炉头出口filter试剂处流量ok，过电磁阀后到MgClO4处流量阻塞，须拆解电磁阀查看
 LOCATION:2050化学
 END:VEVENT
 BEGIN:VEVENT
@@ -2903,8 +2775,7 @@ DTSTART;TZID=Asia/Shanghai:20200827T153000
 DTEND;TZID=Asia/Shanghai:20200827T163000
 DESCRIPTION:未见现场所报软件无法联机问题，压紧阀气管脱出导致无燃烧管压强报警
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200828T140156
@@ -2981,8 +2852,7 @@ SUMMARY:管式炉开关电源到货上机
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200831T100000
 DTEND;TZID=Asia/Shanghai:20200831T110000
-DESCRIPTION:上机后仍旧无法送电，测量开关电源无220v输入，电源按钮开关故障，推测上次测量到的开关电源220v输入可能是耦合信号，继
- 续采购按钮开关天博LAY39C-11TD（红色220V带灯带锁两常开）
+DESCRIPTION:上机后仍旧无法送电，测量开关电源无220v输入，电源按钮开关故障，推测上次测量到的开关电源220v输入可能是耦合信号，继续采购按钮开关天博LAY39C-11TD（红色220V带灯带锁两常开）
 LOCATION:硅钢四期
 END:VEVENT
 BEGIN:VEVENT
@@ -2997,8 +2867,7 @@ DTSTART;TZID=Asia/Shanghai:20200828T130000
 DTEND;TZID=Asia/Shanghai:20200828T140000
 DESCRIPTION:测试无泄露，推测堵塞导致报警，请现场更换金属刷和试剂内的微过滤器
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200826T171843
@@ -3036,8 +2905,7 @@ SUMMARY:焙烧S632技术支撑
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200902T100000
 DTEND;TZID=Asia/Shanghai:20200902T110000
-DESCRIPTION:报检校：定硫仪分析数据不准（标样数据做不准），碳棒夹头及导线高温碳化需更换。\n计算机都不启动，加热棒也没装，导电带和夹
- 头备件没有。\n计算机他们自己送修，备件据说已经有计划了，急的话找找看检中，张辉说检中自己也不够用。
+DESCRIPTION:报检校：定硫仪分析数据不准（标样数据做不准），碳棒夹头及导线高温碳化需更换。\n计算机都不启动，加热棒也没装，导电带和夹头备件没有。\n计算机他们自己送修，备件据说已经有计划了，急的话找找看检中，张辉说检中自己也不够用。
 LOCATION:纬四路石灰五路
 END:VEVENT
 BEGIN:VEVENT
@@ -3091,8 +2959,7 @@ DTSTART;TZID=Asia/Shanghai:20200917T090000
 DTEND;TZID=Asia/Shanghai:20200917T113000
 DESCRIPTION:检查发现氧氮仪水泵漏水导致设备异常，更换水泵后故障解决
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200917T153127
@@ -3106,8 +2973,7 @@ DTSTART;TZID=Asia/Shanghai:20200916T090000
 DTEND;TZID=Asia/Shanghai:20200916T110000
 DESCRIPTION:炉头摔过，维护后测试没有问题\n检漏失败，载气净化炉出口密封圈破损，更换备件
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200927T171808
@@ -3132,8 +2998,7 @@ SUMMARY:CHN628S数据异常
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200927T140000
 DTEND;TZID=Asia/Shanghai:20200927T170000
-DESCRIPTION:空白良好，分析数据基线不稳\n薄膜泵抽气流量3.5过高，氧枪流量说明书指示为3.5，实际和厂家建议都是1.0，冲洗4L流
- 量可能不足，将氧枪调高至3.5分析ok，冲洗5000cc限流器，调回1.0氧枪流量请操作测试（抽气流量变动后须重新校准）
+DESCRIPTION:空白良好，分析数据基线不稳\n薄膜泵抽气流量3.5过高，氧枪流量说明书指示为3.5，实际和厂家建议都是1.0，冲洗4L流量可能不足，将氧枪调高至3.5分析ok，冲洗5000cc限流器，调回1.0氧枪流量请操作测试（抽气流量变动后须重新校准）
 LOCATION:煤焦
 END:VEVENT
 BEGIN:VEVENT
@@ -3200,8 +3065,7 @@ DTSTART;TZID=Asia/Shanghai:20201012T123000
 DTEND;TZID=Asia/Shanghai:20201012T160000
 DESCRIPTION:炉头段漏气量5-9通过检漏，载气净化段230+\n逐个排查后确认入口电磁阀SV6阀芯密封圈老化破损，更换电磁阀备件。
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20201014T081109
@@ -3239,8 +3103,7 @@ SUMMARY:水冷机维修
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20201014T130000
 DTEND;TZID=Asia/Shanghai:20201014T160000
-DESCRIPTION:风机供电ok，压控开关无输出，短接后风机可以启动但不制冷\n请空调测定制冷剂无压力，充压后查明内机一接头有泄漏\nlab
- tech厂家缺少设备，已转给众合处理，明天上门，管道抽真空后填充制冷剂（R22 3.5Kg）
+DESCRIPTION:风机供电ok，压控开关无输出，短接后风机可以启动但不制冷\n请空调测定制冷剂无压力，充压后查明内机一接头有泄漏\nlabtech厂家缺少设备，已转给众合处理，明天上门，管道抽真空后填充制冷剂（R22 3.5Kg）
 LOCATION:研究院化学
 END:VEVENT
 BEGIN:VEVENT
@@ -3333,8 +3196,7 @@ DTSTART;TZID=Asia/Shanghai:20201027T090000
 DTEND;TZID=Asia/Shanghai:20201027T110000
 DESCRIPTION:
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20201028T162500
@@ -3502,8 +3364,7 @@ SUMMARY:借LECO一个氧枪底座给二炼钢使用
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20201127T120000
 DTEND;TZID=Asia/Shanghai:20201127T140000
-DESCRIPTION:向LECO借到一个619-592-788，研究院加工好，送到二炼钢使用\n提醒二炼钢操作日常维护不要硬拔氧枪，二炼钢通过
- 民信零星购买借用的619-592-788和后续要用的619-593-392
+DESCRIPTION:向LECO借到一个619-592-788，研究院加工好，送到二炼钢使用\n提醒二炼钢操作日常维护不要硬拔氧枪，二炼钢通过民信零星购买借用的619-592-788和后续要用的619-593-392
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -3529,8 +3390,7 @@ SUMMARY:CS844氧枪底座连接销断裂
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20201207T130000
 DTEND;TZID=Asia/Shanghai:20201207T150000
-DESCRIPTION:氧枪底座取回钻孔，氧枪堵塞疏通\nCS744长久未到货，据悉改设备5/25LECO就发货给宝美，8/24开始计保修期。请
- 制造部联系采购部加紧到货。
+DESCRIPTION:氧枪底座取回钻孔，氧枪堵塞疏通\nCS744长久未到货，据悉改设备5/25LECO就发货给宝美，8/24开始计保修期。请制造部联系采购部加紧到货。
 LOCATION:2050化学
 END:VEVENT
 BEGIN:VEVENT
@@ -3647,8 +3507,7 @@ SUMMARY:RC412无分析压力和流量
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20201230T090000
 DTEND;TZID=Asia/Shanghai:20201230T120000
-DESCRIPTION:检查抽气泵工作正常，无压力流量为前级气路堵塞，更换上级试剂管和氧化铜，流量恢复压力恢复正常，调整背压确保检测流量和压力正
- 常\n后来开气异常，检查电磁阀无动作，插拔电磁阀驱动板后故障排除
+DESCRIPTION:检查抽气泵工作正常，无压力流量为前级气路堵塞，更换上级试剂管和氧化铜，流量恢复压力恢复正常，调整背压确保检测流量和压力正常\n后来开气异常，检查电磁阀无动作，插拔电磁阀驱动板后故障排除
 LOCATION:研究院化学
 END:VEVENT
 BEGIN:VEVENT
@@ -3700,8 +3559,7 @@ SUMMARY:CS744通气
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210108T090000
 DTEND;TZID=Asia/Shanghai:20210108T113000
-DESCRIPTION:安装氧表3方案同时进行\n1、从844供气处接三通引给744使用（已使用）\n2、2分外丝转4分外丝接口和G5/8外丝杜
- 瓦瓶接口焊接在一起使用（空调协助）\n3、采购2分外丝转G5/8外丝杜瓦瓶接头（LECO购买，预计下周到货）
+DESCRIPTION:安装氧表3方案同时进行\n1、从844供气处接三通引给744使用（已使用）\n2、2分外丝转4分外丝接口和G5/8外丝杜瓦瓶接口焊接在一起使用（空调协助）\n3、采购2分外丝转G5/8外丝杜瓦瓶接头（LECO购买，预计下周到货）
 LOCATION:2050化学
 END:VEVENT
 BEGIN:VEVENT
@@ -3714,8 +3572,7 @@ SUMMARY:ON4计算机无法启动
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210111T090000
 DTEND;TZID=Asia/Shanghai:20210111T123000
-DESCRIPTION:硬盘坏道无法读写，更换硬盘（现场提供），测试读写ok但是参数报警\n镜像文件只含单个分区，无法生成引导。计算机带回重做系
- 统。
+DESCRIPTION:硬盘坏道无法读写，更换硬盘（现场提供），测试读写ok但是参数报警\n镜像文件只含单个分区，无法生成引导。计算机带回重做系统。
 LOCATION:1550化学
 END:VEVENT
 BEGIN:VEVENT
@@ -3808,8 +3665,7 @@ DTSTART;TZID=Asia/Shanghai:20210121T130000
 DTEND;TZID=Asia/Shanghai:20210121T140000
 DESCRIPTION:维护炉头，疏通氧枪
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefine
- d,undefined
+X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20210127T082946
@@ -3847,8 +3703,7 @@ SUMMARY:CS844计算机无法启动
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210126T090000
 DTEND;TZID=Asia/Shanghai:20210126T170000
-DESCRIPTION:不能进OS，检查intel ssd读取错误，扫描坏块数量多\nssd通过安全擦除（重写扇区数据）修复逻辑错误，硬盘写入1
- 9年镜像
+DESCRIPTION:不能进OS，检查intel ssd读取错误，扫描坏块数量多\nssd通过安全擦除（重写扇区数据）修复逻辑错误，硬盘写入19年镜像
 LOCATION:研究院化学
 END:VEVENT
 BEGIN:VEVENT
@@ -3875,7 +3730,6 @@ TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210129T090000
 DTEND;TZID=Asia/Shanghai:20210129T150000
 DESCRIPTION:碳硫仪吸尘器按钮错位，已经修复\n氧氮仪下电极动作异常，清理上电极内石墨，故障解决\n氧氮氢数据异常，冲洗限流器故障解决
- 
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -3901,8 +3755,7 @@ SUMMARY:EMGA830水冷风扇异常
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210126T130000
 DTEND;TZID=Asia/Shanghai:20210126T150000
-DESCRIPTION:检查风扇用一备一没有问题，更换氧化铜，测试数据ok\n据悉，现场唯一参与过设备调试的操作工近期离职，仪器日常维护须重新指
- 派人员，对日班仪器负责人进行维护培训。
+DESCRIPTION:检查风扇用一备一没有问题，更换氧化铜，测试数据ok\n据悉，现场唯一参与过设备调试的操作工近期离职，仪器日常维护须重新指派人员，对日班仪器负责人进行维护培训。
 LOCATION:硅钢四期
 END:VEVENT
 BEGIN:VEVENT
@@ -3969,8 +3822,7 @@ DTSTART;TZID=Asia/Shanghai:20210214T134400
 DTEND;TZID=Asia/Shanghai:20210214T173400
 DESCRIPTION:清扫气缸动作卡顿，更换备件
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefine
- d,undefined
+X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20210220T104221
@@ -3997,8 +3849,7 @@ DTSTART;TZID=Asia/Shanghai:20210220T160000
 DTEND;TZID=Asia/Shanghai:20210220T170000
 DESCRIPTION:加样器滑块连杆退螺纹，造成炉头漏气\n检漏压力平衡慢（压力升高），判断气路有堵塞，请操作更换入口试剂后故障排除
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefine
- d,undefined
+X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20210223T130723
@@ -4010,11 +3861,9 @@ SUMMARY:3#ON836载气净化炉温度报警不分析
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210223T090000
 DTEND;TZID=Asia/Shanghai:20210223T110000
-DESCRIPTION:净化炉加热测温功能ok，温度不稳定可能收到气流影响，维护炉头，请现场继续观察。\n水冷机缺水，地下室水管破裂，去除损坏部
- 分使用直通连接水管，水冷机加水。
+DESCRIPTION:净化炉加热测温功能ok，温度不稳定可能收到气流影响，维护炉头，请现场继续观察。\n水冷机缺水，地下室水管破裂，去除损坏部分使用直通连接水管，水冷机加水。
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20210226T152418
@@ -4052,8 +3901,7 @@ SUMMARY:CS744堵塞报警和显示器改造
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210301T090000
 DTEND;TZID=Asia/Shanghai:20210301T110000
-DESCRIPTION:托盘下降时频繁触发堵塞报警，上游压力14，维护炉头，更换金属过滤网和刷子，该炉头和CS844炉头维护要点有差异，已对操作
- 方进行了培训。\n应操作方要求，原配触摸屏更换为一般显示器和键鼠。
+DESCRIPTION:托盘下降时频繁触发堵塞报警，上游压力14，维护炉头，更换金属过滤网和刷子，该炉头和CS844炉头维护要点有差异，已对操作方进行了培训。\n应操作方要求，原配触摸屏更换为一般显示器和键鼠。
 LOCATION:2050化学
 END:VEVENT
 BEGIN:VEVENT
@@ -4068,8 +3916,7 @@ DTSTART;TZID=Asia/Shanghai:20210302T123000
 DTEND;TZID=Asia/Shanghai:20210302T130000
 DESCRIPTION:燃烧管排尘密封圈卡涩，清洁给脂
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20210303T163204
@@ -4096,8 +3943,7 @@ DTSTART;TZID=Asia/Shanghai:20210305T090000
 DTEND;TZID=Asia/Shanghai:20210305T110000
 DESCRIPTION:分段炉头漏气6.0，维护炉头部分，更换氧枪密封圈，测试炉头漏气量1.3（正常）
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20210309T123135
@@ -4135,8 +3981,7 @@ SUMMARY:CS744托盘下降异常
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210305T090000
 DTEND;TZID=Asia/Shanghai:20210305T110000
-DESCRIPTION:因为试样特殊灰尘较多，厂家建议不装燃烧管下部排尘密封圈\n金属网罩受转底炉试样卤素影响生锈，建议现场缩短网罩维护周期，适
- 当准备备件。
+DESCRIPTION:因为试样特殊灰尘较多，厂家建议不装燃烧管下部排尘密封圈\n金属网罩受转底炉试样卤素影响生锈，建议现场缩短网罩维护周期，适当准备备件。
 LOCATION:2050化学
 END:VEVENT
 BEGIN:VEVENT
@@ -4175,8 +4020,7 @@ SUMMARY:GC4高频线圈问题调查
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210315T090000
 DTEND;TZID=Asia/Shanghai:20210315T110000
-DESCRIPTION:线圈去皮整形，测试水泵停转，联系周六风扇振动问题，实际应该是水泵震动大。\n水泵暂无备件，LECO上海也无备件，协调拆新
- 材料所CS844备件。预计明天恢复。
+DESCRIPTION:线圈去皮整形，测试水泵停转，联系周六风扇振动问题，实际应该是水泵震动大。\n水泵暂无备件，LECO上海也无备件，协调拆新材料所CS844备件。预计明天恢复。
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -4254,8 +4098,7 @@ SUMMARY:GC4高频线圈放电
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210313T170000
 DTEND;TZID=Asia/Shanghai:20210313T183000
-DESCRIPTION:线圈绝缘层灼烧剥裂，更换线圈，水箱加水，确认无漏水，风扇、水泵工作正常。3月14日现场报修线圈再度放电，周一收集高频冷却
- 水状态信息给美国判断问题。
+DESCRIPTION:线圈绝缘层灼烧剥裂，更换线圈，水箱加水，确认无漏水，风扇、水泵工作正常。3月14日现场报修线圈再度放电，周一收集高频冷却水状态信息给美国判断问题。
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -4322,8 +4165,7 @@ DTSTART;TZID=Asia/Shanghai:20210402T090000
 DTEND;TZID=Asia/Shanghai:20210402T100000
 DESCRIPTION:更换加热棒
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20210408T081417
@@ -4491,8 +4333,7 @@ SUMMARY:ON836数据不稳
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210430T130000
 DTEND;TZID=Asia/Shanghai:20210430T160000
-DESCRIPTION:节气时DFC压力为负报警，关气DFC压力为-24，校准DFC压力允许最大偏差为20，暂时手动录入20测试节气DFC压力为
- 5不报警。\n需要更换625-710-437压力传感器\n适当调高分析功率4.8 -> 5.0，请现场继续测试。
+DESCRIPTION:节气时DFC压力为负报警，关气DFC压力为-24，校准DFC压力允许最大偏差为20，暂时手动录入20测试节气DFC压力为5不报警。\n需要更换625-710-437压力传感器\n适当调高分析功率4.8 -> 5.0，请现场继续测试。
 LOCATION:1550化学
 END:VEVENT
 BEGIN:VEVENT
@@ -4583,9 +4424,7 @@ SUMMARY:GO2氮数据精度调查
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210513T090000
 DTEND;TZID=Asia/Shanghai:20210513T120000
-DESCRIPTION:GO2目前空白正常，积分时间较其他设备稍长，适当加长了最短分析时间，避免过早截止时自动基线倒扣积分面积，实测GO2精度稳
- 定，分析结果较改动前升高约5ppm\n\nGO1软件bug，电极下降时动力气压力误报警，软件版本2.4.3，准备下周升级\nGO1电极最大功率目
- 前不足，最大只能稳定在5600，目前不影响5200分析功率，下次更换上电极
+DESCRIPTION:GO2目前空白正常，积分时间较其他设备稍长，适当加长了最短分析时间，避免过早截止时自动基线倒扣积分面积，实测GO2精度稳定，分析结果较改动前升高约5ppm\n\nGO1软件bug，电极下降时动力气压力误报警，软件版本2.4.3，准备下周升级\nGO1电极最大功率目前不足，最大只能稳定在5600，目前不影响5200分析功率，下次更换上电极
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -4637,8 +4476,7 @@ SUMMARY:GC3流量报警不分析
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210519T110000
 DTEND;TZID=Asia/Shanghai:20210519T120000
-DESCRIPTION:分析流量3.5，旁路炉头2.5。\n查看分析图像变化不大，直接对流量传感器进行校准，冲洗5L限流器，处理后测试分析流量3
- .0，旁路流量2.8
+DESCRIPTION:分析流量3.5，旁路炉头2.5。\n查看分析图像变化不大，直接对流量传感器进行校准，冲洗5L限流器，处理后测试分析流量3.0，旁路流量2.8
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -4690,8 +4528,7 @@ SUMMARY:ONH836水箱温度60报警
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210520T150000
 DTEND;TZID=Asia/Shanghai:20210520T170000
-DESCRIPTION:内冷风机不转，检查发现风机和进水阀信号电缆接插件接触不良，重新插拔后故障排除\n仪器可用，电极功率测试中外冷效果不明显，
- 检查仪器侧外冷水流正常，怀疑液体热交换器效果不好，明天处理\n
+DESCRIPTION:内冷风机不转，检查发现风机和进水阀信号电缆接插件接触不良，重新插拔后故障排除\n仪器可用，电极功率测试中外冷效果不明显，检查仪器侧外冷水流正常，怀疑液体热交换器效果不好，明天处理\n
 LOCATION:一炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -4704,11 +4541,9 @@ SUMMARY:4#ONH836外冷问题排查
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210521T100000
 DTEND;TZID=Asia/Shanghai:20210521T113000
-DESCRIPTION:水冷机水箱温度低，水管温度高，判断无水流，水冷机出水、仪器外部接口出水均正常，水冷机回水无水流，地下室查看管道弯折，拉直
- 后故障排除，测试连续加功率仪器内冷水温不超过30
+DESCRIPTION:水冷机水箱温度低，水管温度高，判断无水流，水冷机出水、仪器外部接口出水均正常，水冷机回水无水流，地下室查看管道弯折，拉直后故障排除，测试连续加功率仪器内冷水温不超过30
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20210521T170423
@@ -4824,9 +4659,7 @@ SUMMARY:TC600联机问题1
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210607T090000
 DTEND;TZID=Asia/Shanghai:20210607T120000
-DESCRIPTION:打开软件联机后仪器状态难以读出，热导池控制板参数时有时无，所有参数读取卡顿。\n仪器清灰、测试更换热导池无改善\n该设备
- 为第一代USB联机板架构，目前备件已停产，目前USBtoCAN联机板、2块4口总线hub、2块24V电源板、控制计算机都有可能，只有USBtoC
- AN联机板有备件。
+DESCRIPTION:打开软件联机后仪器状态难以读出，热导池控制板参数时有时无，所有参数读取卡顿。\n仪器清灰、测试更换热导池无改善\n该设备为第一代USB联机板架构，目前备件已停产，目前USBtoCAN联机板、2块4口总线hub、2块24V电源板、控制计算机都有可能，只有USBtoCAN联机板有备件。
 LOCATION:研究院化学
 END:VEVENT
 BEGIN:VEVENT
@@ -4839,8 +4672,7 @@ SUMMARY:TC600联机问题2
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210608T090000
 DTEND;TZID=Asia/Shanghai:20210608T110000
-DESCRIPTION:测试更换USB联机板无改善，测试计算机usb和数据线ok，2块电源板一块指示灯不亮，板子腐蚀生锈，拆除该电源板仪器也能开
- 机。\n对于usb联机板LECO有升级套件，可换成网线联机。或者利旧改用现场报废设备进行大修，等待LECO报价都决定。
+DESCRIPTION:测试更换USB联机板无改善，测试计算机usb和数据线ok，2块电源板一块指示灯不亮，板子腐蚀生锈，拆除该电源板仪器也能开机。\n对于usb联机板LECO有升级套件，可换成网线联机。或者利旧改用现场报废设备进行大修，等待LECO报价都决定。
 LOCATION:研究院化学
 END:VEVENT
 BEGIN:VEVENT
@@ -4879,8 +4711,7 @@ SUMMARY:1550碳硫2#气路控制板损坏，用本楼104内碳硫仪控制板顶
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210621T090000
 DTEND;TZID=Asia/Shanghai:20210621T150000
-DESCRIPTION:试验室今天计划停电，送电后跳墙上和配件房间空开，逐级送到稳压源ok，更换电源滤波器，继续跳电，插拔仪器CB1，跳电问题排
- 除。\n启动后找不到分析气控制板，更换备件。
+DESCRIPTION:试验室今天计划停电，送电后跳墙上和配件房间空开，逐级送到稳压源ok，更换电源滤波器，继续跳电，插拔仪器CB1，跳电问题排除。\n启动后找不到分析气控制板，更换备件。
 LOCATION:1550化学
 END:VEVENT
 BEGIN:VEVENT
@@ -4919,9 +4750,7 @@ SUMMARY:TC600联机问题处理
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210616T090000
 DTEND;TZID=Asia/Shanghai:20210616T140000
-DESCRIPTION:测试联机卡顿问题还是在计算机，为绕开计算机硬件码和仪器usb联机板绑定认证问题，使用2.7以上软件配套其它设备usb k
- ey，单独安装2.61及以下版本的usb联机板驱动，新电脑打开软件后测试联机无卡顿。GX320升级更换为M8400s。\n仪器网络架构升级，使用
- 利旧的网络接口板、网络和电源分配版、24V电源替换了原来部件，改造效果ok。\n
+DESCRIPTION:测试联机卡顿问题还是在计算机，为绕开计算机硬件码和仪器usb联机板绑定认证问题，使用2.7以上软件配套其它设备usb key，单独安装2.61及以下版本的usb联机板驱动，新电脑打开软件后测试联机无卡顿。GX320升级更换为M8400s。\n仪器网络架构升级，使用利旧的网络接口板、网络和电源分配版、24V电源替换了原来部件，改造效果ok。\n
 LOCATION:研究院化学
 END:VEVENT
 BEGIN:VEVENT
@@ -5014,8 +4843,7 @@ DTSTART;TZID=Asia/Shanghai:20210709T123000
 DTEND;TZID=Asia/Shanghai:20210709T163000
 DESCRIPTION:对方代码问题无法一次完整取到参数，测试后结果仪器结果上传报警，重启L1.5集合发送后恢复
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20210712T171459
@@ -5092,8 +4920,7 @@ SUMMARY:1550化学试验室碳硫仪炉头漏气
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210712T090000
 DTEND;TZID=Asia/Shanghai:20210712T123000
-DESCRIPTION:检漏炉头漏20+，有净化和炉头件内泄，更换SV3，\n检查发现炉头与燃烧管间密封圈尺寸不对，更换备件，测试炉头漏8.x\
- n\n
+DESCRIPTION:检漏炉头漏20+，有净化和炉头件内泄，更换SV3，\n检查发现炉头与燃烧管间密封圈尺寸不对，更换备件，测试炉头漏8.x\n\n
 LOCATION:1550化学
 END:VEVENT
 BEGIN:VEVENT
@@ -5132,8 +4959,7 @@ SUMMARY:GC2机械手碰撞和动力气报警不分析
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210724T150000
 DTEND;TZID=Asia/Shanghai:20210724T170000
-DESCRIPTION:小车滑块滑轮轴磨损导致小车下探撞击平台，更换了GC3的小车滑块，查询有备件\n炉头清扫气缸漏气导致动力气压力不稳定，解体
- 维护气缸
+DESCRIPTION:小车滑块滑轮轴磨损导致小车下探撞击平台，更换了GC3的小车滑块，查询有备件\n炉头清扫气缸漏气导致动力气压力不稳定，解体维护气缸
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -5237,8 +5063,7 @@ SUMMARY:TC600漏气维修
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210805T093000
 DTEND;TZID=Asia/Shanghai:20210805T140000
-DESCRIPTION:查明热导模块不漏，部分气管接头老化，更换备件，检漏测试ok。缺少一个接头备件，用软管替代，预计下周零星采购到货后再恢复成
- 不锈钢管。
+DESCRIPTION:查明热导模块不漏，部分气管接头老化，更换备件，检漏测试ok。缺少一个接头备件，用软管替代，预计下周零星采购到货后再恢复成不锈钢管。
 LOCATION:研究院化学
 END:VEVENT
 BEGIN:VEVENT
@@ -5251,8 +5076,7 @@ SUMMARY:TC600更换气管接头
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210810T150000
 DTEND;TZID=Asia/Shanghai:20210810T163000
-DESCRIPTION:零星采购IDEX P-381（螺帽）P-359（刃环）CRC PR14503气体检漏剂，查明漏气接头，更换备件，检漏60
- s泄漏3.0mmHg（已通过）
+DESCRIPTION:零星采购IDEX P-381（螺帽）P-359（刃环）CRC PR14503气体检漏剂，查明漏气接头，更换备件，检漏60s泄漏3.0mmHg（已通过）
 LOCATION:研究院化学
 END:VEVENT
 BEGIN:VEVENT
@@ -5265,8 +5089,7 @@ SUMMARY:CS600#3报警不分析
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210811T090000
 DTEND;TZID=Asia/Shanghai:20210811T120000
-DESCRIPTION:未见报警的联机问题\n检漏无法加压，净化炉试剂密封圈更换，\n分段检漏检测漏50炉头漏15，已排除催化炉，漏点应在催化炉
- 之前\n测试精度ok，设备交生产备用，漏气问题明天处理 
+DESCRIPTION:未见报警的联机问题\n检漏无法加压，净化炉试剂密封圈更换，\n分段检漏检测漏50炉头漏15，已排除催化炉，漏点应在催化炉之前\n测试精度ok，设备交生产备用，漏气问题明天处理 
 LOCATION:一炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -5281,8 +5104,7 @@ DTSTART;TZID=Asia/Shanghai:20210812T090000
 DTEND;TZID=Asia/Shanghai:20210812T103000
 DESCRIPTION:炉头现场维护后已经不漏，闷堵测试到SO2上方模块至催化炉接口泄漏，更换接头密封圈
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefine
- d,undefined
+X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20210816T134500
@@ -5476,8 +5298,7 @@ SUMMARY:CS744燃烧管二次断裂
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210902T123000
 DTEND;TZID=Asia/Shanghai:20210902T140000
-DESCRIPTION:取出残余部分清理碎片，请操作为燃烧管上侧密封圈加强维护\n测试检测器部分漏气，断堵查明出口电磁阀泄露，不影响分析，暂不处
- 理
+DESCRIPTION:取出残余部分清理碎片，请操作为燃烧管上侧密封圈加强维护\n测试检测器部分漏气，断堵查明出口电磁阀泄露，不影响分析，暂不处理
 LOCATION:2050化学
 END:VEVENT
 BEGIN:VEVENT
@@ -5490,8 +5311,7 @@ SUMMARY:CS744报警不分析
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210906T133000
 DTEND;TZID=Asia/Shanghai:20210906T153000
-DESCRIPTION:操作报修炉头无法升降，未观察到\n流量3.1报警不分析，硬件校准至3.0，设备可以使用。\n炉头部分气路似乎有污染，气体
- 通过炉头段时硫池输出有显著变化，可能影响低硫分析结果，保内报给厂家处理。
+DESCRIPTION:操作报修炉头无法升降，未观察到\n流量3.1报警不分析，硬件校准至3.0，设备可以使用。\n炉头部分气路似乎有污染，气体通过炉头段时硫池输出有显著变化，可能影响低硫分析结果，保内报给厂家处理。
 LOCATION:2050化学
 END:VEVENT
 BEGIN:VEVENT
@@ -5504,8 +5324,7 @@ SUMMARY:CS744厂家上门维护
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210908T090000
 DTEND;TZID=Asia/Shanghai:20210908T133000
-DESCRIPTION:今天未见检测器段气路泄漏，暂不索赔出口电磁阀\n解体炉头杯罩、托盘、出口管道等，超声清洗，更换FCL和Halogen吸收
- 剂，清理吸尘器内胆，测试动作炉头SO2基线恢复正常
+DESCRIPTION:今天未见检测器段气路泄漏，暂不索赔出口电磁阀\n解体炉头杯罩、托盘、出口管道等，超声清洗，更换FCL和Halogen吸收剂，清理吸尘器内胆，测试动作炉头SO2基线恢复正常
 LOCATION:2050化学
 END:VEVENT
 BEGIN:VEVENT
@@ -5520,8 +5339,7 @@ DTSTART;TZID=Asia/Shanghai:20210910T130000
 DTEND;TZID=Asia/Shanghai:20210910T150000
 DESCRIPTION:国产燃烧管尺寸问题
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20210913T123626
@@ -5611,8 +5429,7 @@ SUMMARY:HORIBA反馈检测单元失效调查结果
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210918T103000
 DTEND;TZID=Asia/Shanghai:20210918T104500
-DESCRIPTION:horiba反馈：低氧池问题可能是氧化铜进入了池体，导致气室表面的镀金层快速腐蚀。厂家建议使用horiba原厂的氧化铜和
- 石英棉试剂，石英棉尽量多装一些。索赔的事还在继续申请。
+DESCRIPTION:horiba反馈：低氧池问题可能是氧化铜进入了池体，导致气室表面的镀金层快速腐蚀。厂家建议使用horiba原厂的氧化铜和石英棉试剂，石英棉尽量多装一些。索赔的事还在继续申请。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5625,8 +5442,7 @@ SUMMARY:CS744流量报警不分析
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210926T090000
 DTEND;TZID=Asia/Shanghai:20210926T110000
-DESCRIPTION:流量4.1无法校准，冲洗后0.5-3.2，零位不能校准，再冲洗后-1.4彻底无法使用\n找原新材料所借用625-402流
- 量传感器备件（归还水泵备件），明天上机
+DESCRIPTION:流量4.1无法校准，冲洗后0.5-3.2，零位不能校准，再冲洗后-1.4彻底无法使用\n找原新材料所借用625-402流量传感器备件（归还水泵备件），明天上机
 LOCATION:2050化学
 END:VEVENT
 BEGIN:VEVENT
@@ -5691,8 +5507,7 @@ SUMMARY:CS844升级AT option
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210929T140000
 DTEND;TZID=Asia/Shanghai:20210929T150000
-DESCRIPTION:升级AT后cornerstone开始记录分析样品、方法等记录变动，通过instrument - database man
- agement 画面里的？查看\n另外仪器报警等记录可以在录入service key后再同样画面中的log summery里导出txt文件
+DESCRIPTION:升级AT后cornerstone开始记录分析样品、方法等记录变动，通过instrument - database management 画面里的？查看\n另外仪器报警等记录可以在录入service key后再同样画面中的log summery里导出txt文件
 LOCATION:研究院化学
 END:VEVENT
 BEGIN:VEVENT
@@ -5705,8 +5520,7 @@ SUMMARY:1#C600不分析
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20211008T090000
 DTEND;TZID=Asia/Shanghai:20211008T110000
-DESCRIPTION:震荡管灯不亮，查信号中继电器有输入无输出，检查安全连锁时自行恢复，测试门开关ok，PS1压力开关可能信号不稳，可能原因有
- 三：1、灰尘堵塞造成压力不足（已更换过滤器）；2、压力开关本身问题；3、高频燃烧控制板问题（以前发生或微型继电器脱焊）。本次处理先排除可能1。
+DESCRIPTION:震荡管灯不亮，查信号中继电器有输入无输出，检查安全连锁时自行恢复，测试门开关ok，PS1压力开关可能信号不稳，可能原因有三：1、灰尘堵塞造成压力不足（已更换过滤器）；2、压力开关本身问题；3、高频燃烧控制板问题（以前发生或微型继电器脱焊）。本次处理先排除可能1。
 LOCATION:1550化学
 END:VEVENT
 BEGIN:VEVENT
@@ -5732,8 +5546,7 @@ SUMMARY:C600震荡管灯不亮
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20211009T130000
 DTEND;TZID=Asia/Shanghai:20211009T150000
-DESCRIPTION:上午金军更换震荡管\n下午继续排查可能原因：2、短接压力开关，更换高频侧面板门连锁，还是有故障，测试中故障现象再次消失；
- 3、更换高频燃烧控制板，下机件一继电器有焊接或发热迹象。请现场观察。
+DESCRIPTION:上午金军更换震荡管\n下午继续排查可能原因：2、短接压力开关，更换高频侧面板门连锁，还是有故障，测试中故障现象再次消失；3、更换高频燃烧控制板，下机件一继电器有焊接或发热迹象。请现场观察。
 LOCATION:1550化学
 END:VEVENT
 BEGIN:VEVENT
@@ -5837,8 +5650,7 @@ SUMMARY:EMGA830测量单元风扇报警
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20211025T143000
 DTEND;TZID=Asia/Shanghai:20211025T150000
-DESCRIPTION:测量单元顶部风扇运行不稳定，须更换备件（DC24V 4.5W 三线 120*25）\n暂时移除风扇防尘罩，测试风扇暂时恢
- 复正常，该风扇故障不影响仪器使用
+DESCRIPTION:测量单元顶部风扇运行不稳定，须更换备件（DC24V 4.5W 三线 120*25）\n暂时移除风扇防尘罩，测试风扇暂时恢复正常，该风扇故障不影响仪器使用
 LOCATION:硅钢四期
 END:VEVENT
 BEGIN:VEVENT
@@ -5931,8 +5743,7 @@ DTSTART;TZID=Asia/Shanghai:20211116T100000
 DTEND;TZID=Asia/Shanghai:20211116T110000
 DESCRIPTION:密封圈给脂，调整安全压力和电磁阀泄压孔，布置冷却水管避免阻碍气缸下行
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20211116T161015
@@ -5944,8 +5755,7 @@ SUMMARY:CS600高碳问题调查
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20211116T140000
 DTEND;TZID=Asia/Shanghai:20211116T150000
-DESCRIPTION:高碳池上次更换光源，目前输出1.2，不足出厂强度一半\n该设备近期分析矿石，可能存在污染，明天更换高碳池，重新启用卤素捕
- 集器
+DESCRIPTION:高碳池上次更换光源，目前输出1.2，不足出厂强度一半\n该设备近期分析矿石，可能存在污染，明天更换高碳池，重新启用卤素捕集器
 LOCATION:研究院化学
 END:VEVENT
 BEGIN:VEVENT
@@ -6012,8 +5822,7 @@ DTSTART;TZID=Asia/Shanghai:20211120T090000
 DTEND;TZID=Asia/Shanghai:20211120T100000
 DESCRIPTION:解体冲洗1000cc限流器后问题排除
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefine
- d,undefined
+X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20211123T170550
@@ -6025,11 +5834,9 @@ SUMMARY:TC600漏气自检报警减压失败
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20211123T140000
 DTEND;TZID=Asia/Shanghai:20211123T160000
-DESCRIPTION:更换入口电磁阀，测试检漏ok。\n生产反映屑样数据较836低10ppm，标样一致。检查加样器有腐蚀情况，紧固电极头，更换
- 加样器和电极间密封圈（阻断电流回路），测试屑样低836约5ppm，采用中途停功率的办法数据一致排除电极吸附可能，请操作重新校准空白。
+DESCRIPTION:更换入口电磁阀，测试检漏ok。\n生产反映屑样数据较836低10ppm，标样一致。检查加样器有腐蚀情况，紧固电极头，更换加样器和电极间密封圈（阻断电流回路），测试屑样低836约5ppm，采用中途停功率的办法数据一致排除电极吸附可能，请操作重新校准空白。
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20211124T131520
@@ -6055,7 +5862,6 @@ TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20211125T090000
 DTEND;TZID=Asia/Shanghai:20211125T100000
 DESCRIPTION:上游12.6报警，测试空试剂管12.4，旁路流量3.3，过炉头3.0，说明炉头段对气流还是有阻碍，校准系数确保上游不报警
- 
 LOCATION:2050化学
 END:VEVENT
 BEGIN:VEVENT
@@ -6148,8 +5954,7 @@ DTSTART;TZID=Asia/Shanghai:20211208T090000
 DTEND;TZID=Asia/Shanghai:20211208T160000
 DESCRIPTION:电源故障，更换备件
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20211209T113430
@@ -6382,9 +6187,7 @@ SUMMARY:CS600炉头12PSI压力异常
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20220104T100000
 DTEND;TZID=Asia/Shanghai:20220104T160000
-DESCRIPTION:开气后燃烧压力缓慢上升至18，流量2.7。动作SV1后劣化，压力20，流量2.2。旁路炉头现象一致。\n更换SV1，流量
- 恢复到2.8，但是压力仍有18。\n更换流量控制器，分析气模块只流量控制器模块间不锈钢气路管更换为塑料管，出口电磁阀SV2，排除漏气问题，测试漏
- 气自检ok，校准背景压力760、分析流量3.0、燃烧压力12，测试设备分析功能恢复正常。
+DESCRIPTION:开气后燃烧压力缓慢上升至18，流量2.7。动作SV1后劣化，压力20，流量2.2。旁路炉头现象一致。\n更换SV1，流量恢复到2.8，但是压力仍有18。\n更换流量控制器，分析气模块只流量控制器模块间不锈钢气路管更换为塑料管，出口电磁阀SV2，排除漏气问题，测试漏气自检ok，校准背景压力760、分析流量3.0、燃烧压力12，测试设备分析功能恢复正常。
 LOCATION:研究院化学
 END:VEVENT
 BEGIN:VEVENT
@@ -6410,8 +6213,7 @@ SUMMARY:CS744流量报警不分析
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220110T130000
 DTEND;TZID=Asia/Shanghai:20220110T150000
-DESCRIPTION:测试分析流量2.9报警，旁路流量3.1，更换试剂、过滤器、网罩等均无效，推测可能是12PSI比例阀造成气流过炉头阻碍流量
- \n暂时校准分析流量至3.0.旁路流量3.2\n
+DESCRIPTION:测试分析流量2.9报警，旁路流量3.1，更换试剂、过滤器、网罩等均无效，推测可能是12PSI比例阀造成气流过炉头阻碍流量\n暂时校准分析流量至3.0.旁路流量3.2\n
 LOCATION:2050化学
 END:VEVENT
 BEGIN:VEVENT
@@ -6476,8 +6278,7 @@ SUMMARY:CS844分析异常
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20220113T140000
 DTEND;TZID=Asia/Shanghai:20220113T150000
-DESCRIPTION:操作反映炉头积灰严重，硫分析不稳。检查自动清扫功能未启用，排程三通堵塞，进样机构托盘位置偏离，其他功能正常，处理后设备恢
- 复正常。
+DESCRIPTION:操作反映炉头积灰严重，硫分析不稳。检查自动清扫功能未启用，排程三通堵塞，进样机构托盘位置偏离，其他功能正常，处理后设备恢复正常。
 LOCATION:研究院化学
 END:VEVENT
 BEGIN:VEVENT
@@ -6490,10 +6291,7 @@ SUMMARY:CS744流量再次报警
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20220113T093000
 DTEND;TZID=Asia/Shanghai:20220113T123000
-DESCRIPTION:测试分析流量2.9（3天前校准为3.0），旁路流量3.2，燃烧压力调高至17后分析流量提升至3.2\,于旁路流量一致，观
- 察燃烧压力比例阀12PSI循环31\,17PSI循环33，旁路冲洗循环100，旁路循环50，说明分析和旁路气路进检测部分压力不同，可能产生流量差
- 异，属正常。\n检查气路发现催化炉镀铂硅胶试剂失效，脱脂棉试剂堵塞，两者之间通路严重堵塞，部件解体疏通，更换时间，重新校准燃烧压力12，分析流量
- 3.0，交操作方正常使用。
+DESCRIPTION:测试分析流量2.9（3天前校准为3.0），旁路流量3.2，燃烧压力调高至17后分析流量提升至3.2\,于旁路流量一致，观察燃烧压力比例阀12PSI循环31\,17PSI循环33，旁路冲洗循环100，旁路循环50，说明分析和旁路气路进检测部分压力不同，可能产生流量差异，属正常。\n检查气路发现催化炉镀铂硅胶试剂失效，脱脂棉试剂堵塞，两者之间通路严重堵塞，部件解体疏通，更换时间，重新校准燃烧压力12，分析流量3.0，交操作方正常使用。
 LOCATION:2050化学
 END:VEVENT
 BEGIN:VEVENT
@@ -6532,9 +6330,7 @@ SUMMARY:TC600电极功率不稳
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20220118T090000
 DTEND;TZID=Asia/Shanghai:20220118T104500
-DESCRIPTION:现场反映电极经常不到位，测试电极下降后旁路流量无法维持，电极上升困难主要原因是冲洗压力过大，解体维护冲洗限流器，测试主要
- 故障排除。\n另外发现如下问题：电极对中不佳，电极下降时坩埚容易侧翻；设备24V电源不稳定，仪器内部总线网络经常复位。相应调整了电极对中，吹扫了
- 24V电源装置和网络电源分配板，测试问题排除。\n流量变化后请现场标准化，看情况可能要重做校准曲线。
+DESCRIPTION:现场反映电极经常不到位，测试电极下降后旁路流量无法维持，电极上升困难主要原因是冲洗压力过大，解体维护冲洗限流器，测试主要故障排除。\n另外发现如下问题：电极对中不佳，电极下降时坩埚容易侧翻；设备24V电源不稳定，仪器内部总线网络经常复位。相应调整了电极对中，吹扫了24V电源装置和网络电源分配板，测试问题排除。\n流量变化后请现场标准化，看情况可能要重做校准曲线。
 LOCATION:一炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -6547,8 +6343,7 @@ SUMMARY:TC600功率检查
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20220120T093000
 DTEND;TZID=Asia/Shanghai:20220120T103000
-DESCRIPTION:现场称脱气功率延迟5s加载，试验中多次出现坩埚鼓包，测试脱气流量正常，实际测试功率加载时间正常，计算机同步功率指示慢，不
- 影响分析功能。查看日志仪器网络有报警，维护主机，拔插内存和仪器联机电缆，请现场继续观察。
+DESCRIPTION:现场称脱气功率延迟5s加载，试验中多次出现坩埚鼓包，测试脱气流量正常，实际测试功率加载时间正常，计算机同步功率指示慢，不影响分析功能。查看日志仪器网络有报警，维护主机，拔插内存和仪器联机电缆，请现场继续观察。
 LOCATION:一炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -6563,8 +6358,7 @@ DTSTART;TZID=Asia/Shanghai:20220120T153000
 DTEND;TZID=Asia/Shanghai:20220120T170000
 DESCRIPTION:提示无燃烧压强，排查发现下氧枪气路管破裂、净化炉试剂密封圈破损，清扫炉头漏气，维护后故障排除
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefine
- d,undefined
+X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20220129T210614
@@ -6576,9 +6370,7 @@ SUMMARY:CS600数据异常
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20220129T143000
 DTEND;TZID=Asia/Shanghai:20220129T163000
-DESCRIPTION:再次出现燃烧管上下游压力升高，流量降低的情况，测试堵塞在SV1和SV4后级，镀铂硅胶试剂前，锁定流量控制器，浮子流量计校
- 准流量控制器实际流量2.0->3.0，校准流量传感器，测试上下游压力稳定在12。\n分析样品板流栅流260/20，样品燃烧不佳图像拖尾，更换58
- 68震荡管，板流栅流450/80，测试钢样分析正常。\n高频箱不锈钢板生锈，请现场注意控制分析室温湿度。
+DESCRIPTION:再次出现燃烧管上下游压力升高，流量降低的情况，测试堵塞在SV1和SV4后级，镀铂硅胶试剂前，锁定流量控制器，浮子流量计校准流量控制器实际流量2.0->3.0，校准流量传感器，测试上下游压力稳定在12。\n分析样品板流栅流260/20，样品燃烧不佳图像拖尾，更换5868震荡管，板流栅流450/80，测试钢样分析正常。\n高频箱不锈钢板生锈，请现场注意控制分析室温湿度。
 LOCATION:研究院化学
 END:VEVENT
 BEGIN:VEVENT
@@ -6617,11 +6409,9 @@ SUMMARY:1#TC600偶尔分析中止报警
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20220129T093000
 DTEND;TZID=Asia/Shanghai:20220129T103000
-DESCRIPTION:上次维护电极清扫装置后出现仪器内部网络重置问题，测量24V电源输出正常，移除电缆连接暂时停用电极自动清扫，仪器联机板清洁
- ，插拔电脑、联机板、网络分配间电缆，继续观察
+DESCRIPTION:上次维护电极清扫装置后出现仪器内部网络重置问题，测量24V电源输出正常，移除电缆连接暂时停用电极自动清扫，仪器联机板清洁，插拔电脑、联机板、网络分配间电缆，继续观察
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefine
- d,undefined
+X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20220129T213323
@@ -6661,8 +6451,7 @@ DTSTART;TZID=Asia/Shanghai:20220207T090000
 DTEND;TZID=Asia/Shanghai:20220207T100000
 DESCRIPTION:托盘气缸气管破裂，截短处理
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20220209T134953
@@ -6713,11 +6502,9 @@ SUMMARY:CS600#3分析图像和数据不佳
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220221T080000
 DTEND;TZID=Asia/Shanghai:20220221T110000
-DESCRIPTION:检查气路漏气自检ok，分析流量燃烧压力正常，维护炉头更换金属刷，维护清理高频装置，压紧阀动力气管老化更换备件，实测分析样
- 品氧枪流量、板流等参数均正常，分析可能与试剂失效有关，现场计划明天定修更换镀铂硅胶试剂。
+DESCRIPTION:检查气路漏气自检ok，分析流量燃烧压力正常，维护炉头更换金属刷，维护清理高频装置，压紧阀动力气管老化更换备件，实测分析样品氧枪流量、板流等参数均正常，分析可能与试剂失效有关，现场计划明天定修更换镀铂硅胶试剂。
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefine
- d
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=一炼钢:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20220214T153817
@@ -6794,8 +6581,7 @@ SUMMARY:ONH836电极电流低
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20220304T110000
 DTEND;TZID=Asia/Shanghai:20220304T130000
-DESCRIPTION:测试最大电流不足900，更换上电极，测试电流可达1100\ndgg方法分析电流1075，请现场适当降低减少损耗，一般功率
- 5000或电流900即可
+DESCRIPTION:测试最大电流不足900，更换上电极，测试电流可达1100\ndgg方法分析电流1075，请现场适当降低减少损耗，一般功率5000或电流900即可
 LOCATION:研究院化学
 END:VEVENT
 BEGIN:VEVENT
@@ -6834,8 +6620,7 @@ SUMMARY:二炼钢QV1 CCS参数报警（金军 浦辰雨 金健华）
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220406T090000
 DTEND;TZID=Asia/Shanghai:20220406T160000
-DESCRIPTION:CCS ±15V 5V 24V均报警， 实际测试电压均正常\n测试更换CCS母板、控制板、接口板、bitbus板、bit
- bus线均无效果，最后更换CCS电源板后问题排除
+DESCRIPTION:CCS ±15V 5V 24V均报警， 实际测试电压均正常\n测试更换CCS母板、控制板、接口板、bitbus板、bitbus线均无效果，最后更换CCS电源板后问题排除
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -6887,8 +6672,7 @@ SUMMARY:镀锡板油膜分析仪不能自动喷涂故障
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220427T130000
 DTEND;TZID=Asia/Shanghai:20220427T160000
-DESCRIPTION:经过检查发现，设备达到试验温度后，开启设备进行试验，没有喷CCL4，导致试验不能正常进行。\n经过检查发现为设备电池阀失
- 效，进一步检查电磁阀，发现为电池阀 内部的弹簧受到CCL4腐蚀而失去弹性，导致设备不能工作，更换弹簧备件后，设备恢复正常
+DESCRIPTION:经过检查发现，设备达到试验温度后，开启设备进行试验，没有喷CCL4，导致试验不能正常进行。\n经过检查发现为设备电池阀失效，进一步检查电磁阀，发现为电池阀 内部的弹簧受到CCL4腐蚀而失去弹性，导致设备不能工作，更换弹簧备件后，设备恢复正常
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT

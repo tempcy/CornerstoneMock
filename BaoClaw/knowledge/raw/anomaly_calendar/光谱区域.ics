@@ -13,15 +13,9 @@ SUMMARY:远程维护二炼钢QV2计算机
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20220424T190000
 DTEND;TZID=Asia/Shanghai:20220424T220000
-DESCRIPTION:操作反映近期连续两天蓝屏\n诺顿全盘扫面无病毒，测试暂时禁用自动防护\nhdtune测试硬盘ok，mentest测试内容
- 无报错\n有报警见附件
+DESCRIPTION:操作反映近期连续两天蓝屏\n诺顿全盘扫面无病毒，测试暂时禁用自动防护\nhdtune测试硬盘ok，mentest测试内容无报错\n有报警见附件
 LOCATION:
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN4028/4028/fU420euZFiAAggje5MftQB44W9G3
- K0Y6/qv2_alarm.png;X-SYNO-FILE-SIZE=326868:http://10.3.167.41:5000/webap
- i/entry.cgi/qv2_alarm.png/?api=SYNO.ShareLink.Download&method=download&v
- ersion=1&app_name=%22SYNO.Cal.Application%22&SynoToken=eHaLqFXeg8Gbc&fil
- e_rel_uri=NaN4028%2F4028%2FfU420euZFiAAggje5MftQB44W9G3K0Y6%2Fqv2_alarm.
- png
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN4028/4028/fU420euZFiAAggje5MftQB44W9G3K0Y6/qv2_alarm.png;X-SYNO-FILE-SIZE=326868:http://<UPDATE_NAS>:5000/webapi/entry.cgi/qv2_alarm.png/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN4028%2F4028%2FfU420euZFiAAggje5MftQB44W9G3K0Y6%2Fqv2_alarm.png
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20220424T190555
@@ -33,14 +27,9 @@ SUMMARY:二炼钢QV2计算机远程维护
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20220424T190000
 DTEND;TZID=Asia/Shanghai:20220424T200000
-DESCRIPTION:诺顿全面扫面无病毒，目前每天扫面取消，禁用自动防护\nhdtune硬盘测试ok，memtest测试ok，内存4g占用不足
- 1g，可以考虑减根内存\n报警见附件\n
+DESCRIPTION:诺顿全面扫面无病毒，目前每天扫面取消，禁用自动防护\nhdtune硬盘测试ok，memtest测试ok，内存4g占用不足1g，可以考虑减根内存\n报警见附件\n
 LOCATION:
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN4025/4025/uglt0mN8fvdSGSqLcv05JaSnMPuy
- jldX/qv2_alarm.png;X-SYNO-FILE-SIZE=326868:https://10.3.167.41/webapi/en
- try.cgi/qv2_alarm.png/?api=SYNO.ShareLink.Download&method=download&versi
- on=1&app_name=%22SYNO.Cal.Application%22&SynoToken=jPuFIYQgNmLN2&file_re
- l_uri=NaN4025%2F4025%2Fuglt0mN8fvdSGSqLcv05JaSnMPuyjldX%2Fqv2_alarm.png
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN4025/4025/uglt0mN8fvdSGSqLcv05JaSnMPuyjldX/qv2_alarm.png;X-SYNO-FILE-SIZE=326868:https://<UPDATE_NAS>/webapi/entry.cgi/qv2_alarm.png/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN4025%2F4025%2Fuglt0mN8fvdSGSqLcv05JaSnMPuyjldX%2Fqv2_alarm.png
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20220324T162158
@@ -67,11 +56,7 @@ DTSTART;TZID=Asia/Shanghai:20220424T190000
 DTEND;TZID=Asia/Shanghai:20220424T200000
 DESCRIPTION:
 LOCATION:
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN4026/4026/eK5kpdYoypLRwVylArezWFFAcvI1
- 1qNV/qv2_alarm.png;X-SYNO-FILE-SIZE=326868:https://10.3.167.41/webapi/en
- try.cgi/qv2_alarm.png/?api=SYNO.ShareLink.Download&method=download&versi
- on=1&app_name=%22SYNO.Cal.Application%22&SynoToken=jPuFIYQgNmLN2&file_re
- l_uri=NaN4026%2F4026%2FeK5kpdYoypLRwVylArezWFFAcvI11qNV%2Fqv2_alarm.png
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN4026/4026/eK5kpdYoypLRwVylArezWFFAcvI11qNV/qv2_alarm.png;X-SYNO-FILE-SIZE=326868:https://<UPDATE_NAS>/webapi/entry.cgi/qv2_alarm.png/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN4026%2F4026%2FeK5kpdYoypLRwVylArezWFFAcvI11qNV%2Fqv2_alarm.png
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20220424T215139

@@ -534,13 +534,13 @@ PowerShell 请用**单引号**包裹整段 XML（不要用 `\"` 转义）：
 
 ```powershell
 # 最稳妥：从文件读取（避免 PowerShell 剥掉参数里的双引号）
-cornerstone-cli tcp add-samples --host 127.0.0.1 --port 54321 --username remote --password control --xml-file add.xml
+cornerstone-cli tcp add-samples --host 127.0.0.1 --port 54321 --username <INSTRUMENT_USER> --password <INSTRUMENT_PASSWORD> --xml-file add.xml
 ```
 
 或把属性改成**单引号**：
 
 ```powershell
-cornerstone-cli tcp add-samples --host 127.0.0.1 --port 54321 --username remote --password control --xml "<AddSamples><Set><Field Id='SampleType'>Sample</Field><Field Id='Name'>MySet</Field><Field Id='MethodKey'>0</Field></Set><Replicates><Replicate><Field Id='Mass'>1</Field></Replicate></Replicates></AddSamples>"
+cornerstone-cli tcp add-samples --host 127.0.0.1 --port 54321 --username <INSTRUMENT_USER> --password <INSTRUMENT_PASSWORD> --xml "<AddSamples><Set><Field Id='SampleType'>Sample</Field><Field Id='Name'>MySet</Field><Field Id='MethodKey'>0</Field></Set><Replicates><Replicate><Field Id='Mass'>1</Field></Replicate></Replicates></AddSamples>"
 ```
 
 **添加到已有 set**：根节点下直接写 `<SetKey>...</SetKey>`，并包含 `<Replicates>...</Replicates>`。  

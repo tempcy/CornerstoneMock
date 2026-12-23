@@ -13,15 +13,9 @@ SUMMARY:二炼钢4号光谱仪机器人拿取SCT试样有倾斜现象处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191023T080000
 DTEND;TZID=Asia/Shanghai:20191023T110000
-DESCRIPTION:Teaching SCT第一、二列位置，如附件图。调整SCT试样（cell12）直径，加大1mm（40.35mm -> 
- 41.35mm）后，倾斜现象消除。
+DESCRIPTION:Teaching SCT第一、二列位置，如附件图。调整SCT试样（cell12）直径，加大1mm（40.35mm -> 41.35mm）后，倾斜现象消除。
 LOCATION:
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1423/1423/PXlfNJuREdtef9gC9Ib48AT3JBa1
- tmhz/微信图片_20191024132322.jpg;X-SYNO-FILE-SIZE=104607:http://10.3.167.41:
- 5000/webapi/entry.cgi/微信图片_20191024132322.jpg/?api=SYNO.ShareLink.Downlo
- ad&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoTok
- en=0k2sighxAFyM2&file_rel_uri=NaN1423%2F1423%2FPXlfNJuREdtef9gC9Ib48AT3J
- Ba1tmhz%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191024132322.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1423/1423/PXlfNJuREdtef9gC9Ib48AT3JBa1tmhz/微信图片_20191024132322.jpg;X-SYNO-FILE-SIZE=104607:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_20191024132322.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1423%2F1423%2FPXlfNJuREdtef9gC9Ib48AT3JBa1tmhz%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191024132322.jpg
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20191031T104217
@@ -33,16 +27,9 @@ SUMMARY:2030新ICP6300等离子光谱仪点火后熄灭故障处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191031T090000
 DTEND;TZID=Asia/Shanghai:20191031T103000
-DESCRIPTION:现场查看，仪器面板上一排灯只有第5和第6是亮的，其余都不亮，确定6.3A保险丝烧坏，再观察室内湿度为55%正常，主板附近
- 没有漏水迹象，由于该现象在8月14日出现过，时隔两个多月再次出现，因此怀疑经过的电流过大导致，因此此次更换了10A的保险丝，开机测试，设备恢复。
- 
+DESCRIPTION:现场查看，仪器面板上一排灯只有第5和第6是亮的，其余都不亮，确定6.3A保险丝烧坏，再观察室内湿度为55%正常，主板附近没有漏水迹象，由于该现象在8月14日出现过，时隔两个多月再次出现，因此怀疑经过的电流过大导致，因此此次更换了10A的保险丝，开机测试，设备恢复。
 LOCATION:
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1444/1444/WmM5gM1p22lRcXyttQAjO9o1z4uZ
- yXYd/IMG_20191031_100924.jpg;X-SYNO-FILE-SIZE=2891983:http://10.3.167.41
- :5000/webapi/entry.cgi/IMG_20191031_100924.jpg/?api=SYNO.ShareLink.Downl
- oad&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoTo
- ken=EmdG084NBQeNI&file_rel_uri=NaN1444%2F1444%2FWmM5gM1p22lRcXyttQAjO9o1
- z4uZyXYd%2FIMG_20191031_100924.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1444/1444/WmM5gM1p22lRcXyttQAjO9o1z4uZyXYd/IMG_20191031_100924.jpg;X-SYNO-FILE-SIZE=2891983:http://<UPDATE_NAS>:5000/webapi/entry.cgi/IMG_20191031_100924.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1444%2F1444%2FWmM5gM1p22lRcXyttQAjO9o1z4uZyXYd%2FIMG_20191031_100924.jpg
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20191017T123030
@@ -54,10 +41,7 @@ SUMMARY:ARMS软件运行速度慢处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191017T100000
 DTEND;TZID=Asia/Shanghai:20191017T123000
-DESCRIPTION:ARMS-029B：1.删除诺顿，2.修改配置中PM的IP地址，3.重新启动。ARMS软件运行，现场操作认为还是有些慢，
- 自认为可用，但的确比正常慢一些，主要感觉整个系统都有些慢。\n\nARMS-029A：恢复2019年1月的TIB，Win7未升级SP1，删除诺顿
- ，更新最新的ARMS DB。\n\n切换ARMS-029B到ARMS-029A。\n\n修改ARMS-029A，Device中PM的IP地址，系
- 统Control userpasswords2，默认ARLUser（Password:159753）。
+DESCRIPTION:ARMS-029B：1.删除诺顿，2.修改配置中PM的IP地址，3.重新启动。ARMS软件运行，现场操作认为还是有些慢，自认为可用，但的确比正常慢一些，主要感觉整个系统都有些慢。\n\nARMS-029A：恢复2019年1月的TIB，Win7未升级SP1，删除诺顿，更新最新的ARMS DB。\n\n切换ARMS-029B到ARMS-029A。\n\n修改ARMS-029A，Device中PM的IP地址，系统Control userpasswords2，默认ARLUser（Password:159753）。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -70,10 +54,7 @@ SUMMARY:二炼钢6#光谱仪分析计算机出现卡死或分析数据延时
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210524T093000
 DTEND;TZID=Asia/Shanghai:20210524T123000
-DESCRIPTION:5月24日，就二炼钢6#光谱仪分析计算机出现卡死或分析数据延时导致机械手停止运动的现象，厂家工程师上门进行查看原因，通过
- 对该计算机CPU运行情况进行了监测和查看计算机内数据情况，怀疑异常现象的原因有两个：1、内存数据保存太多；2、计算机本身有问题。因此建议一步步来
- 。在现场，厂家工程师与现场技术员一起删掉了部分无用数据（其中有一个结构文件无法删除），以观后效；同时建议，若此举无果，则需考虑更换计算机和重装分
- 析软件。
+DESCRIPTION:5月24日，就二炼钢6#光谱仪分析计算机出现卡死或分析数据延时导致机械手停止运动的现象，厂家工程师上门进行查看原因，通过对该计算机CPU运行情况进行了监测和查看计算机内数据情况，怀疑异常现象的原因有两个：1、内存数据保存太多；2、计算机本身有问题。因此建议一步步来。在现场，厂家工程师与现场技术员一起删掉了部分无用数据（其中有一个结构文件无法删除），以观后效；同时建议，若此举无果，则需考虑更换计算机和重装分析软件。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -86,8 +67,7 @@ SUMMARY:1550 Primus 151429 维修
 TRANSP:TRANSPARENT
 DTSTART;VALUE=DATE:20211028
 DTEND;VALUE=DATE:20211029
-DESCRIPTION:试样卸载发现试样杯倾斜\n检查发现试样升降有异声，托盘下降是试样杯环未同步落下，被投样口处密封圈粘住。调整交换机构，升降
- 机构，更换投样口密封圈加装金属弹簧片，异声消除。\n调整机械手与投样口同心圆位置（Y方向增大1mm）。\n目前使用正常。
+DESCRIPTION:试样卸载发现试样杯倾斜\n检查发现试样升降有异声，托盘下降是试样杯环未同步落下，被投样口处密封圈粘住。调整交换机构，升降机构，更换投样口密封圈加装金属弹簧片，异声消除。\n调整机械手与投样口同心圆位置（Y方向增大1mm）。\n目前使用正常。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -100,15 +80,9 @@ SUMMARY:ARMS软件运行速度慢处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191023T130000
 DTEND;TZID=Asia/Shanghai:20191023T150000
-DESCRIPTION:二炼钢快分试验室更新ARMS计算机硬件，新计算机使用OPTIPLEX XE2型微塔计算机，安装了一块4口千兆网卡，ARM
- S软件版本V7.0.1.3，计算机标签命名“ARMS-029C”。当日上机测试正常，下机的“ARMS-029A”备用。
+DESCRIPTION:二炼钢快分试验室更新ARMS计算机硬件，新计算机使用OPTIPLEX XE2型微塔计算机，安装了一块4口千兆网卡，ARMS软件版本V7.0.1.3，计算机标签命名“ARMS-029C”。当日上机测试正常，下机的“ARMS-029A”备用。
 LOCATION:
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1421/1421/zYoarMimRdqacrWRqLHqReJcUk0W
- FtFy/微信图片_20191024140454.jpg;X-SYNO-FILE-SIZE=142924:http://10.3.167.41:
- 5000/webapi/entry.cgi/微信图片_20191024140454.jpg/?api=SYNO.ShareLink.Downlo
- ad&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoTok
- en=0k2sighxAFyM2&file_rel_uri=NaN1421%2F1421%2FzYoarMimRdqacrWRqLHqReJcU
- k0WFtFy%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191024140454.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1421/1421/zYoarMimRdqacrWRqLHqReJcUk0WFtFy/微信图片_20191024140454.jpg;X-SYNO-FILE-SIZE=142924:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_20191024140454.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1421%2F1421%2FzYoarMimRdqacrWRqLHqReJcUk0WFtFy%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191024140454.jpg
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20191114T095343
@@ -120,11 +94,7 @@ SUMMARY:二炼钢6号光谱仪不激发故障指导处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191114T070000
 DTEND;TZID=Asia/Shanghai:20191114T080000
-DESCRIPTION:现象：激发数据都为零。\n\n报警：Warning #220: Alarm #220 ICS:CCS applic\, 
- command protocol error\;\nBad Run #29: ARlarm #29 ICS: Reading attempted
-  with no measure\;\nWarning #380: Alarm #380 CCS: EXC generator power su
- pply 350V status out of limit\n\n处理：1.指导现场操作读取状态，所有状态正常。2.指导现场操作检查石英杯或电极
- 气缸，是否内部有放电。现场操作发现石英杯内有1小片金属，取出后，激发正常，数据正常。
+DESCRIPTION:现象：激发数据都为零。\n\n报警：Warning #220: Alarm #220 ICS:CCS applic\, command protocol error\;\nBad Run #29: ARlarm #29 ICS: Reading attempted with no measure\;\nWarning #380: Alarm #380 CCS: EXC generator power supply 350V status out of limit\n\n处理：1.指导现场操作读取状态，所有状态正常。2.指导现场操作检查石英杯或电极气缸，是否内部有放电。现场操作发现石英杯内有1小片金属，取出后，激发正常，数据正常。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -153,21 +123,9 @@ DTEND;TZID=Asia/Shanghai:20190918T133000
 DESCRIPTION:今天更换了激发台透镜，透镜已经发黄。更换透镜后，强度大大提升。但是波动依然存在。
 LOCATION:
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:zoucheng@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:zoucheng@local.host";SCHEDULE-STATUS=1.2:mailto:zhangliangmei@loca
- l.host
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1370/1370/CozN5BCV87fp6d6m9bfuhvKMcM4W
- oK3f/微信图片_20190927143157.jpg;X-SYNO-FILE-SIZE=65423:http://10.3.167.41:5
- 000/webapi/entry.cgi/微信图片_20190927143157.jpg/?api=SYNO.ShareLink.Downloa
- d&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToke
- n=7fOiqUfXx0IWE&file_rel_uri=NaN1370%2F1370%2FCozN5BCV87fp6d6m9bfuhvKMcM
- 4WoK3f%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20190927143157.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1370/1370/bmRtQ3ET72fmbLpUkQSfHvjGzarS
- YxAI/微信图片_20190927143206.jpg;X-SYNO-FILE-SIZE=79598:http://10.3.167.41:5
- 000/webapi/entry.cgi/微信图片_20190927143206.jpg/?api=SYNO.ShareLink.Downloa
- d&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToke
- n=7fOiqUfXx0IWE&file_rel_uri=NaN1370%2F1370%2FbmRtQ3ET72fmbLpUkQSfHvjGza
- rSYxAI%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20190927143206.jpg
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:zoucheng@local.host";SCHEDULE-STATUS=1.2:mailto:zhangliangmei@local.host
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1370/1370/CozN5BCV87fp6d6m9bfuhvKMcM4WoK3f/微信图片_20190927143157.jpg;X-SYNO-FILE-SIZE=65423:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_20190927143157.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1370%2F1370%2FCozN5BCV87fp6d6m9bfuhvKMcM4WoK3f%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20190927143157.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1370/1370/bmRtQ3ET72fmbLpUkQSfHvjGzarSYxAI/微信图片_20190927143206.jpg;X-SYNO-FILE-SIZE=79598:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_20190927143206.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1370%2F1370%2FbmRtQ3ET72fmbLpUkQSfHvjGzarSYxAI%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20190927143206.jpg
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20190927T141347
@@ -179,12 +137,10 @@ SUMMARY:一炼钢4460光谱仪不稳定故障处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20190920T090000
 DTEND;TZID=Asia/Shanghai:20190920T133000
-DESCRIPTION:今天更换了FE4通道PMT信号线。更换后，多元素波动问题消除。（期间出现多元素标准化时强度与目标值相差巨大情况，是前一天
- 描迹未将描迹轮定位准确。）
+DESCRIPTION:今天更换了FE4通道PMT信号线。更换后，多元素波动问题消除。（期间出现多元素标准化时强度与目标值相差巨大情况，是前一天描迹未将描迹轮定位准确。）
 LOCATION:
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:zoucheng@local.host
-ATTENDEE;CUTYPE=INDIVIDUAL;PARTSTAT=ACCEPTED;ROLE=REQ-PARTICIPANT;SCHEDU
- LE-STATUS=2.0:mailto:zhangliangmei@local.host
+ATTENDEE;CUTYPE=INDIVIDUAL;PARTSTAT=ACCEPTED;ROLE=REQ-PARTICIPANT;SCHEDULE-STATUS=2.0:mailto:zhangliangmei@local.host
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20191017T085356
@@ -196,8 +152,7 @@ SUMMARY:ARMS软件运行速度慢处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191015T100000
 DTEND;TZID=Asia/Shanghai:20191015T110000
-DESCRIPTION:ARMS软件主要是从仪器发送数据后，在ARMS列表中显示出来的速度慢。在列表中切换数据并不慢。准备卸载SEP，但是卸载时
- ，SEP进度回滚，卸载失败。
+DESCRIPTION:ARMS软件主要是从仪器发送数据后，在ARMS列表中显示出来的速度慢。在列表中切换数据并不慢。准备卸载SEP，但是卸载时，SEP进度回滚，卸载失败。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -223,8 +178,7 @@ SUMMARY:ARMS软件运行速度慢处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191016T100000
 DTEND;TZID=Asia/Shanghai:20191016T150000
-DESCRIPTION:将ARMS计算机命名重新定义，ARMS-029A，ARMS-029B，ARMS-029C。\n整理以前ARMS的备份镜像
- 、数据库以及安装所需软件和驱动。\n购买一块4口网卡，准备安装在ARMS-029C上测试。
+DESCRIPTION:将ARMS计算机命名重新定义，ARMS-029A，ARMS-029B，ARMS-029C。\n整理以前ARMS的备份镜像、数据库以及安装所需软件和驱动。\n购买一块4口网卡，准备安装在ARMS-029C上测试。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -237,8 +191,7 @@ SUMMARY:ARMS软件运行速度慢处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191018T130000
 DTEND;TZID=Asia/Shanghai:20191018T160000
-DESCRIPTION:新增一台ARMS-029C，使用XE2硬件，购买I350-4T网卡，安装Windows7（sp1），安装ARMS软件，备
- 注安装SQL时，参考OXSAS安装CheckList。\n搭建局域网环境，测试ARMS数据接收，OXSAS数据传输到ARMS，测试正常。
+DESCRIPTION:新增一台ARMS-029C，使用XE2硬件，购买I350-4T网卡，安装Windows7（sp1），安装ARMS软件，备注安装SQL时，参考OXSAS安装CheckList。\n搭建局域网环境，测试ARMS数据接收，OXSAS数据传输到ARMS，测试正常。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -264,16 +217,9 @@ SUMMARY:2030 ICP6300烧炬管处理
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20191019T070000
 DTEND;TZID=Asia/Shanghai:20191019T110000
-DESCRIPTION:询问操作说是在点燃等离子体时有漏气的啸叫声，故怀疑气管和接头有问题 ，到现场查看首先发现操作安装的炬管底座冷却气孔O型圈
- 缺失，故首先怀疑由此引起漏气而烧炬管，问现场操作拿了新的炬管一套安装上后，测试15分钟后燃烧正常，设备恢复。同时提请操作以后换炬管时注意此处O型
- 圈，同时要定期检查，以免再次发生类似情况。
+DESCRIPTION:询问操作说是在点燃等离子体时有漏气的啸叫声，故怀疑气管和接头有问题 ，到现场查看首先发现操作安装的炬管底座冷却气孔O型圈缺失，故首先怀疑由此引起漏气而烧炬管，问现场操作拿了新的炬管一套安装上后，测试15分钟后燃烧正常，设备恢复。同时提请操作以后换炬管时注意此处O型圈，同时要定期检查，以免再次发生类似情况。
 LOCATION:
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1418/1418/Nl4T2mOQHYbGXpdwKy28ktE5CF6e
- IjvX/微信图片_20191024133000.jpg;X-SYNO-FILE-SIZE=107346:http://10.3.167.41:
- 5000/webapi/entry.cgi/微信图片_20191024133000.jpg/?api=SYNO.ShareLink.Downlo
- ad&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoTok
- en=hqngeTldHps1s&file_rel_uri=NaN1418%2F1418%2FNl4T2mOQHYbGXpdwKy28ktE5C
- F6eIjvX%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191024133000.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1418/1418/Nl4T2mOQHYbGXpdwKy28ktE5CF6eIjvX/微信图片_20191024133000.jpg;X-SYNO-FILE-SIZE=107346:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_20191024133000.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1418%2F1418%2FNl4T2mOQHYbGXpdwKy28ktE5CF6eIjvX%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191024133000.jpg
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20191030T133615
@@ -311,8 +257,7 @@ SUMMARY:二炼钢1号光谱仪C2元素不稳定异常处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191030T090000
 DTEND;TZID=Asia/Shanghai:20191030T130000
-DESCRIPTION:上次吹扫电子箱高压模块，C2依旧。更换C2通道高压信号线（从105光谱仪上拆的旧件）。由于状态读取经常有误报警，更换状态
- 板（从二炼钢0#机拆的旧件）。状态误报警问题未再出现，C2稳定性待观察。备注：标准化时，C2强度仅为原始值的1/6。
+DESCRIPTION:上次吹扫电子箱高压模块，C2依旧。更换C2通道高压信号线（从105光谱仪上拆的旧件）。由于状态读取经常有误报警，更换状态板（从二炼钢0#机拆的旧件）。状态误报警问题未再出现，C2稳定性待观察。备注：标准化时，C2强度仅为原始值的1/6。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -325,8 +270,7 @@ SUMMARY:105房间SMS机器人控制器联机测试
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191029T140000
 DTEND;TZID=Asia/Shanghai:20191029T160000
-DESCRIPTION:SMS软件连接控制器速度非常慢，而且软件上I/O状态无法读取。\n1.重新用T/B配置通讯参数。计算机连接控制器速度正常
- ，I/O正常。\n2.初始化程序，下载参数，下载位置等操作。
+DESCRIPTION:SMS软件连接控制器速度非常慢，而且软件上I/O状态无法读取。\n1.重新用T/B配置通讯参数。计算机连接控制器速度正常，I/O正常。\n2.初始化程序，下载参数，下载位置等操作。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -352,8 +296,7 @@ SUMMARY:二炼钢4#光谱仪SCT试样抓取前倾处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191106T080000
 DTEND;TZID=Asia/Shanghai:20191106T140000
-DESCRIPTION:重新Teach SCT1和SCT2试样架位置，观察发现机器人手抓V型橡胶垫中心线与铝合金手抓刻线有约0.5mm误差，故在
- SMS软件中，将SCT试样直径都放大1mm。测试，所有试样正常。
+DESCRIPTION:重新Teach SCT1和SCT2试样架位置，观察发现机器人手抓V型橡胶垫中心线与铝合金手抓刻线有约0.5mm误差，故在SMS软件中，将SCT试样直径都放大1mm。测试，所有试样正常。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -392,9 +335,7 @@ SUMMARY:ARMS-029用XE2替代
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191112T090000
 DTEND;TZID=Asia/Shanghai:20191112T150000
-DESCRIPTION:1.修改ARMS配置，FS通讯格式中光谱Ca小数后发送从4位修改至5位。\n2.ARMS-029A上机使用。\n3.备份
- ARMS-029C硬盘镜像。\n4.将ARMS-029C硬盘镜像恢复到ARMS-029D。\n5.激活ARMS-029D计算机Windows7。
- \n6.备份ARMS-029D硬盘镜像。\n7.将ARMS-029C和ARMS-029D镜像都上传DSM。
+DESCRIPTION:1.修改ARMS配置，FS通讯格式中光谱Ca小数后发送从4位修改至5位。\n2.ARMS-029A上机使用。\n3.备份ARMS-029C硬盘镜像。\n4.将ARMS-029C硬盘镜像恢复到ARMS-029D。\n5.激活ARMS-029D计算机Windows7。\n6.备份ARMS-029D硬盘镜像。\n7.将ARMS-029C和ARMS-029D镜像都上传DSM。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -448,8 +389,7 @@ SUMMARY:二炼钢6#机机械手位置偏处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191202T080000
 DTEND;TZID=Asia/Shanghai:20191202T160000
-DESCRIPTION:现场查看，激发台位置，手动位和来样位及SCT位置摆放都稍偏一点点，逐个调整后，设备恢复。\n邹诚：也许执行零位校正会更快
- 解决问题。
+DESCRIPTION:现场查看，激发台位置，手动位和来样位及SCT位置摆放都稍偏一点点，逐个调整后，设备恢复。\n邹诚：也许执行零位校正会更快解决问题。
 LOCATION:
 X-SYNO-EVT-COLOR:#D92F67
 END:VEVENT
@@ -463,8 +403,7 @@ SUMMARY:二炼钢2#机械手SCT25标样抓样偏及前倾处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191202T080000
 DTEND;TZID=Asia/Shanghai:20191202T160000
-DESCRIPTION:现场重新对SCT25标样及21标样位置进行微调，及软件25标样尺寸放大至39.6mm（原来设定为38mm，实际标样尺寸为
- 39.2mm)后，机械手抓样正常。
+DESCRIPTION:现场重新对SCT25标样及21标样位置进行微调，及软件25标样尺寸放大至39.6mm（原来设定为38mm，实际标样尺寸为39.2mm)后，机械手抓样正常。
 LOCATION:
 X-SYNO-EVT-COLOR:#D92F67
 END:VEVENT
@@ -478,8 +417,7 @@ SUMMARY:二炼钢3#光谱仪初使化通不过故障处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191125T080000
 DTEND;TZID=Asia/Shanghai:20191126T100000
-DESCRIPTION:现场询问，在班前日常点检清扫后突然无法初使化，现场查看，CCS板上红灯和绿灯全灭，更换F1保险丝，母板前后吹净铁屑后，初
- 始化通过，仪器正常，顺便更换漏气气缸，设备恢复
+DESCRIPTION:现场询问，在班前日常点检清扫后突然无法初使化，现场查看，CCS板上红灯和绿灯全灭，更换F1保险丝，母板前后吹净铁屑后，初始化通过，仪器正常，顺便更换漏气气缸，设备恢复
 LOCATION:
 X-SYNO-EVT-COLOR:#D92F67
 END:VEVENT
@@ -509,9 +447,7 @@ DTEND;TZID=Asia/Shanghai:20191211T163000
 DESCRIPTION:
 LOCATION:
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:puchenyu@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhanghui@local.hos
- t
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhanghui@local.host
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20191216T152803
@@ -523,8 +459,7 @@ SUMMARY:研究院停电后，仪器开不起来处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191216T091500
 DTEND;TZID=Asia/Shanghai:20191216T123000
-DESCRIPTION:1、研究院停电后，三台仪器无法开启，现场查看，一台新的和一台OBLF在重复开启后恢复。\n2、587245在开启仪器总电
- 源时跳电，查电路图，在逐个卸载负载后，发现箱盖上控制其内四个风扇的开关（螺丝）上电后打火短路造成，更换其中三个后，仪器恢复。
+DESCRIPTION:1、研究院停电后，三台仪器无法开启，现场查看，一台新的和一台OBLF在重复开启后恢复。\n2、587245在开启仪器总电源时跳电，查电路图，在逐个卸载负载后，发现箱盖上控制其内四个风扇的开关（螺丝）上电后打火短路造成，更换其中三个后，仪器恢复。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -537,8 +472,7 @@ SUMMARY:QV4机械手来样位置调整
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20191219T140000
 DTEND;TZID=Asia/Shanghai:20191219T160000
-DESCRIPTION:来样位置钢板弯曲，样品过低，导致机械手抓高，压块动作时敲击激发台。\n请机电对来样机构进行重新固定，完成后以标记为基准重
- 新调整了来样抓取位置。
+DESCRIPTION:来样位置钢板弯曲，样品过低，导致机械手抓高，压块动作时敲击激发台。\n请机电对来样机构进行重新固定，完成后以标记为基准重新调整了来样抓取位置。
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -551,8 +485,7 @@ SUMMARY:二炼钢3#机Clamp压杆上部的氩气接头转位处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191231T123000
 DTEND;TZID=Asia/Shanghai:20191231T130000
-DESCRIPTION:原来位置头朝外，现场反映操作在插门插销时手会碰到，易造成手划伤，要求转方向避免。在换好方向拧紧压杆螺母后，观察压杆上亮灯
- 正常。
+DESCRIPTION:原来位置头朝外，现场反映操作在插门插销时手会碰到，易造成手划伤，要求转方向避免。在换好方向拧紧压杆螺母后，观察压杆上亮灯正常。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -592,8 +525,7 @@ SUMMARY:2030ICP等离子光谱仪无法点火故障处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191226T084500
 DTEND;TZID=Asia/Shanghai:20191226T153000
-DESCRIPTION:151406仪器无法点火，先是E9000报警，后有2209报警，工程师上门检修，发现点火时有异响，拆机发现发生器下面全是
- 水，故判断RF板接头漏水，更换RF新板和新电磁阀后，设备恢复。
+DESCRIPTION:151406仪器无法点火，先是E9000报警，后有2209报警，工程师上门检修，发现点火时有异响，拆机发现发生器下面全是水，故判断RF板接头漏水，更换RF新板和新电磁阀后，设备恢复。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -619,8 +551,7 @@ SUMMARY:二炼钢6#光谱仪C3数据不稳定处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191231T133000
 DTEND;TZID=Asia/Shanghai:20191231T140000
-DESCRIPTION:现场查看C3数据分布情况，出现直上直下不稳定，先重新拔插C3(45-19)通道线与光电倍增管的接头，并进行箱内衰减板处吹
- 灰处理，盖箱开机初始化后观察，待两天后看C3数据情况。
+DESCRIPTION:现场查看C3数据分布情况，出现直上直下不稳定，先重新拔插C3(45-19)通道线与光电倍增管的接头，并进行箱内衰减板处吹灰处理，盖箱开机初始化后观察，待两天后看C3数据情况。
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -646,8 +577,7 @@ SUMMARY:二炼钢5#光谱仪无法激发故障处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200103T093000
 DTEND;TZID=Asia/Shanghai:20200103T111500
-DESCRIPTION:现在在样子打了一个点后瞬间无法激发，后重启WinOE后初始化未通过\,在拆壳更换上面一个保险丝、清扫盖内电路板等相关部位
- 后，上电重启WinOE\,初始化通过，仪器恢复正常。
+DESCRIPTION:现在在样子打了一个点后瞬间无法激发，后重启WinOE后初始化未通过\,在拆壳更换上面一个保险丝、清扫盖内电路板等相关部位后，上电重启WinOE\,初始化通过，仪器恢复正常。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -712,8 +642,7 @@ SUMMARY:QV2电极不能上升
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200311T153000
 DTEND;TZID=Asia/Shanghai:20200311T170000
-DESCRIPTION:电极上升和清扫按钮灯失灵，实际控制正常，气缸供气正常\n判断是现场使用的新电极气缸问题，从老电极气缸中拆解电极及密封圈装
- 入新气缸中，电极动作恢复正常
+DESCRIPTION:电极上升和清扫按钮灯失灵，实际控制正常，气缸供气正常\n判断是现场使用的新电极气缸问题，从老电极气缸中拆解电极及密封圈装入新气缸中，电极动作恢复正常
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -739,9 +668,7 @@ SUMMARY:QV5机械手来样位置调整
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200317T140000
 DTEND;TZID=Asia/Shanghai:20200317T170000
-DESCRIPTION:QV5来样位置不稳问题机电上午已解决，重新调整位置（pp6\,1修改无效，修改pp11\,1和pp4\,1）\n电机无法
- 上升，sms按钮盒状态正常，气缸供气不切换。\n电极升降sms给指令，执行交给winoe，winoe处于假死状态，F7无参数，重启winoe问题
- 排除。
+DESCRIPTION:QV5来样位置不稳问题机电上午已解决，重新调整位置（pp6\,1修改无效，修改pp11\,1和pp4\,1）\n电机无法上升，sms按钮盒状态正常，气缸供气不切换。\n电极升降sms给指令，执行交给winoe，winoe处于假死状态，F7无参数，重启winoe问题排除。
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -923,8 +850,7 @@ SUMMARY:二炼钢2号光谱机械手抢修
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200416T201500
 DTEND;TZID=Asia/Shanghai:20200417T231500
-DESCRIPTION:2号光谱机械手在打了一个点后停止不动，操作在关控制盒后出现“1125”报警，现场查看又出现“1122”、“1123”报警
- ，原点数据丢失，更换电池后，恢复观察。
+DESCRIPTION:2号光谱机械手在打了一个点后停止不动，操作在关控制盒后出现“1125”报警，现场查看又出现“1122”、“1123”报警，原点数据丢失，更换电池后，恢复观察。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -989,14 +915,9 @@ SUMMARY:ARMS两次异常退出
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200421T090000
 DTEND;TZID=Asia/Shanghai:20200421T110000
-DESCRIPTION:最后记录-重启完成\n第一次：03:38-03:56\n第二次：05:36-05:44\n本次卸载腾讯电脑管家，密闭44
- 5端口
+DESCRIPTION:最后记录-重启完成\n第一次：03:38-03:56\n第二次：05:36-05:44\n本次卸载腾讯电脑管家，密闭445端口
 LOCATION:二炼钢
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1951/1951/xMX9xFbi8BgKCa76ePaViMIFAc77
- vfUp/log.zip;X-SYNO-FILE-SIZE=22379498:http://10.3.167.41:5000/webapi/en
- try.cgi/log.zip/?api=SYNO.ShareLink.Download&method=download&version=1&a
- pp_name=%22SYNO.Cal.Application%22&SynoToken=j9JkQo0hyhAdE&file_rel_uri=
- NaN1951%2F1951%2FxMX9xFbi8BgKCa76ePaViMIFAc77vfUp%2Flog.zip
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1951/1951/xMX9xFbi8BgKCa76ePaViMIFAc77vfUp/log.zip;X-SYNO-FILE-SIZE=22379498:http://<UPDATE_NAS>:5000/webapi/entry.cgi/log.zip/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1951%2F1951%2FxMX9xFbi8BgKCa76ePaViMIFAc77vfUp%2Flog.zip
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200413T162444
@@ -1008,8 +929,7 @@ SUMMARY:测试ARMS029D
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200413T130000
 DTEND;TZID=Asia/Shanghai:20200413T153000
-DESCRIPTION:测试ok，拷贝log文件，并带回该计算机ARMS029D，与ARMS029C的网口对应关系有差异\n继续使用ARMS02
- 9C，XE型计算机ARMS029A作为备机
+DESCRIPTION:测试ok，拷贝log文件，并带回该计算机ARMS029D，与ARMS029C的网口对应关系有差异\n继续使用ARMS029C，XE型计算机ARMS029A作为备机
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -1035,8 +955,7 @@ SUMMARY:二炼钢QV2光谱电脑死机处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200426T121500
 DTEND;TZID=Asia/Shanghai:20200426T130000
-DESCRIPTION:现场重启电脑，软件自动丢失程序sparkdat.ini文件（或改写路径），电话指导现场在C:\\WINDOWS\\Sda
- t\\路径下看一下是否与与1号机相应的路径一样，看到位置丢失后，与入与1号机相同的位置，重启电脑，设备恢复
+DESCRIPTION:现场重启电脑，软件自动丢失程序sparkdat.ini文件（或改写路径），电话指导现场在C:\\WINDOWS\\Sdat\\路径下看一下是否与与1号机相应的路径一样，看到位置丢失后，与入与1号机相同的位置，重启电脑，设备恢复
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -1088,8 +1007,7 @@ SUMMARY:2#光谱仪更换新三菱原产电池一套
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200511T130000
 DTEND;TZID=Asia/Shanghai:20200511T153000
-DESCRIPTION:在之前更换的电池出问题（安装空间小及电池尺寸等不匹配）导致放电后，为维持生产换回了旧电池，现在更换了向三菱电机购买的原产
- 电池一套。
+DESCRIPTION:在之前更换的电池出问题（安装空间小及电池尺寸等不匹配）导致放电后，为维持生产换回了旧电池，现在更换了向三菱电机购买的原产电池一套。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -1232,8 +1150,7 @@ SUMMARY:有关二炼钢2#光谱C3精度不稳定处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200703T091500
 DTEND;TZID=Asia/Shanghai:20200703T121500
-DESCRIPTION:通过询问二炼钢技术员2#光谱C3精度变化情况，由于数据不稳定涉及多种因素，因此建议现场先从气方面入手排查，先更换氩气净化
- 器，看一阶段变化情况再作后序排查。
+DESCRIPTION:通过询问二炼钢技术员2#光谱C3精度变化情况，由于数据不稳定涉及多种因素，因此建议现场先从气方面入手排查，先更换氩气净化器，看一阶段变化情况再作后序排查。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -1242,8 +1159,7 @@ LAST-MODIFIED:20200706T151302
 DTSTAMP:20200706T151302
 UID:20200706T151302-3a8c8153@172.17.0.1
 SEQUENCE:2
-SUMMARY:5#楼就之前现场技术员需要对老的587245光谱仪进行遗留问题请厂家工程师上门维修一事进行确认，但现场技术员表示目前暂且不需，待
- 以后有机会再说。
+SUMMARY:5#楼就之前现场技术员需要对老的587245光谱仪进行遗留问题请厂家工程师上门维修一事进行确认，但现场技术员表示目前暂且不需，待以后有机会再说。
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200703T080000
 DTEND;TZID=Asia/Shanghai:20200703T153000
@@ -1364,8 +1280,7 @@ SUMMARY:荧光一计算机启动慢
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200817T090000
 DTEND;TZID=Asia/Shanghai:20200817T110000
-DESCRIPTION:win10系统，三硬盘，全开载入非常慢，只挂1硬盘进系统慢，硬盘读写卡100%，HDtune测试硬盘读写ok，考虑下次更
- 换硬盘重做系统。
+DESCRIPTION:win10系统，三硬盘，全开载入非常慢，只挂1硬盘进系统慢，硬盘读写卡100%，HDtune测试硬盘读写ok，考虑下次更换硬盘重做系统。
 LOCATION:2030
 END:VEVENT
 BEGIN:VEVENT
@@ -1404,8 +1319,7 @@ SUMMARY:QV4机器人故障
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200813T120000
 DTEND;TZID=Asia/Shanghai:20200813T213000
-DESCRIPTION:机器人运行异响，经常不报警停止动作\n更换机器人本体，无改善，继续更换了控制器（原一炼钢）\nSMS2000V7与老型号
- 机器人兼容性有问题，控制器程序V6不同通过版本号检查，重写为V5后报警。
+DESCRIPTION:机器人运行异响，经常不报警停止动作\n更换机器人本体，无改善，继续更换了控制器（原一炼钢）\nSMS2000V7与老型号机器人兼容性有问题，控制器程序V6不同通过版本号检查，重写为V5后报警。
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -1418,8 +1332,7 @@ SUMMARY:二炼钢6#光谱仪C3数据不稳定故障处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200818T093000
 DTEND;TZID=Asia/Shanghai:20200818T130000
-DESCRIPTION:更换内标Fe14信号线，同时现场反映Sn元素也不稳，因此顺便重新拔插了其内标Fe4信号线底座和衰减板上接头，待现场做数据
- 观察效果。
+DESCRIPTION:更换内标Fe14信号线，同时现场反映Sn元素也不稳，因此顺便重新拔插了其内标Fe4信号线底座和衰减板上接头，待现场做数据观察效果。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -1432,9 +1345,7 @@ SUMMARY:QV6没有Alsol数据
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200818T150000
 DTEND;TZID=Asia/Shanghai:20200818T183000
-DESCRIPTION:无Alsol有Bsol，sol数据通过sparkdat+采集卡检测，检测ratio均为0，但Alsol为Al7s*rat
- io，Bsol计算为1-？*ratio。\n检查数据采集卡（PCI）挡板弯折错位，搬直后重新插拔，故障排除。\n测试碳等数据还在变化，请现场继续
- 稳定，明天再测试。
+DESCRIPTION:无Alsol有Bsol，sol数据通过sparkdat+采集卡检测，检测ratio均为0，但Alsol为Al7s*ratio，Bsol计算为1-？*ratio。\n检查数据采集卡（PCI）挡板弯折错位，搬直后重新插拔，故障排除。\n测试碳等数据还在变化，请现场继续稳定，明天再测试。
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -1603,8 +1514,7 @@ SUMMARY:机器人离线维修
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20200907T140000
 DTEND;TZID=Asia/Shanghai:20200907T153000
-DESCRIPTION:测试梅山控制器一台无法启动，一台6轴异响，二炼钢下线控制器3轴异响\n将无法启动控制器的电源板拆解安装到6轴异响的控制器
- ，可以正常开机，6轴恢复正常\n还须做原点校准
+DESCRIPTION:测试梅山控制器一台无法启动，一台6轴异响，二炼钢下线控制器3轴异响\n将无法启动控制器的电源板拆解安装到6轴异响的控制器，可以正常开机，6轴恢复正常\n还须做原点校准
 LOCATION:测试平台
 END:VEVENT
 BEGIN:VEVENT
@@ -1760,8 +1670,7 @@ SUMMARY:1550 化学 702152PAN
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200925T083000
 DTEND;TZID=Asia/Shanghai:20200925T120000
-DESCRIPTION:光管无法开启\nUPG 下  上MPPC（1）+TANK(1)  无法开启\nMPPC（1）下 上 MPPC (2) 光
- 管 FLASH\n更换 光管 FLASH
+DESCRIPTION:光管无法开启\nUPG 下  上MPPC（1）+TANK(1)  无法开启\nMPPC（1）下 上 MPPC (2) 光管 FLASH\n更换 光管 FLASH
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -1787,8 +1696,7 @@ SUMMARY:2030 化学 151551PAN
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200928T090000
 DTEND;TZID=Asia/Shanghai:20200928T120000
-DESCRIPTION:试样盖打开动作异常\n试样室放气阀放气慢，导致试样室处于弱真空，试样盖打开受阻。清洁放气阀后恢复正常。\n同时清洁分光室
- 真空 25-->8
+DESCRIPTION:试样盖打开动作异常\n试样室放气阀放气慢，导致试样室处于弱真空，试样盖打开受阻。清洁放气阀后恢复正常。\n同时清洁分光室真空 25-->8
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -1866,12 +1774,7 @@ SUMMARY:ARMS与L3间通讯异常
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20201028T230100
 DTEND;TZID=Asia/Shanghai:20201029T053000
-DESCRIPTION:ARMS二炼钢网卡地址168.121.1.200/ARMS上位L2 Router地址168.121.1.231/L3地址
- 168.121.1.101/PREPMASTER二炼钢网卡地址168.121.1.201\nping测试：ARMS ping L3 ok/ARM
- S ping L2 Router ok/L3 ping ARMS fail/L3 ping PREPMASTER fail/L3 ping L2
-  Router ok\n网络分工：计量室（ARMS、L1 Router）自控室（电炉L2、FS）宝信（二炼钢L2、L3）\n计量室更换ARMS备
- 机测试不通，自控室临时追加二炼钢L2至L3的转发，未影响后续生产物流\n可能原因分析为L3 ip地址冲突，中间交换机arp（mac地址/ip地址
- 对照表）错误
+DESCRIPTION:ARMS二炼钢网卡地址168.121.1.200/ARMS上位L2 Router地址168.121.1.231/L3地址168.121.1.101/PREPMASTER二炼钢网卡地址168.121.1.201\nping测试：ARMS ping L3 ok/ARMS ping L2 Router ok/L3 ping ARMS fail/L3 ping PREPMASTER fail/L3 ping L2 Router ok\n网络分工：计量室（ARMS、L1 Router）自控室（电炉L2、FS）宝信（二炼钢L2、L3）\n计量室更换ARMS备机测试不通，自控室临时追加二炼钢L2至L3的转发，未影响后续生产物流\n可能原因分析为L3 ip地址冲突，中间交换机arp（mac地址/ip地址对照表）错误
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -1884,8 +1787,7 @@ SUMMARY:ARMS至L3通讯故障排查和跟踪
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20201029T085300
 DTEND;TZID=Asia/Shanghai:20201029T160000
-DESCRIPTION:重新测试了ARMS备机不通\n宝信检查网络广播的ARP表L3 mac地址错误，提示L3 ip地址冲突，ban掉有问题的L
- 3 mac地址后ARMS与L3通讯恢复正常（12:00左右）。
+DESCRIPTION:重新测试了ARMS备机不通\n宝信检查网络广播的ARP表L3 mac地址错误，提示L3 ip地址冲突，ban掉有问题的L3 mac地址后ARMS与L3通讯恢复正常（12:00左右）。
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -1937,8 +1839,7 @@ SUMMARY:1550 Primus 702110
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20201109T100000
 DTEND;TZID=Asia/Shanghai:20201109T130000
-DESCRIPTION:检查发现实验室操作将超过限制高度的样品放入测量，导致试样交换卡死，设备无法初始化，取出试样后恢复正常。\nBGTABCQ
- CY20110021
+DESCRIPTION:检查发现实验室操作将超过限制高度的样品放入测量，导致试样交换卡死，设备无法初始化，取出试样后恢复正常。\nBGTABCQCY20110021
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -2055,8 +1956,7 @@ SUMMARY:2030一台老的ICP6300出现分析过程中跳电故障
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20201126T093000
 DTEND;TZID=Asia/Shanghai:20201126T120000
-DESCRIPTION:，经现场查看，跳电同时稳压源红灯报警；经短接掉稳压源后重启仪器正常，点火正常，但在分析第二个样子后又跳总开关，故排除稳压
- 源问题，是仪器内部问题，故准备申请厂家工程师上门检修。
+DESCRIPTION:，经现场查看，跳电同时稳压源红灯报警；经短接掉稳压源后重启仪器正常，点火正常，但在分析第二个样子后又跳总开关，故排除稳压源问题，是仪器内部问题，故准备申请厂家工程师上门检修。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -2160,10 +2060,7 @@ SUMMARY:QV1计算机无法启动
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210123T000000
 DTEND;TZID=Asia/Shanghai:20210123T110000
-DESCRIPTION:GX280主板电容损坏，检测硬盘部分数据无法读取，更换计算机后，还原12年硬盘镜像。\n由于SPC差异过大，SMS无法连
- 接自动模式，尝试还原了损坏硬盘的数据（ARL_DB），有一个文件（DB_SYS.S1）无法拷贝，SMS顺利启动自动模式。\nSMS分析控样报警光
- 谱仪30s无检测数据，WinOE出打点出数据非常慢（1分钟以上），提示SparkDAT驱动加载异常，插拔NIDAQ板卡和SparkDAT信号线无
- 效果，操作系统重新安装NI6033板卡驱动，NI软件中未找到板卡信息，刷新后出现该板卡，WinOE的SparkDAT驱动恢复正常。
+DESCRIPTION:GX280主板电容损坏，检测硬盘部分数据无法读取，更换计算机后，还原12年硬盘镜像。\n由于SPC差异过大，SMS无法连接自动模式，尝试还原了损坏硬盘的数据（ARL_DB），有一个文件（DB_SYS.S1）无法拷贝，SMS顺利启动自动模式。\nSMS分析控样报警光谱仪30s无检测数据，WinOE出打点出数据非常慢（1分钟以上），提示SparkDAT驱动加载异常，插拔NIDAQ板卡和SparkDAT信号线无效果，操作系统重新安装NI6033板卡驱动，NI软件中未找到板卡信息，刷新后出现该板卡，WinOE的SparkDAT驱动恢复正常。
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -2423,8 +2320,7 @@ SUMMARY:2030一台ICP6300等离子光谱分析仪出现分析过程中熄火故�
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210226T090000
 DTEND;TZID=Asia/Shanghai:20210226T101500
-DESCRIPTION:现场查看，点火正常，分析到一半排风报警，中途熄火。因此用风速测量器进行测量为6.2，因此加大风量到7.5，并用耳球吹风量
- 传感器后，设备恢复
+DESCRIPTION:现场查看，点火正常，分析到一半排风报警，中途熄火。因此用风速测量器进行测量为6.2，因此加大风量到7.5，并用耳球吹风量传感器后，设备恢复
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -2528,8 +2424,7 @@ SUMMARY:QV6机器人控制器无法启动
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210303T090000
 DTEND;TZID=Asia/Shanghai:20210303T143000
-DESCRIPTION:机器人控制器CR1DA解体检查供电ok，面板无显示，TB报警IO无连接。\nVX2下线使用其控制器，输入原点后测试46轴
- 无法转动，做了ABS原位校准，各点位偏离较大，全部点位重新校准。
+DESCRIPTION:机器人控制器CR1DA解体检查供电ok，面板无显示，TB报警IO无连接。\nVX2下线使用其控制器，输入原点后测试46轴无法转动，做了ABS原位校准，各点位偏离较大，全部点位重新校准。
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -2698,9 +2593,7 @@ SUMMARY:QV1WinOE计算机卡顿
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210429T100000
 DTEND;TZID=Asia/Shanghai:20210429T160000
-DESCRIPTION:测试确有卡顿，CPU占用100%，任何进程均由可能，文件服务explorer卡死较多\n使用XE2计算机QV2镜像，QV
- 1的WinOE版本323，QV2的WinOE版本325，升级数据库第五步有报错，丢失446和imo文件，WinOE无control sample
- 信息\n继续使用原来GX280计算机
+DESCRIPTION:测试确有卡顿，CPU占用100%，任何进程均由可能，文件服务explorer卡死较多\n使用XE2计算机QV2镜像，QV1的WinOE版本323，QV2的WinOE版本325，升级数据库第五步有报错，丢失446和imo文件，WinOE无control sample信息\n继续使用原来GX280计算机
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -2713,10 +2606,7 @@ SUMMARY:QV1WinOE计算机卡顿
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210430T090000
 DTEND;TZID=Asia/Shanghai:20210430T130000
-DESCRIPTION:XE2全新安装WinOE323，使用QV1的ARL_DATA（OE_DB）同样提示需要升级，升级仍然报错，说明QV1当前
- 数据库损坏。\n暂不升级计算机，更换GX280（原SMS用），当前硬盘数据做了备份导入新GX280新硬盘，测试卡顿缓解。关闭SparkDAT数据
- 输出和控样pdf打印。\nQV1升级XE2计算机后面我们还是想做的，GX280后续没有好的计算机的，今天用掉最后一台了。今天我们推断还是当前数据
- 库有问题，可能要还原到2011年的数据库，你有空研究一下哪些内容要修改的，到时候只能手动配置进去了。
+DESCRIPTION:XE2全新安装WinOE323，使用QV1的ARL_DATA（OE_DB）同样提示需要升级，升级仍然报错，说明QV1当前数据库损坏。\n暂不升级计算机，更换GX280（原SMS用），当前硬盘数据做了备份导入新GX280新硬盘，测试卡顿缓解。关闭SparkDAT数据输出和控样pdf打印。\nQV1升级XE2计算机后面我们还是想做的，GX280后续没有好的计算机的，今天用掉最后一台了。今天我们推断还是当前数据库有问题，可能要还原到2011年的数据库，你有空研究一下哪些内容要修改的，到时候只能手动配置进去了。
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -2729,8 +2619,7 @@ SUMMARY:QV1软件SPC无法打开部分数据文件
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210508T123000
 DTEND;TZID=Asia/Shanghai:20210508T153000
-DESCRIPTION:再次尝试升级XE2，测试同时转移DATA和APP目录不会提示数据库升级和缺失菜单，但仪器SDAT_MGR报错卡初始化，继
- 续使用GX280\nSPC出错原因是硬盘数据文件损坏，更换硬盘重新导入相应数据
+DESCRIPTION:再次尝试升级XE2，测试同时转移DATA和APP目录不会提示数据库升级和缺失菜单，但仪器SDAT_MGR报错卡初始化，继续使用GX280\nSPC出错原因是硬盘数据文件损坏，更换硬盘重新导入相应数据
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -2743,8 +2632,7 @@ SUMMARY:QV1计算机升级XE2成功
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210511T100000
 DTEND;TZID=Asia/Shanghai:20210511T123000
-DESCRIPTION:解决SDAT_MGR报警win87em.dll保护问题，参见\n\\\\DISKSTATION\\Software\\仪
- 器设备安装程序\\ARL4460\\fix_win87em.dll_crash.zip\n
+DESCRIPTION:解决SDAT_MGR报警win87em.dll保护问题，参见\n\\\\DISKSTATION\\Software\\仪器设备安装程序\\ARL4460\\fix_win87em.dll_crash.zip\n
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -2874,8 +2762,7 @@ SUMMARY:无标题1550区域ICP5110等离子光谱仪（712062）无法点火故�
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210610T130000
 DTEND;TZID=Asia/Shanghai:20210610T150000
-DESCRIPTION:现场查看冷却水压力报警，不点火为35，查看冷却水机无漏水现象，怀疑冷却水机泵头能力降低，故暂时调高冷却水压力至56后，设
- 备恢复。后序准备购买冷却水机
+DESCRIPTION:现场查看冷却水压力报警，不点火为35，查看冷却水机无漏水现象，怀疑冷却水机泵头能力降低，故暂时调高冷却水压力至56后，设备恢复。后序准备购买冷却水机
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -2914,8 +2801,7 @@ SUMMARY:二炼钢3#直读光谱仪激发台clamp压杆无法抬起故障处理�
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210614T113000
 DTEND;TZID=Asia/Shanghai:20210614T164500
-DESCRIPTION:6月14日，二炼钢3#直读光谱仪激发台clamp压杆无法抬起故障。现场查看压缩空气压力接近于0，要求现场机电点检检查表前
- 进气情况，发现进气前气管有爆裂，现场机电更换新气管后开机测试，仪器动作正常，设备恢复 。
+DESCRIPTION:6月14日，二炼钢3#直读光谱仪激发台clamp压杆无法抬起故障。现场查看压缩空气压力接近于0，要求现场机电点检检查表前进气情况，发现进气前气管有爆裂，现场机电更换新气管后开机测试，仪器动作正常，设备恢复 。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -3383,9 +3269,7 @@ SUMMARY:QV6分析卡顿
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210729T130000
 DTEND;TZID=Asia/Shanghai:20210729T160000
-DESCRIPTION:preparing analyse时间长（45s），两次run（21.7s*2）正常，现场清理计算机，重启后故障排除\n
- 咨询厂家，preparing analyse可能是向数据库取分析参数，OXSAS全备份后，安装SQL管理软件，删除了一年前的全部数据\nQV6和
- SMS6安装接入远程桌面服务
+DESCRIPTION:preparing analyse时间长（45s），两次run（21.7s*2）正常，现场清理计算机，重启后故障排除\n咨询厂家，preparing analyse可能是向数据库取分析参数，OXSAS全备份后，安装SQL管理软件，删除了一年前的全部数据\nQV6和SMS6安装接入远程桌面服务
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -3489,17 +3373,7 @@ SUMMARY:QV3打不开OXSAS
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210803T100000
 DTEND;TZID=Asia/Shanghai:20210803T150000
-DESCRIPTION:仪器分析中死机，重启后无法进入OXSAS，backup程序备份报错没有configuration database\n指
- 导杨锐为QV3安装uvnc，监视系统文件操作之发现sql进程有活动\nmssms中oxsas_db状态为SUSPECT，先转换为 EMERGEN
- CY/SINGLE_USER，使用REPAIR_ALLOW_DATA_LOSS执行修复，然后再将数据库切换到ONLINE/MULTI_USER\
- n命令如下：\nALTER DATABASE oxsas_db SET EMERGENCY            /* 修改数据库为紧急模式*/
- \nALTER DATABASE oxsas_db SET SINGLE_USER          /* 修改数据库为单用户模式*/\nALT
- ER DATABASE oxsas_db SET MULTI_USER           /* 修改数据库为多用户模式*/\nALTER DA
- TABASE oxsas_db SET ONLINE               /* 数据库从紧急&单用户&多用户模式恢复为正常模式*/\nD
- BCC CHECKDB('oxsas_db')                         /* 检查数据库完整性*/\nDBCC CHEC
- KDB('oxsas_db'\, REPAIR_FAST)            /* 快速修复数据库*/\nDBCC CHECKDB('oxs
- as_db'\, REPAIR_REBUILD)         /* 重建索引并修复*/\nDBCC CHECKDB('oxsas_db'\,
-  REPAIR_ALLOW_DATA_LOSS) /*如果必要允许丢失数据修复，数据库修复需在单用户模式下进行*/
+DESCRIPTION:仪器分析中死机，重启后无法进入OXSAS，backup程序备份报错没有configuration database\n指导杨锐为QV3安装uvnc，监视系统文件操作之发现sql进程有活动\nmssms中oxsas_db状态为SUSPECT，先转换为 EMERGENCY/SINGLE_USER，使用REPAIR_ALLOW_DATA_LOSS执行修复，然后再将数据库切换到ONLINE/MULTI_USER\n命令如下：\nALTER DATABASE oxsas_db SET EMERGENCY            /* 修改数据库为紧急模式*/\nALTER DATABASE oxsas_db SET SINGLE_USER          /* 修改数据库为单用户模式*/\nALTER DATABASE oxsas_db SET MULTI_USER           /* 修改数据库为多用户模式*/\nALTER DATABASE oxsas_db SET ONLINE               /* 数据库从紧急&单用户&多用户模式恢复为正常模式*/\nDBCC CHECKDB('oxsas_db')                         /* 检查数据库完整性*/\nDBCC CHECKDB('oxsas_db'\, REPAIR_FAST)            /* 快速修复数据库*/\nDBCC CHECKDB('oxsas_db'\, REPAIR_REBUILD)         /* 重建索引并修复*/\nDBCC CHECKDB('oxsas_db'\, REPAIR_ALLOW_DATA_LOSS) /*如果必要允许丢失数据修复，数据库修复需在单用户模式下进行*/
 LOCATION:远程
 END:VEVENT
 BEGIN:VEVENT
@@ -4175,9 +4049,7 @@ SUMMARY:QV2计算机蓝屏、联机异常等
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210922T090000
 DTEND;TZID=Asia/Shanghai:20210922T110000
-DESCRIPTION:仪器ICS、SDAT、SMS通讯等报警\nuvnc和taskmgr同时运行时，画面更新卡顿，taskmgr的CPU占用5
- 0%，在QV1上验证现象一致\n计算机插拔内存，BIOS中打开第二核心，重启uvnc service，查杀病毒未发现威胁，gpedit打开登录失
- 败审计\n重启光谱仪本体，请现场维护激发台，后续看情况再决定是否维护ICS部分
+DESCRIPTION:仪器ICS、SDAT、SMS通讯等报警\nuvnc和taskmgr同时运行时，画面更新卡顿，taskmgr的CPU占用50%，在QV1上验证现象一致\n计算机插拔内存，BIOS中打开第二核心，重启uvnc service，查杀病毒未发现威胁，gpedit打开登录失败审计\n重启光谱仪本体，请现场维护激发台，后续看情况再决定是否维护ICS部分
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -4216,8 +4088,7 @@ SUMMARY:研究院4460直读光谱仪数据漂移处理，未完。
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210922T091500
 DTEND;TZID=Asia/Shanghai:20210922T163000
-DESCRIPTION:查看元素漂移情况、激发台清洗、开盖吹灰对仪器进行全面维护、更换Fe12光电倍增管，抽真空后测试查看数据，未果，更换该通道
- 线及交换接口电路板后测试，未果，进行多元素跳线后，强度稍有提高，待续。\n
+DESCRIPTION:查看元素漂移情况、激发台清洗、开盖吹灰对仪器进行全面维护、更换Fe12光电倍增管，抽真空后测试查看数据，未果，更换该通道线及交换接口电路板后测试，未果，进行多元素跳线后，强度稍有提高，待续。\n
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4230,8 +4101,7 @@ SUMMARY:研究院4460直读光谱仪数据漂移处理，设备恢复。
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210924T120000
 DTEND;TZID=Asia/Shanghai:20210924T144500
-DESCRIPTION:抽真空后查看元素强度情况，Fe12强度提高到146太高，跳线调低后做标准化到74（正常），漂移系数正常，调试多元素强度正
- 常，设备恢复。
+DESCRIPTION:抽真空后查看元素强度情况，Fe12强度提高到146太高，跳线调低后做标准化到74（正常），漂移系数正常，调试多元素强度正常，设备恢复。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4244,8 +4114,7 @@ SUMMARY:研究院4460直读光谱仪数据漂移处理，未完。
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210923T090000
 DTEND;TZID=Asia/Shanghai:20210923T161500
-DESCRIPTION:恢复多元素跳线，调整光室内部狭缝位置、对光路，更换Ni3通道线测试，未果；调整Fe12、Ni3两元素反光镜角度扣抽真空、
- 观察元素强度变化，有提高 ，待续。\n
+DESCRIPTION:恢复多元素跳线，调整光室内部狭缝位置、对光路，更换Ni3通道线测试，未果；调整Fe12、Ni3两元素反光镜角度扣抽真空、观察元素强度变化，有提高 ，待续。\n
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4271,8 +4140,7 @@ SUMMARY:QV2蓝屏异常
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210924T090000
 DTEND;TZID=Asia/Shanghai:20210924T110000
-DESCRIPTION:更换XE2计算机硬件，软件和硬盘沿用，请现场观察\n和现场交流下来qv2和qv3目前都有经常退出自动的情况，都是激发一点
- 后没数据回来触发超时，操作说之后自动都连不上，只能重启电脑，杨锐说已经换过激发台绝缘杯，请继续观察故障是否都伴随350v报警
+DESCRIPTION:更换XE2计算机硬件，软件和硬盘沿用，请现场观察\n和现场交流下来qv2和qv3目前都有经常退出自动的情况，都是激发一点后没数据回来触发超时，操作说之后自动都连不上，只能重启电脑，杨锐说已经换过激发台绝缘杯，请继续观察故障是否都伴随350v报警
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -4506,10 +4374,7 @@ SUMMARY:QV2报警未找到sparkDAT.exe文件
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20211012T090000
 DTEND;TZID=Asia/Shanghai:20211012T160000
-DESCRIPTION:上午远程处理，文件未丢失，windows目录下配置文件sdat.ini内容被篡改，address和sparkDAT文件目
- 录错误，修改ini文件后设备程序正常启动。\n后续联机自动模式发现ics提示ccs和bitbus仪器内部总线连接中断，下午到现场处理，更换了ic
- s和ccs中间的bitbus电源板，解体冲洗ccs。\n按控制盒由sms发指令给仪器控制电极气缸动作，仪器需要完成初始化F6，拔掉手动模式插销，
- 电极才能正常升降。
+DESCRIPTION:上午远程处理，文件未丢失，windows目录下配置文件sdat.ini内容被篡改，address和sparkDAT文件目录错误，修改ini文件后设备程序正常启动。\n后续联机自动模式发现ics提示ccs和bitbus仪器内部总线连接中断，下午到现场处理，更换了ics和ccs中间的bitbus电源板，解体冲洗ccs。\n按控制盒由sms发指令给仪器控制电极气缸动作，仪器需要完成初始化F6，拔掉手动模式插销，电极才能正常升降。
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -4535,15 +4400,9 @@ SUMMARY:QV2软件无法启动（远程处理）
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20211018T200000
 DTEND;TZID=Asia/Shanghai:20211018T210000
-DESCRIPTION:WinOE初始化卡9%，提示无法启动SparkDAT程序\n再次修改C:\\Windows\\sdat.ini文件，备份
- 文件并制作还原配置脚本\n
+DESCRIPTION:WinOE初始化卡9%，提示无法启动SparkDAT程序\n再次修改C:\\Windows\\sdat.ini文件，备份文件并制作还原配置脚本\n
 LOCATION:二炼钢
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN3494/3494/DhLyW5XDi0kZHLhs3s9Ae37bkC5K
- OZD9/sdatRecover.png;X-SYNO-FILE-SIZE=329030:http://10.3.167.41:5000/web
- api/entry.cgi/sdatRecover.png/?api=SYNO.ShareLink.Download&method=downlo
- ad&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=jPuFIYQgNmLN2
- &file_rel_uri=NaN3494%2F3494%2FDhLyW5XDi0kZHLhs3s9Ae37bkC5KOZD9%2FsdatRe
- cover.png
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN3494/3494/DhLyW5XDi0kZHLhs3s9Ae37bkC5KOZD9/sdatRecover.png;X-SYNO-FILE-SIZE=329030:http://<UPDATE_NAS>:5000/webapi/entry.cgi/sdatRecover.png/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN3494%2F3494%2FDhLyW5XDi0kZHLhs3s9Ae37bkC5KOZD9%2FsdatRecover.png
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20211019T125314
@@ -4607,9 +4466,7 @@ SUMMARY:二炼钢QV1光谱仪C2元素强度低处理，待观察。
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20211025T091500
 DTEND;TZID=Asia/Shanghai:20211025T123000
-DESCRIPTION:仪器LAMP试验数据比对，发现C2和内标FE4值均下降一半，故更换C2光电倍增管通道线，同时重新拔插FE4光电倍增管底座
- 后，开机，发现机器人显示器白屏，读仪器状态，负高压没有，更换负高压模块和显示器后，仪器状态恢复，打点测试，C2强度恢复，FE4超原来一倍，需现场
- 技术进行校正后确认是否恢复。
+DESCRIPTION:仪器LAMP试验数据比对，发现C2和内标FE4值均下降一半，故更换C2光电倍增管通道线，同时重新拔插FE4光电倍增管底座后，开机，发现机器人显示器白屏，读仪器状态，负高压没有，更换负高压模块和显示器后，仪器状态恢复，打点测试，C2强度恢复，FE4超原来一倍，需现场技术进行校正后确认是否恢复。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4622,8 +4479,7 @@ SUMMARY:2030ICP房间换下的冷却水机确认好坏
 TRANSP:TRANSPARENT
 DTSTART;VALUE=DATE:20211215
 DTEND;VALUE=DATE:20211216
-DESCRIPTION:将进出水管进行短接处理后，通电，开机，听声音，并向莱伯泰克厂家工程师咨询，确认声音是电磁阀正常声音，正常，故此机做备机使
- 用。
+DESCRIPTION:将进出水管进行短接处理后，通电，开机，听声音，并向莱伯泰克厂家工程师咨询，确认声音是电磁阀正常声音，正常，故此机做备机使用。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4675,8 +4531,7 @@ SUMMARY:2030 PAN151551维修
 TRANSP:TRANSPARENT
 DTSTART;VALUE=DATE:20211027
 DTEND;VALUE=DATE:20211028
-DESCRIPTION:cup timeout\n检查发现 cup close sensor 出现 sensor error \n用手拨动sen
- sor 接线 sensor error 频繁出现\n更换sensor， 挑出接线头母针、压紧\n重新安装，恢复。
+DESCRIPTION:cup timeout\n检查发现 cup close sensor 出现 sensor error \n用手拨动sensor 接线 sensor error 频繁出现\n更换sensor， 挑出接线头母针、压紧\n重新安装，恢复。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4728,8 +4583,7 @@ SUMMARY:2030 不锈钢研究院搬迁PAN
 TRANSP:TRANSPARENT
 DTSTART;VALUE=DATE:20211108
 DTEND;VALUE=DATE:20211109
-DESCRIPTION:设备断电一周后再次通电，初始化正常。\n通P10气（750hpa）但无流量显示。考虑机箱温度过低（室温）气路保护性断路。
- \n设备通电过夜等待机箱温度稳定。
+DESCRIPTION:设备断电一周后再次通电，初始化正常。\n通P10气（750hpa）但无流量显示。考虑机箱温度过低（室温）气路保护性断路。\n设备通电过夜等待机箱温度稳定。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4742,8 +4596,7 @@ SUMMARY:2030 不锈钢研究院搬迁PAN
 TRANSP:TRANSPARENT
 DTSTART;VALUE=DATE:20211109
 DTEND;VALUE=DATE:20211110
-DESCRIPTION:机箱温度30.2正常，初始化正常。\nP10气正常（750hpa，1.02l/h)\n抽真空 600par P10 1.
- 22l/h\n更换真空泵油 真空 490par\n放大气，设备待机。\n
+DESCRIPTION:机箱温度30.2正常，初始化正常。\nP10气正常（750hpa，1.02l/h)\n抽真空 600par P10 1.22l/h\n更换真空泵油 真空 490par\n放大气，设备待机。\n
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4756,8 +4609,7 @@ SUMMARY:2030 不锈钢研究院搬迁PAN
 TRANSP:TRANSPARENT
 DTSTART;VALUE=DATE:20211110
 DTEND;VALUE=DATE:20211111
-DESCRIPTION:更换投样室密封圈\n抬高托盘位置\n真空25Pa\n试样交换正常，真空反弹5Pa\n自选手动拨动阻尼较大\n真空泵声音较
- 大\nP10气调至1.0l/h\n设备真空状态下待机\n等待冷却水到位，开高压。
+DESCRIPTION:更换投样室密封圈\n抬高托盘位置\n真空25Pa\n试样交换正常，真空反弹5Pa\n自选手动拨动阻尼较大\n真空泵声音较大\nP10气调至1.0l/h\n设备真空状态下待机\n等待冷却水到位，开高压。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4798,13 +4650,7 @@ DTSTART;TZID=Asia/Shanghai:20211119T123000
 DTEND;TZID=Asia/Shanghai:20211119T150000
 DESCRIPTION:
 LOCATION:二炼钢
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN3573/3573/4jXAOaGqfgcCoZJjllDfewsq4jWi
- rvls/QV6光谱仪异常调查20211119.docx;X-SYNO-FILE-SIZE=3684038:http://10.3.167.41
- :5000/webapi/entry.cgi/QV6光谱仪异常调查20211119.docx/?api=SYNO.ShareLink.Downl
- oad&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoTo
- ken=B62Kixn3dsNoM&file_rel_uri=NaN3573%2F3573%2F4jXAOaGqfgcCoZJjllDfewsq
- 4jWirvls%2FQV6%E5%85%89%E8%B0%B1%E4%BB%AA%E5%BC%82%E5%B8%B8%E8%B0%83%E6%
- 9F%A520211119.docx
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN3573/3573/4jXAOaGqfgcCoZJjllDfewsq4jWirvls/QV6光谱仪异常调查20211119.docx;X-SYNO-FILE-SIZE=3684038:http://<UPDATE_NAS>:5000/webapi/entry.cgi/QV6光谱仪异常调查20211119.docx/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN3573%2F3573%2F4jXAOaGqfgcCoZJjllDfewsq4jWirvls%2FQV6%E5%85%89%E8%B0%B1%E4%BB%AA%E5%BC%82%E5%B8%B8%E8%B0%83%E6%9F%A520211119.docx
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20211120T115024
@@ -4842,8 +4688,7 @@ SUMMARY:研究院安捷伦5800ICP新仪器开始安装调试(朱，张）
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20211201T093000
 DTEND;TZID=Asia/Shanghai:20211201T160000
-DESCRIPTION:现场拆箱、清点； 确认安装电、气、排风等安装条件；仪器、稳压源、冷却水机和计算机安装完成，协助厂方工程师进行分析软件安装
- 。 
+DESCRIPTION:现场拆箱、清点； 确认安装电、气、排风等安装条件；仪器、稳压源、冷却水机和计算机安装完成，协助厂方工程师进行分析软件安装。 
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4895,9 +4740,7 @@ SUMMARY:2030区域ICP6300无法点火处理。
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20211210T151500
 DTEND;TZID=Asia/Shanghai:20211210T183000
-DESCRIPTION:现场查看2208报警，冷却水机压力在点火前后没变化且有异响，故更换冷却水机后能点火，但最佳化过程中又熄火；继续查找原因，
- 发现雾化室积水，拆下炬管后发现其中间全是水，继续查找原因，废液无法流出，发现废液管严重变形，故更换废液管、炬管后又出现E2203报警，氩气压力不
- 足，更增加氩气压力后点火成功，设备恢复。
+DESCRIPTION:现场查看2208报警，冷却水机压力在点火前后没变化且有异响，故更换冷却水机后能点火，但最佳化过程中又熄火；继续查找原因，发现雾化室积水，拆下炬管后发现其中间全是水，继续查找原因，废液无法流出，发现废液管严重变形，故更换废液管、炬管后又出现E2203报警，氩气压力不足，更增加氩气压力后点火成功，设备恢复。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4910,8 +4753,7 @@ SUMMARY:1550试验室安捷伦5100-ICP处理，完.(朱、张钶)
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20211214T093000
 DTEND;TZID=Asia/Shanghai:20211214T103000
-DESCRIPTION:操作方反映安装干净矩管后，出现矩管内有异物（颗粒状黑色物）以及点火不能一次点燃现象。1）检查安装矩管的腔体内壁并清洁，同
- 时打开气源，进行吹扫；\n2）对点火头表面进行清洁。\n测试正常。
+DESCRIPTION:操作方反映安装干净矩管后，出现矩管内有异物（颗粒状黑色物）以及点火不能一次点燃现象。1）检查安装矩管的腔体内壁并清洁，同时打开气源，进行吹扫；\n2）对点火头表面进行清洁。\n测试正常。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4950,9 +4792,7 @@ SUMMARY:SMS44和SMS3不能注册样品
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20211215T220000
 DTEND;TZID=Asia/Shanghai:20211216T003000
-DESCRIPTION:prepmaster报警Sample can not be registered to instrument\n远程处理
- ，手动register sample报错（查记录auto choise错误），还原sms备份数据库，注册样品菜单初始能打开，与oxsas通讯后再
- 次打不开，推测oxsas和sms数据不同步所致，推测是oxsas修改了程序配置（核实杨锐13日更换标样），还原oxsas备份数据库，测试ok
+DESCRIPTION:prepmaster报警Sample can not be registered to instrument\n远程处理，手动register sample报错（查记录auto choise错误），还原sms备份数据库，注册样品菜单初始能打开，与oxsas通讯后再次打不开，推测oxsas和sms数据不同步所致，推测是oxsas修改了程序配置（核实杨锐13日更换标样），还原oxsas备份数据库，测试ok
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5030,8 +4870,7 @@ SUMMARY:二炼钢2#光谱仪机械手抓手动作慢处理。
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20211231T153000
 DTEND;TZID=Asia/Shanghai:20211231T163000
-DESCRIPTION:现场查看，抓手抓紧时慢，将进出气管换插后，打开时慢，感觉气管漏气所致； 将进出气管更换至备用3、4位置后，抓手动作正常，
- 设备恢复。
+DESCRIPTION:现场查看，抓手抓紧时慢，将进出气管换插后，打开时慢，感觉气管漏气所致； 将进出气管更换至备用3、4位置后，抓手动作正常，设备恢复。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5070,8 +4909,7 @@ SUMMARY:一炼钢ARL8860不激发厂家上门处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220105T100000
 DTEND;TZID=Asia/Shanghai:20220105T163000
-DESCRIPTION:仪器重新关机开机，Ignitor和Source显示红色报警，拆解激发台下面控制板，更换自备24VDC接触器和安全延时板后
- ，开机，Ignitor和Source红色报警消除；升温3小时后，仪器正常，设备恢复。
+DESCRIPTION:仪器重新关机开机，Ignitor和Source显示红色报警，拆解激发台下面控制板，更换自备24VDC接触器和安全延时板后，开机，Ignitor和Source红色报警消除；升温3小时后，仪器正常，设备恢复。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5123,8 +4961,7 @@ SUMMARY:SMS7机械手SCT位置调整
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220110T090000
 DTEND;TZID=Asia/Shanghai:20220110T113000
-DESCRIPTION:SCT_1\,1过低无法进入，将SCT_1\,1标样转移到SCT_3\,1\nSCT_5\,1样品直径注册错误，由40改
- 为57后重新校准SCT_5\,1
+DESCRIPTION:SCT_1\,1过低无法进入，将SCT_1\,1标样转移到SCT_3\,1\nSCT_5\,1样品直径注册错误，由40改为57后重新校准SCT_5\,1
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -5150,8 +4987,7 @@ SUMMARY:GDS-850A激发台内冷却块动作异常处理，完。
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220112T120000
 DTEND;TZID=Asia/Shanghai:20220112T130000
-DESCRIPTION:进行样品激发动作测试，发现样品激发完后，冷却块没有回到初始位，检查发现冷却块一回位弹簧脱落，重新安装后，冷却块动作正常。
-  \n 
+DESCRIPTION:进行样品激发动作测试，发现样品激发完后，冷却块没有回到初始位，检查发现冷却块一回位弹簧脱落，重新安装后，冷却块动作正常。 \n 
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5203,8 +5039,7 @@ SUMMARY:二炼钢2#光谱仪电极上不来处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220122T121500
 DTEND;TZID=Asia/Shanghai:20220122T153000
-DESCRIPTION:现场查看，仪器状态正常，光纤灯显示正常Clamp动作正常，拆解激发台，发现气缸没气，开激发台盖，控制激发台氩气的电磁阀打
- 开，但气管没气出来，故查上级氩气净化器，出气管没气，重新拔插出气管后，电极动作正常，仪器恢复。 \n 
+DESCRIPTION:现场查看，仪器状态正常，光纤灯显示正常Clamp动作正常，拆解激发台，发现气缸没气，开激发台盖，控制激发台氩气的电磁阀打开，但气管没气出来，故查上级氩气净化器，出气管没气，重新拔插出气管后，电极动作正常，仪器恢复。 \n 
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5360,8 +5195,7 @@ SUMMARY:研究院HJY-ICP不能点火异常处理，完。
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220209T093000
 DTEND;TZID=Asia/Shanghai:20220209T103000
-DESCRIPTION:进行点火动作，出现Ar气低报警，同时还发现仪器电脑与本体通讯没连上。关闭电脑与仪器主电源，重新启动后，通讯正常，点火也正
- 常。
+DESCRIPTION:进行点火动作，出现Ar气低报警，同时还发现仪器电脑与本体通讯没连上。关闭电脑与仪器主电源，重新启动后，通讯正常，点火也正常。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5374,8 +5208,7 @@ SUMMARY:1550 PAN 712010 真空故障
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220213T090000
 DTEND;TZID=Asia/Shanghai:20220213T120000
-DESCRIPTION:真空到100后自动放大气，除机箱温度高，其余均正常。\n机箱温度降低后，抽真空正常。（是否是温度高的原因未知）\n外部冷
- 却水水泵卡死，故障水泵为3项，备件为单项。
+DESCRIPTION:真空到100后自动放大气，除机箱温度高，其余均正常。\n机箱温度降低后，抽真空正常。（是否是温度高的原因未知）\n外部冷却水水泵卡死，故障水泵为3项，备件为单项。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5440,8 +5273,7 @@ SUMMARY:研究院GDS-850A冷却块有渗油现象。
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220217T100000
 DTEND;TZID=Asia/Shanghai:20220217T110000
-DESCRIPTION:1）解体冷却块，发现冷却块正面压片（3个螺丝）上一沉头螺丝（材质非金属）无法拧紧。\n2）现采取用冷却块背面固定冷却块处
- 的一沉头螺丝对冷却块正面压片固定，解决渗油问题。 \n\n注：冷却块内通油，目的冷却样品。
+DESCRIPTION:1）解体冷却块，发现冷却块正面压片（3个螺丝）上一沉头螺丝（材质非金属）无法拧紧。\n2）现采取用冷却块背面固定冷却块处的一沉头螺丝对冷却块正面压片固定，解决渗油问题。 \n\n注：冷却块内通油，目的冷却样品。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5558,10 +5390,7 @@ SUMMARY:机器人单独升级项目
 TRANSP:OPAQUE
 DTSTART;VALUE=DATE:20220214
 DTEND;VALUE=DATE:20220219
-DESCRIPTION:机器人通讯方式测试，梅山sms两路连接10001和10002连接机器人控制器\nV8软件连接机器人通讯成功（实际上只是基
- 础通讯，使用mitsubishi r3协议）\n测试串口网络透传方式通讯成功（实际上也是基础通讯，使用mitsubishi r3协议）\n测试机
- 器人无法初始化，为验证是否IO造成无法初始化，在二炼钢SMS8上断开IO和网络连接，仅SMS与机器人也能完成初始化，要回头找原因\nSMS数据库
- 兼容性测试，V8还原V7版本数据库无实际效果，意味着使用V8数据库网络方式连接2F需要修改配置整个数据库\n!ARL!开发者账号无法获取\n
+DESCRIPTION:机器人通讯方式测试，梅山sms两路连接10001和10002连接机器人控制器\nV8软件连接机器人通讯成功（实际上只是基础通讯，使用mitsubishi r3协议）\n测试串口网络透传方式通讯成功（实际上也是基础通讯，使用mitsubishi r3协议）\n测试机器人无法初始化，为验证是否IO造成无法初始化，在二炼钢SMS8上断开IO和网络连接，仅SMS与机器人也能完成初始化，要回头找原因\nSMS数据库兼容性测试，V8还原V7版本数据库无实际效果，意味着使用V8数据库网络方式连接2F需要修改配置整个数据库\n!ARL!开发者账号无法获取\n
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5574,8 +5403,7 @@ SUMMARY:一炼钢M550不激发处理
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220226T113000
 DTEND;TZID=Asia/Shanghai:20220226T150000
-DESCRIPTION:现场查看，F1、F2、F3保险丝都完好，再看CCS点火板是老款，故吹灰后测试，激发正常；但发现数据不太好，查看真空度为5
- 1，故拧紧激发台处针阀，稍有改善，让现场做B管理后，分析数据正常。 \n 
+DESCRIPTION:现场查看，F1、F2、F3保险丝都完好，再看CCS点火板是老款，故吹灰后测试，激发正常；但发现数据不太好，查看真空度为51，故拧紧激发台处针阀，稍有改善，让现场做B管理后，分析数据正常。 \n 
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5588,11 +5416,7 @@ SUMMARY:机器人单独升级项目
 TRANSP:OPAQUE
 DTSTART;VALUE=DATE:20220221
 DTEND;VALUE=DATE:20220226
-DESCRIPTION:编制指导书获取了梅山机器人参数\n发现两种通讯协议10001&10002：mitsubishi r3协议没有厂家资料，在
- 2aj交工资料中发现；thermo sms协议由11.prg控制\n整理机器人程序、SMS数据库\n两种方案可选：使用梅山数据库改仪器配置和注册
- 表等；编写软件转发串口指令到网络；\n数据库改写没有!ARL!账号难度很大，很多参数动不了\npython编写sms2robot程序测试成功：机
- 器人用7008版本程序，须修改程序通讯语句COM1->COM2，机器人参数相应配置COMDEV2的参数DATALINK和OPT12，SMS中机器
- 人串口修改到虚拟端口COM2，取消handshake\n抓手信号问题：机器人RV-2F本体GR1和GR2控零，电磁阀须做反向\n
+DESCRIPTION:编制指导书获取了梅山机器人参数\n发现两种通讯协议10001&10002：mitsubishi r3协议没有厂家资料，在2aj交工资料中发现；thermo sms协议由11.prg控制\n整理机器人程序、SMS数据库\n两种方案可选：使用梅山数据库改仪器配置和注册表等；编写软件转发串口指令到网络；\n数据库改写没有!ARL!账号难度很大，很多参数动不了\npython编写sms2robot程序测试成功：机器人用7008版本程序，须修改程序通讯语句COM1->COM2，机器人参数相应配置COMDEV2的参数DATALINK和OPT12，SMS中机器人串口修改到虚拟端口COM2，取消handshake\n抓手信号问题：机器人RV-2F本体GR1和GR2控零，电磁阀须做反向\n
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5618,8 +5442,7 @@ SUMMARY:2030区域ICP6300(151438)分析数据异常（继续）
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220207T093000
 DTEND;TZID=Asia/Shanghai:20220207T153000
-DESCRIPTION:厂家工程师让门处理：检查仪器状态，检测器不降温，更换另一个检测器后仍不降温；检查主板，发现TE供电灯不亮；更换主板，TE
- 灯亮起，检测器温度正常，联机测试做样，除177P元素外，其他元素线性和质控正常，大气量吹扫过夜后测试
+DESCRIPTION:厂家工程师让门处理：检查仪器状态，检测器不降温，更换另一个检测器后仍不降温；检查主板，发现TE供电灯不亮；更换主板，TE灯亮起，检测器温度正常，联机测试做样，除177P元素外，其他元素线性和质控正常，大气量吹扫过夜后测试
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5645,9 +5468,7 @@ SUMMARY:2030区域ICP6300(151438)分析数据异常（继续）
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220209T093000
 DTEND;TZID=Asia/Shanghai:20220209T154500
-DESCRIPTION:厂家工程师再次上门处理：拆机检查，发现锡纸漏气，更换锡纸，检查M1、M2反光镜，发现有黄斑，又发现M1马达开裂，因暂没备
- 件故用胶水粘贴，更换M1、M2反光镜后，调光路，做炬管准直并自动寻峰后，用标样测试信号，P元素信号提升，标准强度到450，其他元素也有所升高，做
- 生产样，线性正常，质控准确，准备采购M1马达。
+DESCRIPTION:厂家工程师再次上门处理：拆机检查，发现锡纸漏气，更换锡纸，检查M1、M2反光镜，发现有黄斑，又发现M1马达开裂，因暂没备件故用胶水粘贴，更换M1、M2反光镜后，调光路，做炬管准直并自动寻峰后，用标样测试信号，P元素信号提升，标准强度到450，其他元素也有所升高，做生产样，线性正常，质控准确，准备采购M1马达。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5660,8 +5481,7 @@ SUMMARY:2030区域ICP6300(151438)分析数据异常，设备恢复。
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220211T093000
 DTEND;TZID=Asia/Shanghai:20220211T153000
-DESCRIPTION:现场报ICP(151438)又突然没有信号，故要求厂家工程师继续上门维修：更换M1马达、固定M1弹簧卡针整形并完成安装，
- 重新调整光路，做炬管准直、波长校正后，元素强度上升，各元素峰值正常，设备恢复。
+DESCRIPTION:现场报ICP(151438)又突然没有信号，故要求厂家工程师继续上门维修：更换M1马达、固定M1弹簧卡针整形并完成安装，重新调整光路，做炬管准直、波长校正后，元素强度上升，各元素峰值正常，设备恢复。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5713,12 +5533,9 @@ SUMMARY:两台光谱不工作
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20220304T170000
 DTEND;TZID=Asia/Shanghai:20220304T200000
-DESCRIPTION:金建华联系一炼钢两台光谱不工作，8860无法启动，新4460真空1000+报警\n了解一炼钢区域隔离，试验楼封闭4天轮班
- ，门口设置了试样交接点\n远程处理：\n8860重启ok\n4460分子泵转速指示灯正常，判断薄膜泵故障，现场薄膜泵备件接口不一致，办公室测试罗
- 泾利旧备件工作ok，送给到交接点由操作自行更换\n次日早上更换后真空恢复\n
+DESCRIPTION:金建华联系一炼钢两台光谱不工作，8860无法启动，新4460真空1000+报警\n了解一炼钢区域隔离，试验楼封闭4天轮班，门口设置了试样交接点\n远程处理：\n8860重启ok\n4460分子泵转速指示灯正常，判断薄膜泵故障，现场薄膜泵备件接口不一致，办公室测试罗泾利旧备件工作ok，送给到交接点由操作自行更换\n次日早上更换后真空恢复\n
 LOCATION:一炼钢
-X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefine
- d,undefined
+X-APPLE-STRUCTURED-LOCATION;X-TITLE=一炼钢;VALUE=URI;VALUE=URI:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20220311T091924
@@ -5743,8 +5560,7 @@ SUMMARY:2030试验室处理一台ICP漏水问题，完。
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220316T084500
 DTEND;TZID=Asia/Shanghai:20220316T102500
-DESCRIPTION:去2030试验室处理一台ICP漏水问题。\n经查水冷机内水压表与水压调节阀之间的连接管有裂开，更换后，漏水解决，水冷机运
- 行正常。
+DESCRIPTION:去2030试验室处理一台ICP漏水问题。\n经查水冷机内水压表与水压调节阀之间的连接管有裂开，更换后，漏水解决，水冷机运行正常。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5757,9 +5573,7 @@ SUMMARY:飞利浦荧光仪进水温度报警跳光管（张晨曦 浦辰雨）
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20220316T150000
 DTEND;TZID=Asia/Shanghai:20220316T201500
-DESCRIPTION:只有水温报警，水冷机工作正常，内冷水位ok\n更换外冷出水口逆止阀，光管阴极水流量1.5->1.8，图纸上此处应限流3.
- 0\n开机后水冷机显示LLLL，确认温控表测温板有问题，开机一段时间后温度LLLL->-150->10，调整控温点=4，AL1=1，水冷机可以制
- 冷，推测该表不能长时间关机，后续还是要更换温控表\n\n
+DESCRIPTION:只有水温报警，水冷机工作正常，内冷水位ok\n更换外冷出水口逆止阀，光管阴极水流量1.5->1.8，图纸上此处应限流3.0\n开机后水冷机显示LLLL，确认温控表测温板有问题，开机一段时间后温度LLLL->-150->10，调整控温点=4，AL1=1，水冷机可以制冷，推测该表不能长时间关机，后续还是要更换温控表\n\n
 LOCATION:2030化学
 END:VEVENT
 BEGIN:VEVENT
@@ -5772,9 +5586,7 @@ SUMMARY:VX2冷却水漏水和真空故障（张晨曦 浦辰雨）
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20220318T123000
 DTEND;TZID=Asia/Shanghai:20220318T163000
-DESCRIPTION:早上金建华自己处理过快接直通，中午温控表进水烧坏，更换温控表备件，更换PU管取消快接\nVX2真空异常，真空泵未启动，电
- 源分配版F5 10A熔断，更换后再次熔断，外接另一台真空泵还是熔断保险丝，真空泵LN电阻3Ω，计划下周一换一台小泵\n分析：机器上安装的400W
- 大泵启动过载
+DESCRIPTION:早上金建华自己处理过快接直通，中午温控表进水烧坏，更换温控表备件，更换PU管取消快接\nVX2真空异常，真空泵未启动，电源分配版F5 10A熔断，更换后再次熔断，外接另一台真空泵还是熔断保险丝，真空泵LN电阻3Ω，计划下周一换一台小泵\n分析：机器上安装的400W大泵启动过载
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -5839,9 +5651,7 @@ SUMMARY:QV4sms频繁报警退出自动
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20220311T100000
 DTEND;TZID=Asia/Shanghai:20220311T180000
-DESCRIPTION:远程查看报警40门；连锁，请操作检查关闭所有门\n现查处理报警50外部紧停，EMG1至EMG4间不通，测量到框架门紧停断
- 开，短接框架门紧停测试，继续报警40，解体检查stand门松动，扎带紧固，测试不再报警40\nsms软件问题：无法启动自动模式，报警progra
- m stop，需要重启sms程序\n电极气缸动作异常：外壳压住氩气管，氩气管以后应捆扎好\n\n
+DESCRIPTION:远程查看报警40门；连锁，请操作检查关闭所有门\n现查处理报警50外部紧停，EMG1至EMG4间不通，测量到框架门紧停断开，短接框架门紧停测试，继续报警40，解体检查stand门松动，扎带紧固，测试不再报警40\nsms软件问题：无法启动自动模式，报警program stop，需要重启sms程序\n电极气缸动作异常：外壳压住氩气管，氩气管以后应捆扎好\n\n
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -5880,11 +5690,7 @@ SUMMARY:科研外协结题
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20220408T130000
 DTEND;TZID=Asia/Shanghai:20220408T140000
-DESCRIPTION: 邀请您参加腾讯会议\n会议主题：科研外协验收\n会议时间：2022/04/08 13:00-15:30 (GMT+08
- :00) 中国标准时间 - 北京\n\n点击链接入会，或添加至会议列表：\nhttps://meeting.tencent.com/dm/ved
- kVDH8ol8Q\n\n#腾讯会议：930-905-142\n\n手机一键拨号入会\n+8675536550000\,\,930905142#
-  (中国大陆)\n+85230018898\,\,\,2\,930905142# (中国香港)\n\n根据您的位置拨号\n+8675536550
- 000 (中国大陆)\n+85230018898 (中国香港)\n\n复制该信息，打开手机腾讯会议即可参与
+DESCRIPTION: 邀请您参加腾讯会议\n会议主题：科研外协验收\n会议时间：2022/04/08 13:00-15:30 (GMT+08:00) 中国标准时间 - 北京\n\n点击链接入会，或添加至会议列表：\nhttps://meeting.tencent.com/dm/vedkVDH8ol8Q\n\n#腾讯会议：930-905-142\n\n手机一键拨号入会\n+8675536550000\,\,930905142# (中国大陆)\n+85230018898\,\,\,2\,930905142# (中国香港)\n\n根据您的位置拨号\n+8675536550000 (中国大陆)\n+85230018898 (中国香港)\n\n复制该信息，打开手机腾讯会议即可参与
 LOCATION:腾讯会议
 END:VEVENT
 BEGIN:VEVENT

@@ -69,8 +69,8 @@ async_message_interval = 0
 instrument_long_connection = true
 
 # ========== 网页代登仪器（可选） ==========
-web_user = "remote"
-web_password = "control"
+web_user = "<INSTRUMENT_USER>"
+web_password = "<INSTRUMENT_PASSWORD>"
 
 # ========== 日志 ==========
 # 控制台：debug | info | warning | error

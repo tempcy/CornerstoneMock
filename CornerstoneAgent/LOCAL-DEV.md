@@ -13,7 +13,7 @@
 | **cornerstone-bridge** | `http://127.0.0.1:8081` | 无（内网） | 仪器 REST；Agent 唯一数据面 |
 | **cornerstone-web** | `http://127.0.0.1:8080` | 无 | 静态 SPA + `/api/*` 反代 Bridge |
 | **QwenPaw**（直连） | `http://127.0.0.1:8088` | **免登录** | 进程 `--host 127.0.0.1`；开发首选 |
-| **QwenPaw**（Caddy 入口） | `http://192.168.1.97:8088`、`http://wow.tempcy.cn:8088` | **需登录** | Caddy 反代；见 §3 |
+| **QwenPaw**（Caddy 入口） | `http://<LOCAL_DEV_HOST>:8088`、`http://wow.tempcy.cn:8088` | **需登录** | Caddy 反代；见 §3 |
 | **Ollama** | `http://127.0.0.1:11434` | 无 | 本地推理；已部署 `qwen3:8b`、`qwen3:4b` |
 
 启动 Bridge + Web（仓库根目录惯例）：
@@ -67,31 +67,31 @@ flowchart LR
 
 ### 3.1 实际拓扑
 
-本机（`192.168.1.97`）上两层服务：
+本机（`<LOCAL_DEV_HOST>`）上两层服务：
 
 ```
 浏览器 / 外网
     │
     ├─ http://127.0.0.1:8088 ──────────► QwenPaw（python，仅 loopback）
     │
-    └─ http://192.168.1.97:8088 ──┐
+    └─ http://<LOCAL_DEV_HOST>:8088 ──┐
        http://wow.tempcy.cn:8088 ─┤
                                   ▼
-                            Caddy（192.168.1.97:8088）
+                            Caddy（<LOCAL_DEV_HOST>:8088）
                                   │ reverse_proxy
                                   ▼
                             QwenPaw（127.0.0.1:8088）
 ```
 
 - **QwenPaw 进程**：`python -m qwenpaw app --host 127.0.0.1 --port 8088`
-- **Caddy 配置**：`C:\Caddy\Caddyfile`（路由器 `8088` 端口转发到本机 `192.168.1.97:8088`）
+- **Caddy 配置**：`C:\Caddy\Caddyfile`（路由器 `8088` 端口转发到本机 `<LOCAL_DEV_HOST>:8088`）
 - **Ollama**：同机 `127.0.0.1:11434`；QwenPaw Console → **Settings → Models → Ollama**，模型 ID `qwen3:8b`
 
 **Caddyfile 要点**（域名与内网 IP 须在同一 site 块，否则外网 API 会空响应）：
 
 ```caddy
-http://192.168.1.97:8088, http://wow.tempcy.cn:8088 {
-	bind 192.168.1.97
+http://<LOCAL_DEV_HOST>:8088, http://wow.tempcy.cn:8088 {
+	bind <LOCAL_DEV_HOST>
 	reverse_proxy 127.0.0.1:8088 {
 		header_up Host {host}
 		header_up X-Real-IP {remote_host}
@@ -106,7 +106,7 @@ QwenPaw 按**客户端 IP** 决定是否跳过登录（配置项 `security.allow
 | 访问方式 | 客户端 IP 判定 | API 鉴权 |
 |----------|----------------|----------|
 | `http://127.0.0.1:8088` 直连 | `127.0.0.1` | **免登录** |
-| `http://192.168.1.97:8088` 经 Caddy | `X-Real-IP` → 局域网 IP | **需登录** |
+| `http://<LOCAL_DEV_HOST>:8088` 经 Caddy | `X-Real-IP` → 局域网 IP | **需登录** |
 | `http://wow.tempcy.cn:8088` 外网 | `X-Real-IP` → 公网 IP | **需登录** |
 
 经 Caddy 访问时，未登录 API 返回 `401 {"detail":"Not authenticated"}` 属**正常现象**；在 Console 完成登录后即可加载 Ollama 模型列表。
@@ -114,7 +114,7 @@ QwenPaw 按**客户端 IP** 决定是否跳过登录（配置项 `security.allow
 本地开发建议：
 
 - **日常调试**：用 `http://127.0.0.1:8088`（免登录）
-- **外网 / 局域网验证**：用域名或 `192.168.1.97`，先登录
+- **外网 / 局域网验证**：用域名或 `<LOCAL_DEV_HOST>`，先登录
 
 **不推荐**把局域网 IP 加入 `allow_no_auth_hosts`（等效对整网段免鉴权）。若确需调整，编辑 QwenPaw 工作目录下的 `config.json` → `security.allow_no_auth_hosts`，修改后重启 QwenPaw。
 
@@ -211,7 +211,7 @@ print(resp["choices"][0]["message"]["content"])
 ### 6.4 QwenPaw Console
 
 - **免登录**：`http://127.0.0.1:8088/`
-- **需登录**：`http://192.168.1.97:8088/` 或 `http://wow.tempcy.cn:8088/`
+- **需登录**：`http://<LOCAL_DEV_HOST>:8088/` 或 `http://wow.tempcy.cn:8088/`
 
 在对话中粘贴 Bridge 返回的 `status` / `system-parameters` JSON，人工验证排故话术。
 
@@ -311,4 +311,4 @@ A：不冲突。本地固定 `mode = gateway` + Ollama；上线后改为 `orches
 
 ---
 
-*文档版本：2026-07。本机：QwenPaw @ 127.0.0.1:8088（仅 loopback 免鉴权），Caddy @ 192.168.1.97:8088 + wow.tempcy.cn:8088，Ollama qwen3:8b @ 127.0.0.1:11434。*
+*文档版本：2026-07。本机：QwenPaw @ 127.0.0.1:8088（仅 loopback 免鉴权），Caddy @ <LOCAL_DEV_HOST>:8088 + wow.tempcy.cn:8088，Ollama qwen3:8b @ 127.0.0.1:11434。*

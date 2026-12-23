@@ -13,8 +13,7 @@ SUMMARY:原料四烧结损耗强度损耗偏大，现场怀疑秤的问题
 TRANSP:TRANSPARENT
 DTSTART;VALUE=DATE:20191111
 DTEND;VALUE=DATE:20191112
-DESCRIPTION:经过对秤的校准后，重新试验，损耗还是维持在4.5%（正常小于2%）强度达84（正常值范围78-81），现场新事业陈刚更换
- 转鼓后，损耗目前降到2.5%\,\n目前，强度值在81-82.\n烧结中控目前为对强度数据提出异议。
+DESCRIPTION:经过对秤的校准后，重新试验，损耗还是维持在4.5%（正常小于2%）强度达84（正常值范围78-81），现场新事业陈刚更换转鼓后，损耗目前降到2.5%\,\n目前，强度值在81-82.\n烧结中控目前为对强度数据提出异议。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -27,9 +26,7 @@ SUMMARY:原料一台热裂炉，报炉内达到试验温度时，炉壁温度不
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191113T091500
 DTEND;TZID=Asia/Shanghai:20191113T101500
-DESCRIPTION:热裂炉是马弗炉一种，试验温度设定在700℃，现场陆平保修为三面炉壁，有一面炉壁在试验时，亮度明显于其余两壁相差很大，他们
- 怀疑温控有问题\n我们在控制柜中，检查三路加热电路，均正常，即变现为三路均有加热功率输出。\n这样可以证明温控表输出至可控硅，可控硅输出至加热丝
- ，均没有任何问题。
+DESCRIPTION:热裂炉是马弗炉一种，试验温度设定在700℃，现场陆平保修为三面炉壁，有一面炉壁在试验时，亮度明显于其余两壁相差很大，他们怀疑温控有问题\n我们在控制柜中，检查三路加热电路，均正常，即变现为三路均有加热功率输出。\n这样可以证明温控表输出至可控硅，可控硅输出至加热丝，均没有任何问题。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -55,8 +52,7 @@ SUMMARY:宾得烘箱出现过，显示控制板失效
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191114T083000
 DTEND;TZID=Asia/Shanghai:20191114T093000
-DESCRIPTION:目前，这个型号的德国Binder烘箱已经没有备件可用，厂家报价一块显示板2.5万元，一块IO板8000元。\n目前，15
- 50物理、2030、煤焦、原料进厂料、原料常规，均有该品牌烘箱\n后续要继续订购备件
+DESCRIPTION:目前，这个型号的德国Binder烘箱已经没有备件可用，厂家报价一块显示板2.5万元，一块IO板8000元。\n目前，1550物理、2030、煤焦、原料进厂料、原料常规，均有该品牌烘箱\n后续要继续订购备件
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -69,8 +65,7 @@ SUMMARY:原料试验室一台RDI粉化还原温度控制异常
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191112T091500
 DTEND;TZID=Asia/Shanghai:20191112T101500
-DESCRIPTION:经过检查为，热电偶失效，建议现场机电更换热电偶\n原料陆平说，订热电偶是他们的事，装热电偶是我们的事\n武头说，都是他们
- 的事。
+DESCRIPTION:经过检查为，热电偶失效，建议现场机电更换热电偶\n原料陆平说，订热电偶是他们的事，装热电偶是我们的事\n武头说，都是他们的事。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -124,8 +119,7 @@ LAST-MODIFIED:20210401T043219Z
 DTSTAMP:20210401T043219Z
 DTSTART;TZID=Asia/Shanghai:20210330T090000
 SEQUENCE:1
-DESCRIPTION:现场对9台秤放砝码验证，最大一台秤误差为30公斤，显示30.13公斤，在误差范围内。\n1号秤放15公斤砝码显示为14.
- 99公斤。\n1号秤粒度负数-0.04，由残余矿料引起。\n建议改进Citect界面，可远程对晨练表进行仪表复零
+DESCRIPTION:现场对9台秤放砝码验证，最大一台秤误差为30公斤，显示30.13公斤，在误差范围内。\n1号秤放15公斤砝码显示为14.99公斤。\n1号秤粒度负数-0.04，由残余矿料引起。\n建议改进Citect界面，可远程对晨练表进行仪表复零
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20191216T120845
@@ -139,30 +133,10 @@ DTSTART;TZID=Asia/Shanghai:20191216T110000
 DTEND;TZID=Asia/Shanghai:20191216T120000
 DESCRIPTION:订购ABB烘箱循环风马达，陈胤敏 要马达铭牌照片
 LOCATION:
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1692/1692/AhJFd0vSwiHEIyd2mAyhFGhYNrh7
- Q1LY/微信图片_20191216122023.jpg;X-SYNO-FILE-SIZE=88088:http://10.3.167.41:5
- 000/webapi/entry.cgi/微信图片_20191216122023.jpg/?api=SYNO.ShareLink.Downloa
- d&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToke
- n=aHXA69qxo9tBs&file_rel_uri=NaN1692%2F1692%2FAhJFd0vSwiHEIyd2mAyhFGhYNr
- h7Q1LY%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122023.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1692/1692/Fk192d1LaAKEY4VmuWnxxv4UMsoj
- i83C/微信图片_20191216122032.jpg;X-SYNO-FILE-SIZE=62925:http://10.3.167.41:5
- 000/webapi/entry.cgi/微信图片_20191216122032.jpg/?api=SYNO.ShareLink.Downloa
- d&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToke
- n=aHXA69qxo9tBs&file_rel_uri=NaN1692%2F1692%2FFk192d1LaAKEY4VmuWnxxv4UMs
- oji83C%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122032.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1692/1692/v7lcDVJFYj6GI2UxV4gADXUFHqjl
- lurG/微信图片_20191216122037.jpg;X-SYNO-FILE-SIZE=79003:http://10.3.167.41:5
- 000/webapi/entry.cgi/微信图片_20191216122037.jpg/?api=SYNO.ShareLink.Downloa
- d&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToke
- n=aHXA69qxo9tBs&file_rel_uri=NaN1692%2F1692%2Fv7lcDVJFYj6GI2UxV4gADXUFHq
- jllurG%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122037.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1692/1692/uVUrSgpgySqen8MhWe2eX59GuIQP
- qRrF/微信图片_20191216122042.jpg;X-SYNO-FILE-SIZE=89984:http://10.3.167.41:5
- 000/webapi/entry.cgi/微信图片_20191216122042.jpg/?api=SYNO.ShareLink.Downloa
- d&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToke
- n=aHXA69qxo9tBs&file_rel_uri=NaN1692%2F1692%2FuVUrSgpgySqen8MhWe2eX59GuI
- QPqRrF%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122042.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1692/1692/AhJFd0vSwiHEIyd2mAyhFGhYNrh7Q1LY/微信图片_20191216122023.jpg;X-SYNO-FILE-SIZE=88088:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_20191216122023.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1692%2F1692%2FAhJFd0vSwiHEIyd2mAyhFGhYNrh7Q1LY%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122023.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1692/1692/Fk192d1LaAKEY4VmuWnxxv4UMsoji83C/微信图片_20191216122032.jpg;X-SYNO-FILE-SIZE=62925:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_20191216122032.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1692%2F1692%2FFk192d1LaAKEY4VmuWnxxv4UMsoji83C%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122032.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1692/1692/v7lcDVJFYj6GI2UxV4gADXUFHqjllurG/微信图片_20191216122037.jpg;X-SYNO-FILE-SIZE=79003:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_20191216122037.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1692%2F1692%2Fv7lcDVJFYj6GI2UxV4gADXUFHqjllurG%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122037.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1692/1692/uVUrSgpgySqen8MhWe2eX59GuIQPqRrF/微信图片_20191216122042.jpg;X-SYNO-FILE-SIZE=89984:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_20191216122042.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1692%2F1692%2FuVUrSgpgySqen8MhWe2eX59GuIQPqRrF%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122042.jpg
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20210304T135509
@@ -174,11 +148,7 @@ SUMMARY:接上条RDI/RI
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210304T144500
 DTEND;TZID=Asia/Shanghai:20210304T154500
-DESCRIPTION:CO气瓶组供气压力稳定时，仪器内部的减压阀设置到0.4.据仪器厂家大话千野冯工告知，0.2既可以满足设备正常试验要求。\
- n但是，因为存在3台设备以上同时供气，导致总管压力降低，引起设备不能正常试验，所以，目前，有两台RDI还是设置在0.4.\n平时，点检时，并不能
- 直接发现，被设置了0.4，因为，点检时气瓶组供气压力并不是气瓶组满瓶或者管路压力正常的状态，往往观察到是等于0.2，或稍大于0.2\n因为，仪器
- 设备内部的管接头，阀门，都是有设计耐压，而且6台RDI设备中，3台已经连续运行20年，密封件已经老化，稍有过压，极易泄漏CO。\n因为，CO管路
- 供气压力受到1、气瓶组满瓶半瓶的压力影响；2、3台设备同时运行的影响；3、管路粗细的影响，导致，减压阀不能是是0.2%管路
+DESCRIPTION:CO气瓶组供气压力稳定时，仪器内部的减压阀设置到0.4.据仪器厂家大话千野冯工告知，0.2既可以满足设备正常试验要求。\n但是，因为存在3台设备以上同时供气，导致总管压力降低，引起设备不能正常试验，所以，目前，有两台RDI还是设置在0.4.\n平时，点检时，并不能直接发现，被设置了0.4，因为，点检时气瓶组供气压力并不是气瓶组满瓶或者管路压力正常的状态，往往观察到是等于0.2，或稍大于0.2\n因为，仪器设备内部的管接头，阀门，都是有设计耐压，而且6台RDI设备中，3台已经连续运行20年，密封件已经老化，稍有过压，极易泄漏CO。\n因为，CO管路供气压力受到1、气瓶组满瓶半瓶的压力影响；2、3台设备同时运行的影响；3、管路粗细的影响，导致，减压阀不能是是0.2%管路
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -271,12 +241,7 @@ DTSTART;TZID=Asia/Shanghai:20191115T124500
 DTEND;TZID=Asia/Shanghai:20191115T134500
 DESCRIPTION:查看相关试验标准发现为人工制样损耗控制在1%以内，附件中带了此标准电子版\n\n
 LOCATION:
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1518/1518/XCTiV81cC4CIqnNrQpijn40ROlja
- Qu54/GBT8209强度.pdf;X-SYNO-FILE-SIZE=229651:http://10.3.167.41:5000/webap
- i/entry.cgi/GBT8209强度.pdf/?api=SYNO.ShareLink.Download&method=download&v
- ersion=1&app_name=%22SYNO.Cal.Application%22&SynoToken=VsbnZA3MmSH9Y&fil
- e_rel_uri=NaN1518%2F1518%2FXCTiV81cC4CIqnNrQpijn40ROljaQu54%2FGBT8209%E5
- %BC%BA%E5%BA%A6.pdf
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1518/1518/XCTiV81cC4CIqnNrQpijn40ROljaQu54/GBT8209强度.pdf;X-SYNO-FILE-SIZE=229651:http://<UPDATE_NAS>:5000/webapi/entry.cgi/GBT8209强度.pdf/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1518%2F1518%2FXCTiV81cC4CIqnNrQpijn40ROljaQu54%2FGBT8209%E5%BC%BA%E5%BA%A6.pdf
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20191118T164230
@@ -288,9 +253,7 @@ SUMMARY:2050原子吸收计算机报不能开机，重新插拔内存后，设�
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191118T103000
 DTEND;TZID=Asia/Shanghai:20191118T113000
-DESCRIPTION:2050原子吸收分析仪\n有三台，一台为240FS（带FS为计算机控制燃烧的空气流量和乙炔流量）是2015年左右买进的，
- 但是，没怎么用过。外观很新。\n两台为220FS为90年代老设备，设备备件有一些，但是计算机没有做过备份，计算机是windows98系统，\n据
- 2050试验室管理人员所述，试样大多放在ICP上做。所以，也不太用。
+DESCRIPTION:2050原子吸收分析仪\n有三台，一台为240FS（带FS为计算机控制燃烧的空气流量和乙炔流量）是2015年左右买进的，但是，没怎么用过。外观很新。\n两台为220FS为90年代老设备，设备备件有一些，但是计算机没有做过备份，计算机是windows98系统，\n据2050试验室管理人员所述，试样大多放在ICP上做。所以，也不太用。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -303,8 +266,7 @@ SUMMARY:将连铸的一台办公机修好，并送回
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191118T150000
 DTEND;TZID=Asia/Shanghai:20191118T160000
-DESCRIPTION:用邹诚提供的330备机修复的，连铸的那台办公室，检查出为电源失效。\n目前已经淘宝下单，60元买了一个型号为MH596的
- 相同的计算机电源。
+DESCRIPTION:用邹诚提供的330备机修复的，连铸的那台办公室，检查出为电源失效。\n目前已经淘宝下单，60元买了一个型号为MH596的相同的计算机电源。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -356,8 +318,7 @@ SUMMARY:今天凌晨烧结中控又发生自动取样，中控数据收不到的
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191119T010000
 DTEND;TZID=Asia/Shanghai:20191119T020000
-DESCRIPTION:从微信群中，中控@的人来看，目前二烧结中控不知道，出了此类通讯故障，可以找谁解决。\n烧结机长伍英（管四烧结、二烧结、三
- 烧结，级别相当于作业长）已经在上午安排相关人员他们的项目负责人胡滨，着手解决此问题\n\n伍英与我约一次碰面\n
+DESCRIPTION:从微信群中，中控@的人来看，目前二烧结中控不知道，出了此类通讯故障，可以找谁解决。\n烧结机长伍英（管四烧结、二烧结、三烧结，级别相当于作业长）已经在上午安排相关人员他们的项目负责人胡滨，着手解决此问题\n\n伍英与我约一次碰面\n
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -370,8 +331,7 @@ SUMMARY:2030原子吸收分析仪报火焰点燃逐渐变小后自动熄灭的�
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191115T084500
 DTEND;TZID=Asia/Shanghai:20191115T094500
-DESCRIPTION:到达现场检查后发现为，乙炔的流量进行调整，持续点火试验40分钟内没有熄火现象\n原子吸收设备编号 151599\n\n将
- 2030一台显示盗版的windows7计算机激活成正版
+DESCRIPTION:到达现场检查后发现为，乙炔的流量进行调整，持续点火试验40分钟内没有熄火现象\n原子吸收设备编号 151599\n\n将2030一台显示盗版的windows7计算机激活成正版
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -397,8 +357,7 @@ SUMMARY:备份连铸试验室两台德国纳布热硬盘备份
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191113T083000
 DTEND;TZID=Asia/Shanghai:20191113T093000
-DESCRIPTION:还有一台连退的控制计算机没有备份\n该计算机已经连续运行10111小时约1.15年\n\n备份时，原本使用连铸现场的一台
- 办公机做备份用计算机，但是，现场的该计算机关机后，就没法启动了。答应现场委托宝信送修计算机
+DESCRIPTION:还有一台连退的控制计算机没有备份\n该计算机已经连续运行10111小时约1.15年\n\n备份时，原本使用连铸现场的一台办公机做备份用计算机，但是，现场的该计算机关机后，就没法启动了。答应现场委托宝信送修计算机
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -411,17 +370,7 @@ SUMMARY:二三烧结清扫人员沟通
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191119T141500
 DTEND;TZID=Asia/Shanghai:20191119T151500
-DESCRIPTION:2019.11.19 在烧结机长伍英同志的统一协调下，设备部 计量室化学组组长浦工和 烧结清扫作业长李工 ，一同对二三烧
- 结试验室，强度粒度试验部分及其周边点检线路上的清扫进行了确认。\n期间，化学组组长浦工和二三烧结强度粒度试验单元的设备维护点检张辉，向烧结清扫作
- 业长李工和随行人员介绍了二三烧结强度粒度的试验原理及其每个试验部件的大致功能和作用，烧结负责清扫的作业长介绍了清环境清扫的范围和其作业区人员清扫
- 的操作规程。\n双方在相互理解的基础上，共同明确了，清扫人员不向试验设备的皮带上倾倒矿料，不向试验料斗和矿筛中内倾倒矿料。\n双方找到了每一层楼
- 面倾倒矿料的清扫专用排料口，明确了清扫出的矿料从该口倾倒。\n这样在双方领导的共同努力下，解决了清扫找不到排料口，而误将试验矿筛和试验料斗秤作为
- 排料口的尴尬局面。\n\n另外，烧结清扫作业长李工表示，在其作业区清扫人员不断减少的情况下，为了保障试验设备点检人员的安全点检作业，将保证每周一
- 次，对烧结试验室四楼粒度单元周边清扫责任区域进行清扫，对此，作为点检人员表示感谢。\n\n\n设备部 计量室化学组组长浦工和点检张辉，今天对二三
- 烧结矿料湿的问题进行了彻底的调查。\n我们从二三烧结的楼顶，检查到强度试验单元。在落料，破碎，筛分，粒度称量，转鼓，强度称量等试验单元，都没有发
- 现冲水的痕迹和用来冲水的工具。\n但在，非试验单元的主皮带机处发现了，冲水工具和冲水工具。\n据此，我们推测，在试验设备取样时，取样机取到了，冲
- 过水的矿料，这些含水的矿料进入强度，粒度，成分试验系统后，将会附着在设备部件上，导致了仪器设备报出数据严重偏差。严重时，将会导致设备漏电，在试验
- 室的积水地面形成跨步电压，严重时，威胁点检，作业，清扫人员的生命。\n所以，在冲水时，望烧结点检人员，千万三思而后行。
+DESCRIPTION:2019.11.19 在烧结机长伍英同志的统一协调下，设备部 计量室化学组组长浦工和 烧结清扫作业长李工 ，一同对二三烧结试验室，强度粒度试验部分及其周边点检线路上的清扫进行了确认。\n期间，化学组组长浦工和二三烧结强度粒度试验单元的设备维护点检张辉，向烧结清扫作业长李工和随行人员介绍了二三烧结强度粒度的试验原理及其每个试验部件的大致功能和作用，烧结负责清扫的作业长介绍了清环境清扫的范围和其作业区人员清扫的操作规程。\n双方在相互理解的基础上，共同明确了，清扫人员不向试验设备的皮带上倾倒矿料，不向试验料斗和矿筛中内倾倒矿料。\n双方找到了每一层楼面倾倒矿料的清扫专用排料口，明确了清扫出的矿料从该口倾倒。\n这样在双方领导的共同努力下，解决了清扫找不到排料口，而误将试验矿筛和试验料斗秤作为排料口的尴尬局面。\n\n另外，烧结清扫作业长李工表示，在其作业区清扫人员不断减少的情况下，为了保障试验设备点检人员的安全点检作业，将保证每周一次，对烧结试验室四楼粒度单元周边清扫责任区域进行清扫，对此，作为点检人员表示感谢。\n\n\n设备部 计量室化学组组长浦工和点检张辉，今天对二三烧结矿料湿的问题进行了彻底的调查。\n我们从二三烧结的楼顶，检查到强度试验单元。在落料，破碎，筛分，粒度称量，转鼓，强度称量等试验单元，都没有发现冲水的痕迹和用来冲水的工具。\n但在，非试验单元的主皮带机处发现了，冲水工具和冲水工具。\n据此，我们推测，在试验设备取样时，取样机取到了，冲过水的矿料，这些含水的矿料进入强度，粒度，成分试验系统后，将会附着在设备部件上，导致了仪器设备报出数据严重偏差。严重时，将会导致设备漏电，在试验室的积水地面形成跨步电压，严重时，威胁点检，作业，清扫人员的生命。\n所以，在冲水时，望烧结点检人员，千万三思而后行。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -434,25 +383,11 @@ SUMMARY:原料煤焦试验室一台焦质层故障
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191120T143000
 DTEND;TZID=Asia/Shanghai:20191120T160000
-DESCRIPTION:故障现象为，计算机温控电器箱出现无法联机的故障，屏幕上显示 700度，试验时间200分钟。两路加热通道均是此现象。排除为
- 设备热电偶原因。\n与上一次的故障现象相同\n重新插拔温度控制通讯板，工控计算机CPU板，重新开机设备恢复。\n\n另一台胶质层，ps/2鼠标几
- 乎不能用，找一下，看看有没有旧货给他弄一个。
+DESCRIPTION:故障现象为，计算机温控电器箱出现无法联机的故障，屏幕上显示 700度，试验时间200分钟。两路加热通道均是此现象。排除为设备热电偶原因。\n与上一次的故障现象相同\n重新插拔温度控制通讯板，工控计算机CPU板，重新开机设备恢复。\n\n另一台胶质层，ps/2鼠标几乎不能用，找一下，看看有没有旧货给他弄一个。
 LOCATION:
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1545/1545/5ScWptJ9wm3lQfUoe4M1wxMtsJih
- pDMq/201.jpg;X-SYNO-FILE-SIZE=5208997:http://10.3.167.41:5000/webapi/ent
- ry.cgi/201.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&ap
- p_name=%22SYNO.Cal.Application%22&SynoToken=QoXtLEfO1kfTw&file_rel_uri=N
- aN1545%2F1545%2F5ScWptJ9wm3lQfUoe4M1wxMtsJihpDMq%2F201.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1545/1545/2cRJV10AjWgdAkh4PNeBLSEhK9vx
- d31T/202.jpg;X-SYNO-FILE-SIZE=4545280:http://10.3.167.41:5000/webapi/ent
- ry.cgi/202.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&ap
- p_name=%22SYNO.Cal.Application%22&SynoToken=QoXtLEfO1kfTw&file_rel_uri=N
- aN1545%2F1545%2F2cRJV10AjWgdAkh4PNeBLSEhK9vxd31T%2F202.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1545/1545/0oUhxo4OJD9BbFTFoPmVbZM5hAID
- ekYC/203.jpg;X-SYNO-FILE-SIZE=4694804:http://10.3.167.41:5000/webapi/ent
- ry.cgi/203.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&ap
- p_name=%22SYNO.Cal.Application%22&SynoToken=QoXtLEfO1kfTw&file_rel_uri=N
- aN1545%2F1545%2F0oUhxo4OJD9BbFTFoPmVbZM5hAIDekYC%2F203.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1545/1545/5ScWptJ9wm3lQfUoe4M1wxMtsJihpDMq/201.jpg;X-SYNO-FILE-SIZE=5208997:http://<UPDATE_NAS>:5000/webapi/entry.cgi/201.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1545%2F1545%2F5ScWptJ9wm3lQfUoe4M1wxMtsJihpDMq%2F201.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1545/1545/2cRJV10AjWgdAkh4PNeBLSEhK9vxd31T/202.jpg;X-SYNO-FILE-SIZE=4545280:http://<UPDATE_NAS>:5000/webapi/entry.cgi/202.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1545%2F1545%2F2cRJV10AjWgdAkh4PNeBLSEhK9vxd31T%2F202.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1545/1545/0oUhxo4OJD9BbFTFoPmVbZM5hAIDekYC/203.jpg;X-SYNO-FILE-SIZE=4694804:http://<UPDATE_NAS>:5000/webapi/entry.cgi/203.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1545%2F1545%2F0oUhxo4OJD9BbFTFoPmVbZM5hAIDekYC%2F203.jpg
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20191120T163021
@@ -464,20 +399,10 @@ SUMMARY:烧结机长伍英电话询问二烧、三烧、四烧强度偏高
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191120T083000
 DTEND;TZID=Asia/Shanghai:20191120T090000
-DESCRIPTION:三个烧结，目前强度都有偏高，四烧最明显，之前分析出有换过烧结转鼓，\n出鼓入鼓量损耗 从没换鼓之前的4.5%降低至目前，
- 最大损耗2.5% 与之前最好0.6%要大\n通过计算，如果将损耗值控制在1%以下，可以将强度控制在79-81之间（三台烧结机，强度都不会超过83
- ）\n目前，秤都经过校准，没有问题
+DESCRIPTION:三个烧结，目前强度都有偏高，四烧最明显，之前分析出有换过烧结转鼓，\n出鼓入鼓量损耗 从没换鼓之前的4.5%降低至目前，最大损耗2.5% 与之前最好0.6%要大\n通过计算，如果将损耗值控制在1%以下，可以将强度控制在79-81之间（三台烧结机，强度都不会超过83）\n目前，秤都经过校准，没有问题
 LOCATION:
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1546/1546/LMkeJKpqkFxLgxPH0V1jHI9bj052
- LZ33/205.png;X-SYNO-FILE-SIZE=159576:http://10.3.167.41:5000/webapi/entr
- y.cgi/205.png/?api=SYNO.ShareLink.Download&method=download&version=1&app
- _name=%22SYNO.Cal.Application%22&SynoToken=QoXtLEfO1kfTw&file_rel_uri=Na
- N1546%2F1546%2FLMkeJKpqkFxLgxPH0V1jHI9bj052LZ33%2F205.png
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1546/1546/a7Likzm7GBTXm7kyguEXe2Seb5Td
- tF41/206.png;X-SYNO-FILE-SIZE=164268:http://10.3.167.41:5000/webapi/entr
- y.cgi/206.png/?api=SYNO.ShareLink.Download&method=download&version=1&app
- _name=%22SYNO.Cal.Application%22&SynoToken=QoXtLEfO1kfTw&file_rel_uri=Na
- N1546%2F1546%2Fa7Likzm7GBTXm7kyguEXe2Seb5TdtF41%2F206.png
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1546/1546/LMkeJKpqkFxLgxPH0V1jHI9bj052LZ33/205.png;X-SYNO-FILE-SIZE=159576:http://<UPDATE_NAS>:5000/webapi/entry.cgi/205.png/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1546%2F1546%2FLMkeJKpqkFxLgxPH0V1jHI9bj052LZ33%2F205.png
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1546/1546/a7Likzm7GBTXm7kyguEXe2Seb5TdtF41/206.png;X-SYNO-FILE-SIZE=164268:http://<UPDATE_NAS>:5000/webapi/entry.cgi/206.png/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1546%2F1546%2Fa7Likzm7GBTXm7kyguEXe2Seb5TdtF41%2F206.png
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20191121T212917
@@ -502,8 +427,7 @@ SUMMARY:煤焦S632报修说焦炭硫磺做不准
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191126T134500
 DTEND;TZID=Asia/Shanghai:20191126T144500
-DESCRIPTION:因上午没车，邹诚安排下午进厂，下午进厂后发现炉子已经升温，并开始试验，询问班组操作人员后，答曰：现在做煤还可以。\n告知
- ，继续观察，然后就撤了。
+DESCRIPTION:因上午没车，邹诚安排下午进厂，下午进厂后发现炉子已经升温，并开始试验，询问班组操作人员后，答曰：现在做煤还可以。\n告知，继续观察，然后就撤了。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -516,8 +440,7 @@ SUMMARY:原料进厂料昱立干燥箱不能加热
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191129T100000
 DTEND;TZID=Asia/Shanghai:20191129T111500
-DESCRIPTION:高温干燥箱不能加热，经过检查发现为设备内部的型号为CJX2-2510的接触器失效。\n经过组长和专业组长同意淘宝，购买了
- 一个相同型号的品牌为正泰的相同型号接触器
+DESCRIPTION:高温干燥箱不能加热，经过检查发现为设备内部的型号为CJX2-2510的接触器失效。\n经过组长和专业组长同意淘宝，购买了一个相同型号的品牌为正泰的相同型号接触器
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -530,8 +453,7 @@ SUMMARY:煤焦试验室硫磺炉做焦异常
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191129T083000
 DTEND;TZID=Asia/Shanghai:20191129T101500
-DESCRIPTION:将设备加热部件全部冷却后，拆卸设备内外燃烧管后，发现燃烧管内部已经被 燃烧中煤和焦产生的杂质堵塞，更换燃烧内外管，舟档，
- 喷氧管，清理气体管路，重新升温试验\n已经恢复正常\n
+DESCRIPTION:将设备加热部件全部冷却后，拆卸设备内外燃烧管后，发现燃烧管内部已经被 燃烧中煤和焦产生的杂质堵塞，更换燃烧内外管，舟档，喷氧管，清理气体管路，重新升温试验\n已经恢复正常\n
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -570,56 +492,18 @@ SUMMARY:原料煤焦S632维修
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20191211T090000
 DTEND;TZID=Asia/Shanghai:20191211T110000
-DESCRIPTION:S632分析仪在正常试验完成后，设定温度从1350℃降温到500℃时，温度不降反升，从1350 升到1450 最大值。经
- 过检查控温电路，热电偶，没有发现异常，设备运行时，观察固态继电器上的动态输入输入电压，均未发现问题。\n浦辰雨推测，该固态继电器安装在设备的恒温
- 箱上，该632设备长期运行，恒温箱温度加环境温度易导致固态继电器温度过高（即超过70摄氏度）导致固态继电器在这个温度下，性能劣化。导致固态继电器
- 输出端持续满功率或者接近满功率输出，温度过高，直到设计极限温度后降温。\n目前已要求班里操作人员，出现问题时，用手机记录附件中的画面，进一步判断
- ，问题所在
+DESCRIPTION:S632分析仪在正常试验完成后，设定温度从1350℃降温到500℃时，温度不降反升，从1350 升到1450 最大值。经过检查控温电路，热电偶，没有发现异常，设备运行时，观察固态继电器上的动态输入输入电压，均未发现问题。\n浦辰雨推测，该固态继电器安装在设备的恒温箱上，该632设备长期运行，恒温箱温度加环境温度易导致固态继电器温度过高（即超过70摄氏度）导致固态继电器在这个温度下，性能劣化。导致固态继电器输出端持续满功率或者接近满功率输出，温度过高，直到设计极限温度后降温。\n目前已要求班里操作人员，出现问题时，用手机记录附件中的画面，进一步判断，问题所在
 LOCATION:
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/g2Gy3nJAonBo69oLjEEyx9LRpTgo
- PDPa/1.jpg;X-SYNO-FILE-SIZE=261103:http://10.3.167.41:5000/webapi/entry.
- cgi/1.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_nam
- e=%22SYNO.Cal.Application%22&SynoToken=aHXA69qxo9tBs&file_rel_uri=NaN165
- 8%2F1658%2Fg2Gy3nJAonBo69oLjEEyx9LRpTgoPDPa%2F1.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/5f7oKkWOBjODZ4a6QNysGijC4rxs
- Nqlv/2.jpg;X-SYNO-FILE-SIZE=245537:http://10.3.167.41:5000/webapi/entry.
- cgi/2.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_nam
- e=%22SYNO.Cal.Application%22&SynoToken=aHXA69qxo9tBs&file_rel_uri=NaN165
- 8%2F1658%2F5f7oKkWOBjODZ4a6QNysGijC4rxsNqlv%2F2.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/5dUjz1TntoMRBXCohuCZi6OQofzN
- yfq7/3.jpg;X-SYNO-FILE-SIZE=212573:http://10.3.167.41:5000/webapi/entry.
- cgi/3.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_nam
- e=%22SYNO.Cal.Application%22&SynoToken=aHXA69qxo9tBs&file_rel_uri=NaN165
- 8%2F1658%2F5dUjz1TntoMRBXCohuCZi6OQofzNyfq7%2F3.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/6liCNUAmwsj38gawZSc695BRS0kI
- tERP/4.jpg;X-SYNO-FILE-SIZE=214238:http://10.3.167.41:5000/webapi/entry.
- cgi/4.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_nam
- e=%22SYNO.Cal.Application%22&SynoToken=aHXA69qxo9tBs&file_rel_uri=NaN165
- 8%2F1658%2F6liCNUAmwsj38gawZSc695BRS0kItERP%2F4.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/YHT5qLEskR5eFuvyKu9wHp4v91QC
- PCLE/5.jpg;X-SYNO-FILE-SIZE=164641:http://10.3.167.41:5000/webapi/entry.
- cgi/5.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_nam
- e=%22SYNO.Cal.Application%22&SynoToken=aHXA69qxo9tBs&file_rel_uri=NaN165
- 8%2F1658%2FYHT5qLEskR5eFuvyKu9wHp4v91QCPCLE%2F5.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/I4viCRzP5caAiJUM9mSa3g8bUpDC
- OpT9/6.jpg;X-SYNO-FILE-SIZE=129168:http://10.3.167.41:5000/webapi/entry.
- cgi/6.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_nam
- e=%22SYNO.Cal.Application%22&SynoToken=aHXA69qxo9tBs&file_rel_uri=NaN165
- 8%2F1658%2FI4viCRzP5caAiJUM9mSa3g8bUpDCOpT9%2F6.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/C03lCYm2ggYbp846MLUCmLWG73Wd
- ZvdR/7.jpg;X-SYNO-FILE-SIZE=243142:http://10.3.167.41:5000/webapi/entry.
- cgi/7.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_nam
- e=%22SYNO.Cal.Application%22&SynoToken=aHXA69qxo9tBs&file_rel_uri=NaN165
- 8%2F1658%2FC03lCYm2ggYbp846MLUCmLWG73WdZvdR%2F7.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/zrC5ajM3IdOU9cbSHQVFyL9XTYrz
- xDjQ/8.jpg;X-SYNO-FILE-SIZE=253849:http://10.3.167.41:5000/webapi/entry.
- cgi/8.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_nam
- e=%22SYNO.Cal.Application%22&SynoToken=aHXA69qxo9tBs&file_rel_uri=NaN165
- 8%2F1658%2FzrC5ajM3IdOU9cbSHQVFyL9XTYrzxDjQ%2F8.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/g2Gy3nJAonBo69oLjEEyx9LRpTgoPDPa/1.jpg;X-SYNO-FILE-SIZE=261103:http://<UPDATE_NAS>:5000/webapi/entry.cgi/1.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1658%2F1658%2Fg2Gy3nJAonBo69oLjEEyx9LRpTgoPDPa%2F1.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/5f7oKkWOBjODZ4a6QNysGijC4rxsNqlv/2.jpg;X-SYNO-FILE-SIZE=245537:http://<UPDATE_NAS>:5000/webapi/entry.cgi/2.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1658%2F1658%2F5f7oKkWOBjODZ4a6QNysGijC4rxsNqlv%2F2.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/5dUjz1TntoMRBXCohuCZi6OQofzNyfq7/3.jpg;X-SYNO-FILE-SIZE=212573:http://<UPDATE_NAS>:5000/webapi/entry.cgi/3.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1658%2F1658%2F5dUjz1TntoMRBXCohuCZi6OQofzNyfq7%2F3.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/6liCNUAmwsj38gawZSc695BRS0kItERP/4.jpg;X-SYNO-FILE-SIZE=214238:http://<UPDATE_NAS>:5000/webapi/entry.cgi/4.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1658%2F1658%2F6liCNUAmwsj38gawZSc695BRS0kItERP%2F4.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/YHT5qLEskR5eFuvyKu9wHp4v91QCPCLE/5.jpg;X-SYNO-FILE-SIZE=164641:http://<UPDATE_NAS>:5000/webapi/entry.cgi/5.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1658%2F1658%2FYHT5qLEskR5eFuvyKu9wHp4v91QCPCLE%2F5.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/I4viCRzP5caAiJUM9mSa3g8bUpDCOpT9/6.jpg;X-SYNO-FILE-SIZE=129168:http://<UPDATE_NAS>:5000/webapi/entry.cgi/6.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1658%2F1658%2FI4viCRzP5caAiJUM9mSa3g8bUpDCOpT9%2F6.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/C03lCYm2ggYbp846MLUCmLWG73WdZvdR/7.jpg;X-SYNO-FILE-SIZE=243142:http://<UPDATE_NAS>:5000/webapi/entry.cgi/7.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1658%2F1658%2FC03lCYm2ggYbp846MLUCmLWG73WdZvdR%2F7.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/zrC5ajM3IdOU9cbSHQVFyL9XTYrzxDjQ/8.jpg;X-SYNO-FILE-SIZE=253849:http://<UPDATE_NAS>:5000/webapi/entry.cgi/8.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1658%2F1658%2FzrC5ajM3IdOU9cbSHQVFyL9XTYrzxDjQ%2F8.jpg
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:zhanghui@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:zhanghui@local.host";SCHEDULE-STATUS=1.2:mailto:puchenyu@local.hos
- t
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:zhanghui@local.host";SCHEDULE-STATUS=1.2:mailto:puchenyu@local.host
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20191212T085657
@@ -657,11 +541,7 @@ SUMMARY:原料二三烧结成品实验室3\,4\,5号秤故障
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20191213T134500
 DTEND;TZID=Asia/Shanghai:20191213T230000
-DESCRIPTION:原料二三烧结试验室发生3号、4号、5号振动电机无法振动的故障。导致二三烧结成品试验室无法正常运转，强度粒度数据无法正常报
- 出。到达现场后，我们分别对三个振动电机控制器输入振动启动信号，电机均能正常运转排除料斗中的矿料。故障判定为上级PLC未给出排料指令信号。由于上级
- PLC无法打开计算机端应用程序，相关责任维修人员无法观察PLC逻辑程序具体运行步骤。电话咨询厂家后，认为由于料斗秤仪表未给出相关逻辑信号，也会导
- 致PLC程序未满足条件而终止运行。我们检查了相关涉及PLC的称量仪表，均未发现问题。相关PLC维护维修人员，最终更换了控制振动马达的PLC电流信
- 号模块，联机运行设备故障消除。二三烧结成品试验系统正常运行。
+DESCRIPTION:原料二三烧结试验室发生3号、4号、5号振动电机无法振动的故障。导致二三烧结成品试验室无法正常运转，强度粒度数据无法正常报出。到达现场后，我们分别对三个振动电机控制器输入振动启动信号，电机均能正常运转排除料斗中的矿料。故障判定为上级PLC未给出排料指令信号。由于上级PLC无法打开计算机端应用程序，相关责任维修人员无法观察PLC逻辑程序具体运行步骤。电话咨询厂家后，认为由于料斗秤仪表未给出相关逻辑信号，也会导致PLC程序未满足条件而终止运行。我们检查了相关涉及PLC的称量仪表，均未发现问题。相关PLC维护维修人员，最终更换了控制振动马达的PLC电流信号模块，联机运行设备故障消除。二三烧结成品试验系统正常运行。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -676,54 +556,14 @@ DTSTART;TZID=Asia/Shanghai:20191216T100000
 DTEND;TZID=Asia/Shanghai:20191216T113000
 DESCRIPTION:湖南开元仪器的两台煤和焦灰分和挥发份调试，今天进入培训阶段\n\n操作培训很维护培训
 LOCATION:
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1691/1691/QKVRBYmWm88J4gabp58SUa88VyEv
- vOAU/微信图片_20191216122515.jpg;X-SYNO-FILE-SIZE=4839445:http://10.3.167.41
- :5000/webapi/entry.cgi/微信图片_20191216122515.jpg/?api=SYNO.ShareLink.Downl
- oad&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoTo
- ken=aHXA69qxo9tBs&file_rel_uri=NaN1691%2F1691%2FQKVRBYmWm88J4gabp58SUa88
- VyEvvOAU%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122515.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1691/1691/2reqr4ne5ho84yoK1bbNNvwRn5FU
- sl8J/微信图片_20191216122519.jpg;X-SYNO-FILE-SIZE=5134420:http://10.3.167.41
- :5000/webapi/entry.cgi/微信图片_20191216122519.jpg/?api=SYNO.ShareLink.Downl
- oad&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoTo
- ken=aHXA69qxo9tBs&file_rel_uri=NaN1691%2F1691%2F2reqr4ne5ho84yoK1bbNNvwR
- n5FUsl8J%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122519.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1691/1691/1INeyNfY1OGV61Ib5SEQriLh89pi
- DHUK/微信图片_20191216122525.jpg;X-SYNO-FILE-SIZE=4801294:http://10.3.167.41
- :5000/webapi/entry.cgi/微信图片_20191216122525.jpg/?api=SYNO.ShareLink.Downl
- oad&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoTo
- ken=aHXA69qxo9tBs&file_rel_uri=NaN1691%2F1691%2F1INeyNfY1OGV61Ib5SEQriLh
- 89piDHUK%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122525.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1691/1691/BGAWbuquzY8Cc7uzyDMDQP3CNiEN
- 6B2G/微信图片_20191216122528.jpg;X-SYNO-FILE-SIZE=4727433:http://10.3.167.41
- :5000/webapi/entry.cgi/微信图片_20191216122528.jpg/?api=SYNO.ShareLink.Downl
- oad&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoTo
- ken=aHXA69qxo9tBs&file_rel_uri=NaN1691%2F1691%2FBGAWbuquzY8Cc7uzyDMDQP3C
- NiEN6B2G%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122528.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1691/1691/LilNz3J0oNFzJUBkecGcOtv3KbpI
- saBA/微信图片_20191216122532.jpg;X-SYNO-FILE-SIZE=4968742:http://10.3.167.41
- :5000/webapi/entry.cgi/微信图片_20191216122532.jpg/?api=SYNO.ShareLink.Downl
- oad&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoTo
- ken=aHXA69qxo9tBs&file_rel_uri=NaN1691%2F1691%2FLilNz3J0oNFzJUBkecGcOtv3
- KbpIsaBA%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122532.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1691/1691/EIAzKxk5U7zbpaDcOeKEMJ6NhiM2
- oHYa/微信图片_20191216122536.jpg;X-SYNO-FILE-SIZE=4856428:http://10.3.167.41
- :5000/webapi/entry.cgi/微信图片_20191216122536.jpg/?api=SYNO.ShareLink.Downl
- oad&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoTo
- ken=aHXA69qxo9tBs&file_rel_uri=NaN1691%2F1691%2FEIAzKxk5U7zbpaDcOeKEMJ6N
- hiM2oHYa%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122536.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1691/1691/Jv7Eukg6pLTIJJg3Eidz32cg1kt9
- ORVT/微信图片_20191216122540.jpg;X-SYNO-FILE-SIZE=4839435:http://10.3.167.41
- :5000/webapi/entry.cgi/微信图片_20191216122540.jpg/?api=SYNO.ShareLink.Downl
- oad&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoTo
- ken=aHXA69qxo9tBs&file_rel_uri=NaN1691%2F1691%2FJv7Eukg6pLTIJJg3Eidz32cg
- 1kt9ORVT%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122540.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1691/1691/G8zm5SfvJgLvfKxCDHdJBtViOGoV
- rHKt/微信图片_20191216122544.jpg;X-SYNO-FILE-SIZE=4801918:http://10.3.167.41
- :5000/webapi/entry.cgi/微信图片_20191216122544.jpg/?api=SYNO.ShareLink.Downl
- oad&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoTo
- ken=aHXA69qxo9tBs&file_rel_uri=NaN1691%2F1691%2FG8zm5SfvJgLvfKxCDHdJBtVi
- OGoVrHKt%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122544.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1691/1691/QKVRBYmWm88J4gabp58SUa88VyEvvOAU/微信图片_20191216122515.jpg;X-SYNO-FILE-SIZE=4839445:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_20191216122515.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1691%2F1691%2FQKVRBYmWm88J4gabp58SUa88VyEvvOAU%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122515.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1691/1691/2reqr4ne5ho84yoK1bbNNvwRn5FUsl8J/微信图片_20191216122519.jpg;X-SYNO-FILE-SIZE=5134420:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_20191216122519.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1691%2F1691%2F2reqr4ne5ho84yoK1bbNNvwRn5FUsl8J%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122519.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1691/1691/1INeyNfY1OGV61Ib5SEQriLh89piDHUK/微信图片_20191216122525.jpg;X-SYNO-FILE-SIZE=4801294:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_20191216122525.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1691%2F1691%2F1INeyNfY1OGV61Ib5SEQriLh89piDHUK%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122525.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1691/1691/BGAWbuquzY8Cc7uzyDMDQP3CNiEN6B2G/微信图片_20191216122528.jpg;X-SYNO-FILE-SIZE=4727433:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_20191216122528.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1691%2F1691%2FBGAWbuquzY8Cc7uzyDMDQP3CNiEN6B2G%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122528.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1691/1691/LilNz3J0oNFzJUBkecGcOtv3KbpIsaBA/微信图片_20191216122532.jpg;X-SYNO-FILE-SIZE=4968742:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_20191216122532.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1691%2F1691%2FLilNz3J0oNFzJUBkecGcOtv3KbpIsaBA%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122532.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1691/1691/EIAzKxk5U7zbpaDcOeKEMJ6NhiM2oHYa/微信图片_20191216122536.jpg;X-SYNO-FILE-SIZE=4856428:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_20191216122536.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1691%2F1691%2FEIAzKxk5U7zbpaDcOeKEMJ6NhiM2oHYa%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122536.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1691/1691/Jv7Eukg6pLTIJJg3Eidz32cg1kt9ORVT/微信图片_20191216122540.jpg;X-SYNO-FILE-SIZE=4839435:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_20191216122540.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1691%2F1691%2FJv7Eukg6pLTIJJg3Eidz32cg1kt9ORVT%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122540.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1691/1691/G8zm5SfvJgLvfKxCDHdJBtViOGoVrHKt/微信图片_20191216122544.jpg;X-SYNO-FILE-SIZE=4801918:http://<UPDATE_NAS>:5000/webapi/entry.cgi/微信图片_20191216122544.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1691%2F1691%2FG8zm5SfvJgLvfKxCDHdJBtViOGoVrHKt%2F%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20191216122544.jpg
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200108T214054
@@ -737,8 +577,7 @@ DTSTART;TZID=Asia/Shanghai:20200109T090000
 DTEND;TZID=Asia/Shanghai:20200109T170000
 DESCRIPTION:
 LOCATION:上海市 中冶赛迪上海工程技术公司
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=上海市 中冶赛迪上海工程技术公司:geo:31.39
- 3708,121.493375
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-TITLE=上海市 中冶赛迪上海工程技术公司:geo:31.393708,121.493375
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200108T214202
@@ -752,8 +591,7 @@ DTSTART;TZID=Asia/Shanghai:20200110T090000
 DTEND;TZID=Asia/Shanghai:20200110T170000
 DESCRIPTION:
 LOCATION:上海市 中冶赛迪上海工程技术公司
-X-APPLE-STRUCTURED-LOCATION;X-TITLE=上海市 中冶赛迪上海工程技术公司;VALUE=URI;VALUE=URI
- :geo:31.393708,121.493375
+X-APPLE-STRUCTURED-LOCATION;X-TITLE=上海市 中冶赛迪上海工程技术公司;VALUE=URI;VALUE=URI:geo:31.393708,121.493375
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200502T100534
@@ -830,8 +668,7 @@ SUMMARY:原料常规试验室烘箱维修
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200521T133000
 DTEND;TZID=Asia/Shanghai:20200521T143000
-DESCRIPTION:原料常规试验室两台高温烘箱，无法加热\n经过检查，发现为一台为固态继电器失效，更换固态继电器后，设备恢复\n一台为热继电
- 器过载，调整相关设置后，设备恢复
+DESCRIPTION:原料常规试验室两台高温烘箱，无法加热\n经过检查，发现为一台为固态继电器失效，更换固态继电器后，设备恢复\n一台为热继电器过载，调整相关设置后，设备恢复
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -909,8 +746,7 @@ SUMMARY:原料四烧结抢修
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200529T091500
 DTEND;TZID=Asia/Shanghai:20200530T014500
-DESCRIPTION:原料四烧结成品试验室强度偏差，烧结中控认为强度异常是试验室设备引起，经过检查设备没有异常。直至12小时后，数据恢复正常，
- 期间设备没有经过调整
+DESCRIPTION:原料四烧结成品试验室强度偏差，烧结中控认为强度异常是试验室设备引起，经过检查设备没有异常。直至12小时后，数据恢复正常，期间设备没有经过调整
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -1313,8 +1149,7 @@ SUMMARY:原料三烧结2号秤异常
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200717T100000
 DTEND;TZID=Asia/Shanghai:20200717T110000
-DESCRIPTION:2号秤内烧结矿试验样在规定时间内无法排空，经过检查发现为震动电机上料槽变形严重。\n但是，每次秤量试验时，系统都会将秤复
- 位成零，目前不影响秤量试验，下周开单子给中冶，更换料槽备件。
+DESCRIPTION:2号秤内烧结矿试验样在规定时间内无法排空，经过检查发现为震动电机上料槽变形严重。\n但是，每次秤量试验时，系统都会将秤复位成零，目前不影响秤量试验，下周开单子给中冶，更换料槽备件。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -1418,8 +1253,7 @@ SUMMARY:三烧结2号减量秤软件设置维护
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200724T103000
 DTEND;TZID=Asia/Shanghai:20200724T113000
-DESCRIPTION:2号减量秤在试验周期内排料不彻底，有余料在排料槽内，分析原因为，设备被槽内坑洼的结构阻挡，虽然能排料，但是在原来设定30
- 秒内排不干净，目前，设置成70秒，逐步观察是否能排净\n
+DESCRIPTION:2号减量秤在试验周期内排料不彻底，有余料在排料槽内，分析原因为，设备被槽内坑洼的结构阻挡，虽然能排料，但是在原来设定30秒内排不干净，目前，设置成70秒，逐步观察是否能排净\n
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -1497,10 +1331,7 @@ SUMMARY:煤焦基氏奥亚炉厂家检修
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200811T100000
 DTEND;TZID=Asia/Shanghai:20200811T140000
-DESCRIPTION:煤焦试验室两台基氏炉无法正常试验，检查后发现为设备的编码器损坏。通过加热曲线看出设备受电压波动异常大。厂家工程认为，编码
- 器对设备供电电压敏感导致设备的编码器部件损坏。\n一台基氏炉，马达旋转异常，通过相同设备的马达电容器的互换验证，证明为马达启动电容损坏，厂家建议
- 更换电容器。\n一台奥亚试验仪一个传感器输出数据曲线异常，判断为设备的传感器已经失效。该设备的另一臂传感器数据中，软件对结果数据的判断异常。判定
- 为，该设备的软件存在异常，需要咨询美国工程师才能对软件进行修改。
+DESCRIPTION:煤焦试验室两台基氏炉无法正常试验，检查后发现为设备的编码器损坏。通过加热曲线看出设备受电压波动异常大。厂家工程认为，编码器对设备供电电压敏感导致设备的编码器部件损坏。\n一台基氏炉，马达旋转异常，通过相同设备的马达电容器的互换验证，证明为马达启动电容损坏，厂家建议更换电容器。\n一台奥亚试验仪一个传感器输出数据曲线异常，判断为设备的传感器已经失效。该设备的另一臂传感器数据中，软件对结果数据的判断异常。判定为，该设备的软件存在异常，需要咨询美国工程师才能对软件进行修改。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -1630,8 +1461,7 @@ SUMMARY:煤焦SCO炉加温异常
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200811T100000
 DTEND;TZID=Asia/Shanghai:20200811T134500
-DESCRIPTION:SCO炉1号炉加热异常在8-10找到原因后，由新事业公司修复加热炉加热棒附近的电路。因8-10操作人员下班，没有进行验证
- 试验。\n于今天进行验证试验，通过6个小时的加温实验，证明设备异常已经消除，设备工作正常。
+DESCRIPTION:SCO炉1号炉加热异常在8-10找到原因后，由新事业公司修复加热炉加热棒附近的电路。因8-10操作人员下班，没有进行验证试验。\n于今天进行验证试验，通过6个小时的加温实验，证明设备异常已经消除，设备工作正常。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -1787,10 +1617,7 @@ SUMMARY:2050原子吸收故障
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200903T093000
 DTEND;TZID=Asia/Shanghai:20200903T163000
-DESCRIPTION:一台原子吸收分析仪，电脑启动时间过长，无法进行试验，尝试跟换硬盘，重新导数据，故障依旧，准备明日重装操作系统\n一台原子
- 吸收，报GPIB故障，从2030拿了gpib备件跟换后，故障消除。\n因无法正常启动的计算机是windows98操作系统，而且，后期要做笑气分析
- 。目前将两台win98计算机互换，可以连接使用。\n2050压缩空暂停至9月中旬，所以，我们将我们楼里的空压机，借给他们用。\n\n因可用的用于
- 安装windows98的计算机缺失，建议淘宝购入2台作为备机\n备机的价格在300-500元左右
+DESCRIPTION:一台原子吸收分析仪，电脑启动时间过长，无法进行试验，尝试跟换硬盘，重新导数据，故障依旧，准备明日重装操作系统\n一台原子吸收，报GPIB故障，从2030拿了gpib备件跟换后，故障消除。\n因无法正常启动的计算机是windows98操作系统，而且，后期要做笑气分析。目前将两台win98计算机互换，可以连接使用。\n2050压缩空暂停至9月中旬，所以，我们将我们楼里的空压机，借给他们用。\n\n因可用的用于安装windows98的计算机缺失，建议淘宝购入2台作为备机\n备机的价格在300-500元左右
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -1829,8 +1656,7 @@ SUMMARY:原料进厂料天平秤帮忙看了一下
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200824T103000
 DTEND;TZID=Asia/Shanghai:20200824T110000
-DESCRIPTION:300系机器人旁梅特勒天平秤，薛维东说称不准，帮忙看一下。\n笔记本电脑没有装好com串口到USb的驱动，\n建议薛维东
- 自行安装驱动后，再试
+DESCRIPTION:300系机器人旁梅特勒天平秤，薛维东说称不准，帮忙看一下。\n笔记本电脑没有装好com串口到USb的驱动，\n建议薛维东自行安装驱动后，再试
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -2064,8 +1890,7 @@ SUMMARY:原料四烧结一号秤检修
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200831T110000
 DTEND;TZID=Asia/Shanghai:20200831T131500
-DESCRIPTION:将一号秤的挡板螺栓全部换成防退弹垫的螺栓，防止变形松动\n\n下午又去了一次，报1号秤故障，检查为设备的位置开关没有到位
- ，调整后设备故障消除
+DESCRIPTION:将一号秤的挡板螺栓全部换成防退弹垫的螺栓，防止变形松动\n\n下午又去了一次，报1号秤故障，检查为设备的位置开关没有到位，调整后设备故障消除
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -2078,8 +1903,7 @@ SUMMARY:原料三烧结8号秤和9号秤检修
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200901T091500
 DTEND;TZID=Asia/Shanghai:20200901T154500
-DESCRIPTION:烧结定修8小时，对主皮带上方的8号秤，9号秤进行检修\n\n由于本次定修时间短、准备不充分，三烧结试验室料斗秤的检修项目
- 决定取消。\n11月份烧结分厂还有一次20小时的定修，到时计量室发工事联络单给烧结分厂，检化验项目进入烧结分厂检修计划安排
+DESCRIPTION:烧结定修8小时，对主皮带上方的8号秤，9号秤进行检修\n\n由于本次定修时间短、准备不充分，三烧结试验室料斗秤的检修项目决定取消。\n11月份烧结分厂还有一次20小时的定修，到时计量室发工事联络单给烧结分厂，检化验项目进入烧结分厂检修计划安排
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -2092,9 +1916,7 @@ SUMMARY:2050原子吸收分析仪打印机故障
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200901T101500
 DTEND;TZID=Asia/Shanghai:20200901T131500
-DESCRIPTION:现场报：打印机无法打印，通电后无任何反应\n\n去现场确认是否修\, 现场确认后，打印机故障属实，开机仅有内部动作声音，
- 但是，与计算机联机失败；打印机机上指示灯无任何反应\n\n委托送修单已经做好，请示领导是否送修\n不修了，直接订购的新的打印机，从pscs中选型
- 了lq-680KII
+DESCRIPTION:现场报：打印机无法打印，通电后无任何反应\n\n去现场确认是否修\, 现场确认后，打印机故障属实，开机仅有内部动作声音，但是，与计算机联机失败；打印机机上指示灯无任何反应\n\n委托送修单已经做好，请示领导是否送修\n不修了，直接订购的新的打印机，从pscs中选型了lq-680KII
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -2120,8 +1942,7 @@ SUMMARY:2030两台原子吸收分析仪点火故障
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200903T161500
 DTEND;TZID=Asia/Shanghai:20200903T171500
-DESCRIPTION:因今天2030试验室有跳电事故的发生，所以，原子吸收及其空压机都有冲击，无法点火的原因是应为空压机的压力没有到0.5Mp
- a所导致。重新启动空压机使压力到达标准区间，空压机点火正常。
+DESCRIPTION:因今天2030试验室有跳电事故的发生，所以，原子吸收及其空压机都有冲击，无法点火的原因是应为空压机的压力没有到0.5Mpa所导致。重新启动空压机使压力到达标准区间，空压机点火正常。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -2134,8 +1955,7 @@ SUMMARY:使用DOM固态硬盘重装了2050两台原子吸收软件
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200904T084500
 DTEND;TZID=Asia/Shanghai:20200904T140000
-DESCRIPTION:使用不同的dom硬盘，安装了两台原子吸收的windows98 操作系统及软件，一台工控机备两台原吸电脑。\n因下午车在现
- 场无法拉进去与设备联调。
+DESCRIPTION:使用不同的dom硬盘，安装了两台原子吸收的windows98 操作系统及软件，一台工控机备两台原吸电脑。\n因下午车在现场无法拉进去与设备联调。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -2305,7 +2125,6 @@ TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200917T113000
 DTEND;TZID=Asia/Shanghai:20200917T123000
 DESCRIPTION:新拼凑出的马弗炉，有不升温的问题。经过检查是操作人员不会设置\n新拼凑出的马弗炉，位置开关没有接导致不能升温，让机电解决
- 
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -2344,8 +2163,7 @@ SUMMARY:原料煤焦试验室马弗炉异常
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200918T130000
 DTEND;TZID=Asia/Shanghai:20200918T190000
-DESCRIPTION:煤焦试验室马弗炉报升温至800度左右，设备就会自动降温。怀疑热电偶出现问题，但是，机电点检更换热电偶后，设备故障依旧。经
- 过检查发现为设备的温控系统，报警温度被设定的过低。\n为此，拍摄操作检查温控表的的视频后，发送班组报修群，供操作人员班助学习。
+DESCRIPTION:煤焦试验室马弗炉报升温至800度左右，设备就会自动降温。怀疑热电偶出现问题，但是，机电点检更换热电偶后，设备故障依旧。经过检查发现为设备的温控系统，报警温度被设定的过低。\n为此，拍摄操作检查温控表的的视频后，发送班组报修群，供操作人员班助学习。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -2384,8 +2202,7 @@ SUMMARY:原料煤焦试验室S632温度校准
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200922T084500
 DTEND;TZID=Asia/Shanghai:20200922T131500
-DESCRIPTION:煤焦试验室S632温度，现场报用肉眼观察，炉膛亮度与碳氢氮带硫有差异。经过现场检查发现为，校准页面，被设置成偏差-102
- ，导致加热温度与实际温度纯在偏差。\n恢复原有的备份的校准文件后，该现象消除
+DESCRIPTION:煤焦试验室S632温度，现场报用肉眼观察，炉膛亮度与碳氢氮带硫有差异。经过现场检查发现为，校准页面，被设置成偏差-102，导致加热温度与实际温度纯在偏差。\n恢复原有的备份的校准文件后，该现象消除
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -2398,8 +2215,7 @@ SUMMARY:煤焦一台工业分析仪不停升降故障
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200922T094500
 DTEND;TZID=Asia/Shanghai:20200922T104500
-DESCRIPTION:设备在保修期内，工程师微信给出了解决方案。建议我们维护人员先处理，处理不了，节后上门。因有备用设备，该设备目前啊处于停用
- 状态
+DESCRIPTION:设备在保修期内，工程师微信给出了解决方案。建议我们维护人员先处理，处理不了，节后上门。因有备用设备，该设备目前啊处于停用状态
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -2439,7 +2255,6 @@ TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200924T140000
 DTEND;TZID=Asia/Shanghai:20200924T143000
 DESCRIPTION:雷春光到现场后，让我开备件柜提供备件\n报警仪耗材部分仅剩下两个，没有我们计量室没有订备件。\n陆平说，目前备件没人管。
- 
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -2478,8 +2293,7 @@ SUMMARY:2050原子吸收分析仪计算机故障
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200925T090000
 DTEND;TZID=Asia/Shanghai:20200925T100000
-DESCRIPTION:计算机安装windows98操作系统，该计算机已经送宝信维修过，用了一个月，又出现故障。\n跟换备机后，设备恢复正常\n
- 附：因备机存放时间长，也插拔了好久，才能启动\n 能安装windows98的计算机，已经没有备机了
+DESCRIPTION:计算机安装windows98操作系统，该计算机已经送宝信维修过，用了一个月，又出现故障。\n跟换备机后，设备恢复正常\n附：因备机存放时间长，也插拔了好久，才能启动\n 能安装windows98的计算机，已经没有备机了
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -2492,8 +2306,7 @@ SUMMARY:煤焦旧工业分析仪托盘不能升降故障
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200925T133000
 DTEND;TZID=Asia/Shanghai:20200925T143000
-DESCRIPTION:升降马达不嫩正常工作。没有备件，已通知厂家，来维修保内工业分析仪时，一同解决该问题。\n也是，让煤焦班组人员，尽可能使用
- 保内的两台相同型号的设备，以便尽早发现问题。
+DESCRIPTION:升降马达不嫩正常工作。没有备件，已通知厂家，来维修保内工业分析仪时，一同解决该问题。\n也是，让煤焦班组人员，尽可能使用保内的两台相同型号的设备，以便尽早发现问题。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -2506,8 +2319,7 @@ SUMMARY:三烧结试验室5号、6号减量秤更换橡皮支撑件
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200924T093000
 DTEND;TZID=Asia/Shanghai:20200924T103000
-DESCRIPTION:将支撑件由原来的20直径更换成25直径，以增加秤体的稳定性\n\n烧结的称量可以达到30-50公斤，但是日常检查的砝码仅
- 有10公斤和20公斤，需要增加砝码，已近向陆平口头提出
+DESCRIPTION:将支撑件由原来的20直径更换成25直径，以增加秤体的稳定性\n\n烧结的称量可以达到30-50公斤，但是日常检查的砝码仅有10公斤和20公斤，需要增加砝码，已近向陆平口头提出
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -2533,8 +2345,7 @@ SUMMARY:煤焦试验室CHN628-S分析仪恒温箱超温故障
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20200924T120000
 DTEND;TZID=Asia/Shanghai:20200924T130000
-DESCRIPTION:对恒温箱出口风扇网罩进行清灰，用鼓风机对CHN628和S分析部分进行清灰。重新开机设备正常。\n包括控制计算机内部清灰\
- n\n运行2天，数据及分析速度正常
+DESCRIPTION:对恒温箱出口风扇网罩进行清灰，用鼓风机对CHN628和S分析部分进行清灰。重新开机设备正常。\n包括控制计算机内部清灰\n\n运行2天，数据及分析速度正常
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -2794,8 +2605,7 @@ SUMMARY:厚板试验室力恒高温烘箱厂家调试
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20201021T094500
 DTEND;TZID=Asia/Shanghai:20201021T150000
-DESCRIPTION:原装的电源线没有接地。提供的是IEC320 C21欧标电源线，没有接地（设备为全金属外壳）。\n建议换成有接地的电源线。
- \n原IEC320 C21为16安培的电源线，换得电源线为 国标三眼10A转C21.\n设备的额定功率为2000w，所以，换成10A的电源线。
+DESCRIPTION:原装的电源线没有接地。提供的是IEC320 C21欧标电源线，没有接地（设备为全金属外壳）。\n建议换成有接地的电源线。\n原IEC320 C21为16安培的电源线，换得电源线为 国标三眼10A转C21.\n设备的额定功率为2000w，所以，换成10A的电源线。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -3341,8 +3151,7 @@ SUMMARY:更换四烧结气路软管
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20201204T103000
 DTEND;TZID=Asia/Shanghai:20201204T113000
-DESCRIPTION:跟换 气路总管，8号，9号，1号秤软管，换下来的管子发现大量砂眼\n目前有接头存在漏气，暂时用生料带堵漏，需要重新购买接
- 头
+DESCRIPTION:跟换 气路总管，8号，9号，1号秤软管，换下来的管子发现大量砂眼\n目前有接头存在漏气，暂时用生料带堵漏，需要重新购买接头
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -3394,9 +3203,7 @@ SUMMARY:原料3烧结检修多项内容
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20201208T083000
 DTEND;TZID=Asia/Shanghai:20201208T194800
-DESCRIPTION:1、原料3烧结成品试验室，5号称螺栓断裂取出断裂的螺栓，重新安装后，设备恢复\n2、2号秤，排料槽底部变形严重，进行简单
- 整型\n3、1、2、3、4、5跟换支撑减震件\n4、1号秤，底部开关挡板螺栓紧固\n5、3号秤排料槽与其他挡板设备接触，造成设备精度偏差，切割边
- 缘后，设备恢复
+DESCRIPTION:1、原料3烧结成品试验室，5号称螺栓断裂取出断裂的螺栓，重新安装后，设备恢复\n2、2号秤，排料槽底部变形严重，进行简单整型\n3、1、2、3、4、5跟换支撑减震件\n4、1号秤，底部开关挡板螺栓紧固\n5、3号秤排料槽与其他挡板设备接触，造成设备精度偏差，切割边缘后，设备恢复
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -3604,8 +3411,7 @@ SUMMARY:煤焦奥亚计算机故障
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210104T090000
 DTEND;TZID=Asia/Shanghai:20210104T113000
-DESCRIPTION:显示为无效的端口，通过检查BIOS，发现为主板失电后，配置丢失，重新配置串口参数，设备恢复正常。\n该主板电池为松下 2
- 330锂电池，根据电池相关参数，查询到，该电池可以充电。目前，断电后，没有发生断电现象，继续观察，如再发生断电丢BIOS配置参数，就跟换电池
+DESCRIPTION:显示为无效的端口，通过检查BIOS，发现为主板失电后，配置丢失，重新配置串口参数，设备恢复正常。\n该主板电池为松下 2330锂电池，根据电池相关参数，查询到，该电池可以充电。目前，断电后，没有发生断电现象，继续观察，如再发生断电丢BIOS配置参数，就跟换电池
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -3761,8 +3567,7 @@ SUMMARY:2030安捷伦原吸订购协议交流
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210112T120000
 DTEND;TZID=Asia/Shanghai:20210112T130000
-DESCRIPTION:原子吸收增加老原吸软件升级及电脑升级的要求，新原吸采用GPIB-usb-HS接口与设备连接\n增加三套计算机用于更新老原
- 吸\n协议修改中，尚未签字定论
+DESCRIPTION:原子吸收增加老原吸软件升级及电脑升级的要求，新原吸采用GPIB-usb-HS接口与设备连接\n增加三套计算机用于更新老原吸\n协议修改中，尚未签字定论
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -3827,8 +3632,7 @@ SUMMARY:电工钢一台退火炉温控程序走到降温阶段就停止
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210113T100000
 DTEND;TZID=Asia/Shanghai:20210113T110000
-DESCRIPTION:更换主控KP1000C温控表，重新设定程序，升温测试24小时，14日早上10时会有结果\n\n14日早上，微信回复，设备
- 已经恢复正常
+DESCRIPTION:更换主控KP1000C温控表，重新设定程序，升温测试24小时，14日早上10时会有结果\n\n14日早上，微信回复，设备已经恢复正常
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -3882,8 +3686,7 @@ SUMMARY:原料四烧结强度偏差，7号秤粉率偏大
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210122T090000
 DTEND;TZID=Asia/Shanghai:20210122T100000
-DESCRIPTION:经过检查发现为上次进水的，尚未干透，仍有残余矿料混入试验系统。对料斗秤及将量秤的进行清理后，均无任何效果，等待自然干燥恢
- 复正常
+DESCRIPTION:经过检查发现为上次进水的，尚未干透，仍有残余矿料混入试验系统。对料斗秤及将量秤的进行清理后，均无任何效果，等待自然干燥恢复正常
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4156,9 +3959,7 @@ SUMMARY:原料烧结与原料作业长商讨
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210209T131500
 DTEND;TZID=Asia/Shanghai:20210209T160000
-DESCRIPTION:1、将判定系统的设置在L2，即设上限和下限，由原料技术员牵头\n2、增加砝码，每个烧结50公斤，将砝样品发给顾作\n3、
- 整套系统的校准方法，使用标准样品，检验烧结的准确性\n4、将四烧结摄像头修复，并将三烧和四烧的摄像头全部上网，通过主干网和VPN都可以查看\n5
- 、设备异常，共同到场。如涉及到我，单独发给原料作业长，机电和仪表共同到场\n\n
+DESCRIPTION:1、将判定系统的设置在L2，即设上限和下限，由原料技术员牵头\n2、增加砝码，每个烧结50公斤，将砝样品发给顾作\n3、整套系统的校准方法，使用标准样品，检验烧结的准确性\n4、将四烧结摄像头修复，并将三烧和四烧的摄像头全部上网，通过主干网和VPN都可以查看\n5、设备异常，共同到场。如涉及到我，单独发给原料作业长，机电和仪表共同到场\n\n
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4236,8 +4037,7 @@ SUMMARY:1550化学岛津AA 7000 原吸灯不亮
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210218T083000
 DTEND;TZID=Asia/Shanghai:20210218T131500
-DESCRIPTION:检查发现为4.5.6号位，没有电压供应，1.2.3号位电压正常167VDC\n检查电源板保险丝正常。\n询问岛津400 
- ，说需工程师上门诊断故障\n\n乙炔阀位置不能正确检测，插拔紧固CPU板信号接口，测试通过，消除报错
+DESCRIPTION:检查发现为4.5.6号位，没有电压供应，1.2.3号位电压正常167VDC\n检查电源板保险丝正常。\n询问岛津400 ，说需工程师上门诊断故障\n\n乙炔阀位置不能正确检测，插拔紧固CPU板信号接口，测试通过，消除报错
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4250,8 +4050,7 @@ SUMMARY:煤焦保修CHN628-S无法加温
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210218T133000
 DTEND;TZID=Asia/Shanghai:20210218T143000
-DESCRIPTION:现场发现为CHN628主机上，电源开关没有开启，开启后，设备恢复正常。从软件显示为2021-2-13日0点53分后，没有
- 做过试验
+DESCRIPTION:现场发现为CHN628主机上，电源开关没有开启，开启后，设备恢复正常。从软件显示为2021-2-13日0点53分后，没有做过试验
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4264,8 +4063,7 @@ SUMMARY:西三标富士电波膨胀仪不能抽真空
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210218T161500
 DTEND;TZID=Asia/Shanghai:20210218T171500
-DESCRIPTION:真空腔体的检测器脱落，安装回原处，用扎带紧固，可以抽真空。并按照厂家建议，将面板上COOL CONTROL 下的GAS 
- STOP ADJ. 由2.5调整到2.0\n用户明天继续试验观察
+DESCRIPTION:真空腔体的检测器脱落，安装回原处，用扎带紧固，可以抽真空。并按照厂家建议，将面板上COOL CONTROL 下的GAS STOP ADJ. 由2.5调整到2.0\n用户明天继续试验观察
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4370,11 +4168,7 @@ SUMMARY:原料常规RDI分析仪，仪表控制柜盖板开启，顾作询问
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210304T121500
 DTEND;TZID=Asia/Shanghai:20210304T131500
-DESCRIPTION:原料常规RDI分析仪，仪表控制柜盖板开启，顾作建议盖上，并在控制柜内部加装排风扇。但是，此柜中已经有排风扇，而且是处于正
- 常运行状态\n1、仪表控制柜盖板是之前原料班组自行开启。据称，在试验室时，控制柜中的CO报警仪会报警，而开启后不会报警。\n2、RDI/RI分析
- 仪目前隐含存在的问题：\n1）、CO供气管道气瓶组，供气主管路与进入6台在用的RDI/RI分析仪外观粗细相同。\n        3台以上设备同
- 时供气时，CO供气总管压力会受到影响，严重时，导致控制柜内部的质量流量计，无法保持设定CO流量值，导致设备无法正常试验。\n1）、目前，进入分析
- 仪内部的CO压力受仪器内部的减压阀控制，目前，在CO气瓶组供气压力稳，写不下了另起一项
+DESCRIPTION:原料常规RDI分析仪，仪表控制柜盖板开启，顾作建议盖上，并在控制柜内部加装排风扇。但是，此柜中已经有排风扇，而且是处于正常运行状态\n1、仪表控制柜盖板是之前原料班组自行开启。据称，在试验室时，控制柜中的CO报警仪会报警，而开启后不会报警。\n2、RDI/RI分析仪目前隐含存在的问题：\n1）、CO供气管道气瓶组，供气主管路与进入6台在用的RDI/RI分析仪外观粗细相同。\n        3台以上设备同时供气时，CO供气总管压力会受到影响，严重时，导致控制柜内部的质量流量计，无法保持设定CO流量值，导致设备无法正常试验。\n1）、目前，进入分析仪内部的CO压力受仪器内部的减压阀控制，目前，在CO气瓶组供气压力稳，写不下了另起一项
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4387,10 +4181,7 @@ SUMMARY:原料CO报警仪相关备件订货信息给顾作 下次去备件给他
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210222T120000
 DTEND;TZID=Asia/Shanghai:20210222T130000
-DESCRIPTION:C3611615 气体（O2）检测器 GD-70D(OSU-8078)O2\n\nC3611616  气体（CO）检测器
-  GD-70D（配 CO 传感器）\n\nC3123487  CO气体报警仪 SD-1EC(CO) (0-150ppm)\n\nC3102710
-  气体分析器/监视器；型号规格：RM-5003(RM-5000)\n\nC2740561 气体传感器；型号规格：ESU-23 主机型号：GD-7
- 0D\n\n下次\n\n\n\nC3635833 氧气传感器  气体传感器\;型号规格:OSU-8078
+DESCRIPTION:C3611615 气体（O2）检测器 GD-70D(OSU-8078)O2\n\nC3611616  气体（CO）检测器 GD-70D（配 CO 传感器）\n\nC3123487  CO气体报警仪 SD-1EC(CO) (0-150ppm)\n\nC3102710 气体分析器/监视器；型号规格：RM-5003(RM-5000)\n\nC2740561 气体传感器；型号规格：ESU-23 主机型号：GD-70D\n\n下次\n\n\n\nC3635833 氧气传感器  气体传感器\;型号规格:OSU-8078
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4403,8 +4194,7 @@ SUMMARY:原料煤焦试验室SCO接触器接线发热跟踪
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210223T093000
 DTEND;TZID=Asia/Shanghai:20210223T113000
-DESCRIPTION:跟踪了设备接线桩的发热，使用红外线测温，电流在30-40安培，发热为34-37℃。电流在60-70安培发热为40-47℃
- 。观察时间3小时
+DESCRIPTION:跟踪了设备接线桩的发热，使用红外线测温，电流在30-40安培，发热为34-37℃。电流在60-70安培发热为40-47℃。观察时间3小时
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4430,8 +4220,7 @@ SUMMARY:四烧结成品试验室取样量不稳定
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210223T134500
 DTEND;TZID=Asia/Shanghai:20210223T161500
-DESCRIPTION:检查1-7号秤，称量正常，排料正常。\n检化验点检检查溜槽正常。\n明天有烧结机长伍英，召伍英，张辉，检化验点检，检化验
- 作业长，在四烧开现场会
+DESCRIPTION:检查1-7号秤，称量正常，排料正常。\n检化验点检检查溜槽正常。\n明天有烧结机长伍英，召伍英，张辉，检化验点检，检化验作业长，在四烧开现场会
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4457,25 +4246,10 @@ LAST-MODIFIED:20210224T083648Z
 DTSTAMP:20210223T210110Z
 DTSTART;TZID=Asia/Shanghai:20210224T093000
 SEQUENCE:7
-DESCRIPTION:烧结厂伍英，浦辰雨，张辉，孙孝忠，顾卿赟\n检化验同意将弃料调整为35公斤，并试运行一周，看情况。烧结厂，检化验，设备部
- 三方签字\n我们提出，需将减量秤的配料程序修改，否则，有可能导致配料电机烧毁\n例外检化验负责现场监控恢复功能，临时增加取料口和进料皮带的监控\
- n
+DESCRIPTION:烧结厂伍英，浦辰雨，张辉，孙孝忠，顾卿赟\n检化验同意将弃料调整为35公斤，并试运行一周，看情况。烧结厂，检化验，设备部三方签字\n我们提出，需将减量秤的配料程序修改，否则，有可能导致配料电机烧毁\n例外检化验负责现场监控恢复功能，临时增加取料口和进料皮带的监控\n
 LOCATION:
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN2791/2791/jC9kXTqXWxFMeYFbpZtFuttbtgV4
- ETWQ/关于四烧结参数修改试验的说明20210224.pdf;X-SYNO-FILE-SIZE=225560:http://10.3.167.
- 41:5000/webapi/entry.cgi/关于四烧结参数修改试验的说明20210224.pdf/?api=SYNO.ShareLink.
- Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&S
- ynoToken=zbQXChs5Qt6Hs&file_rel_uri=NaN2791%2F2791%2FjC9kXTqXWxFMeYFbpZt
- FuttbtgV4ETWQ%2F%E5%85%B3%E4%BA%8E%E5%9B%9B%E7%83%A7%E7%BB%93%E5%8F%82%E
- 6%95%B0%E4%BF%AE%E6%94%B9%E8%AF%95%E9%AA%8C%E7%9A%84%E8%AF%B4%E6%98%8E20
- 210224.pdf
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN2791/2791/pXHM6v0U3qbqTpa8JvNYobKQKPWd
- IdaM/烧结改善项目计划跟踪.xls;X-SYNO-FILE-SIZE=20480:http://10.3.167.41:5000/webap
- i/entry.cgi/烧结改善项目计划跟踪.xls/?api=SYNO.ShareLink.Download&method=download&
- version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=zbQXChs5Qt6Hs&fi
- le_rel_uri=NaN2791%2F2791%2FpXHM6v0U3qbqTpa8JvNYobKQKPWdIdaM%2F%E7%83%A7
- %E7%BB%93%E6%94%B9%E5%96%84%E9%A1%B9%E7%9B%AE%E8%AE%A1%E5%88%92%E8%B7%9F
- %E8%B8%AA.xls
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN2791/2791/jC9kXTqXWxFMeYFbpZtFuttbtgV4ETWQ/关于四烧结参数修改试验的说明20210224.pdf;X-SYNO-FILE-SIZE=225560:http://<UPDATE_NAS>:5000/webapi/entry.cgi/关于四烧结参数修改试验的说明20210224.pdf/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN2791%2F2791%2FjC9kXTqXWxFMeYFbpZtFuttbtgV4ETWQ%2F%E5%85%B3%E4%BA%8E%E5%9B%9B%E7%83%A7%E7%BB%93%E5%8F%82%E6%95%B0%E4%BF%AE%E6%94%B9%E8%AF%95%E9%AA%8C%E7%9A%84%E8%AF%B4%E6%98%8E20210224.pdf
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN2791/2791/pXHM6v0U3qbqTpa8JvNYobKQKPWdIdaM/烧结改善项目计划跟踪.xls;X-SYNO-FILE-SIZE=20480:http://<UPDATE_NAS>:5000/webapi/entry.cgi/烧结改善项目计划跟踪.xls/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN2791%2F2791%2FpXHM6v0U3qbqTpa8JvNYobKQKPWdIdaM%2F%E7%83%A7%E7%BB%93%E6%94%B9%E5%96%84%E9%A1%B9%E7%9B%AE%E8%AE%A1%E5%88%92%E8%B7%9F%E8%B8%AA.xls
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20210304T132238
@@ -4487,12 +4261,7 @@ SUMMARY:原料新购的13个砝码拿到3烧结和四烧结
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210304T103000
 DTEND;TZID=Asia/Shanghai:20210304T113000
-DESCRIPTION:目前用40公斤砝码校验2-7号粒度秤，1号粒度秤15公斤砝码校验\n1、查看二三烧结一号粒度秤2020-12月至2021
- 年3月，没有超过11公斤的称量值，大多是在4-8公斤，四烧结一号粒度秤2020-10月至2021年3月，没有超过10公斤的称量值，大多在4-8公
- 斤；\n2、在一号秤上放置40公斤砝码，没有足够空间。\n3、两个烧结，砝码放多少公斤，目前没有文件支撑。\n4、目前所放的砝码公斤数，是依据历
- 史每台秤最大的称量值作为参考。\n5、两个烧结8号，9号强度秤称重范围\n8号强度秤称量稳定在11-13公斤之间，9号秤称量稳定在2-5公斤之间
- \n目前，8、9号强度秤都放置砝码10公斤，进行校验。因为没有更多的空间放置砝码\n参考粒度秤的砝码放置重量，8号称应该放置15公斤砝码，来覆盖
- 其实际运行的称量范围。\n
+DESCRIPTION:目前用40公斤砝码校验2-7号粒度秤，1号粒度秤15公斤砝码校验\n1、查看二三烧结一号粒度秤2020-12月至2021年3月，没有超过11公斤的称量值，大多是在4-8公斤，四烧结一号粒度秤2020-10月至2021年3月，没有超过10公斤的称量值，大多在4-8公斤；\n2、在一号秤上放置40公斤砝码，没有足够空间。\n3、两个烧结，砝码放多少公斤，目前没有文件支撑。\n4、目前所放的砝码公斤数，是依据历史每台秤最大的称量值作为参考。\n5、两个烧结8号，9号强度秤称重范围\n8号强度秤称量稳定在11-13公斤之间，9号秤称量稳定在2-5公斤之间\n目前，8、9号强度秤都放置砝码10公斤，进行校验。因为没有更多的空间放置砝码\n参考粒度秤的砝码放置重量，8号称应该放置15公斤砝码，来覆盖其实际运行的称量范围。\n
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4505,9 +4274,7 @@ SUMMARY:三烧结、四烧结粒度压缩空气清灰
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210304T090000
 DTEND;TZID=Asia/Shanghai:20210304T100000
-DESCRIPTION:对两个烧结的粒度秤压缩空气清灰后，放置砝码校验，四烧结减量秤响应速度及放砝码后仪表显示值均正常。\n三烧结的2号减量秤，
- 相应速度偏慢，2020年12月因为此问题，换过秤的所有传感器，仪表，接线盘，问题依旧。目前的放砝码后，显示值正常。\n其他，三烧结的减量秤，料斗
- 秤均正常。\n
+DESCRIPTION:对两个烧结的粒度秤压缩空气清灰后，放置砝码校验，四烧结减量秤响应速度及放砝码后仪表显示值均正常。\n三烧结的2号减量秤，相应速度偏慢，2020年12月因为此问题，换过秤的所有传感器，仪表，接线盘，问题依旧。目前的放砝码后，显示值正常。\n其他，三烧结的减量秤，料斗秤均正常。\n
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4533,8 +4300,7 @@ SUMMARY:煤焦胶质层电脑无法联机
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210315T141500
 DTEND;TZID=Asia/Shanghai:20210315T151500
-DESCRIPTION:该胶质层电脑送修后，可以开机，但是接口卡无法正常与设备通讯。将该接口卡更换到另一台相同型号的计算机上，设备可以正常通讯，
- 已通知宝信将该计算机返修。
+DESCRIPTION:该胶质层电脑送修后，可以开机，但是接口卡无法正常与设备通讯。将该接口卡更换到另一台相同型号的计算机上，设备可以正常通讯，已通知宝信将该计算机返修。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4639,8 +4405,7 @@ SUMMARY:2\,3\,4烧结成品试验室料斗秤及减量秤点检
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210413T090000
 DTEND;TZID=Asia/Shanghai:20210413T100000
-DESCRIPTION:两个烧结的电脑显示器严重劣化，将新到备件更换到烧结成品试验室电气室控制计算机上。对粒度秤和料斗秤的避震进行检查，润滑料斗
- 秤的转动机构
+DESCRIPTION:两个烧结的电脑显示器严重劣化，将新到备件更换到烧结成品试验室电气室控制计算机上。对粒度秤和料斗秤的避震进行检查，润滑料斗秤的转动机构
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4809,8 +4574,7 @@ SUMMARY:原料渣融化测定仪无法启动
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210428T120000
 DTEND;TZID=Asia/Shanghai:20210428T130000
-DESCRIPTION:保修期内，厂家电话来，要求班曼更换保险丝250VAC 2A，跟换后，设备恢复\n打开内部接线杂乱，\n\n该设备原料未让
- 我们参与调试，已在他们建的群里反馈\n
+DESCRIPTION:保修期内，厂家电话来，要求班曼更换保险丝250VAC 2A，跟换后，设备恢复\n打开内部接线杂乱，\n\n该设备原料未让我们参与调试，已在他们建的群里反馈\n
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4927,13 +4691,7 @@ SUMMARY:煤焦马弗炉故障
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210510T104500
 DTEND;TZID=Asia/Shanghai:20210510T114500
-DESCRIPTION:该马弗炉接触器，在保温时，不停吸合，过温后进入保护状态。目前，没有备件可以替换\n已经联系采购部，尽快送货\nRe: R
- e: 关于设备接触器计划行号JH2101101717\n049663 发给 080474@baosteel.com   \n2021/4/29 
- 09:09 详细信息\n吴工好，\n  非常感谢您的支持和帮助\n\n                             原始邮件    
-                          \n发件人: 080474@baosteel.com<080474@baosteel.com>
- \n收件人: 049663<049663@baosteel.com>\n发送时间: 2021年4月29日(周四) 09:06\n主题: Re: 
- Re: 关于设备接触器计划行号JH2101101717\n\n张工，您好！\n         供应商回复，C1824838，计划行号JH210
- 1101717）可在5月份送货。谢谢！
+DESCRIPTION:该马弗炉接触器，在保温时，不停吸合，过温后进入保护状态。目前，没有备件可以替换\n已经联系采购部，尽快送货\nRe: Re: 关于设备接触器计划行号JH2101101717\n049663 发给 080474@baosteel.com   \n2021/4/29 09:09 详细信息\n吴工好，\n  非常感谢您的支持和帮助\n\n                             原始邮件                             \n发件人: 080474@baosteel.com<080474@baosteel.com>\n收件人: 049663<049663@baosteel.com>\n发送时间: 2021年4月29日(周四) 09:06\n主题: Re: Re: 关于设备接触器计划行号JH2101101717\n\n张工，您好！\n         供应商回复，C1824838，计划行号JH2101101717）可在5月份送货。谢谢！
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4946,9 +4704,7 @@ SUMMARY:煤焦试验室CHN故障
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210510T123000
 DTEND;TZID=Asia/Shanghai:20210510T133000
-DESCRIPTION:一台报修为设备无法测准氮的分析试样\n\n经过现场观察发现为还原管铜颗粒失效，建议现场更换\n \n一台报修为设备检漏不
- 通过\n\n现场观察后发现分段检漏ok 但是全部检漏大漏气，鉴于该设备已经2年未正常使用，建议现场，清理燃烧分析管路，更换密封圈后，再次进行检漏
- \n
+DESCRIPTION:一台报修为设备无法测准氮的分析试样\n\n经过现场观察发现为还原管铜颗粒失效，建议现场更换\n \n一台报修为设备检漏不通过\n\n现场观察后发现分段检漏ok 但是全部检漏大漏气，鉴于该设备已经2年未正常使用，建议现场，清理燃烧分析管路，更换密封圈后，再次进行检漏\n
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4961,8 +4717,7 @@ SUMMARY:煤焦胶质层设备电脑
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210510T093000
 DTEND;TZID=Asia/Shanghai:20210510T103000
-DESCRIPTION:依旧，设备接口卡无法驱动，咨询了厂家已经退休的工程师，判断工控机电脑的电源，没有-5V电源，无法驱动设备板卡。已经联系宝
- 信更换有-5V输出的计算机电源
+DESCRIPTION:依旧，设备接口卡无法驱动，咨询了厂家已经退休的工程师，判断工控机电脑的电源，没有-5V电源，无法驱动设备板卡。已经联系宝信更换有-5V输出的计算机电源
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4975,8 +4730,7 @@ SUMMARY:原料常规粘度分析仪安装加热部件
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210511T100000
 DTEND;TZID=Asia/Shanghai:20210511T110000
-DESCRIPTION:新备件的加热部分不匹配导致，重新加工后，使之安装匹配。\n但是，发现炉体无法调整水平。\n需要重新购买M10*45的螺栓
- 进行调整
+DESCRIPTION:新备件的加热部分不匹配导致，重新加工后，使之安装匹配。\n但是，发现炉体无法调整水平。\n需要重新购买M10*45的螺栓进行调整
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -4989,8 +4743,7 @@ SUMMARY:原料常规粘度分析仪接线柱部分过热
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210511T150000
 DTEND;TZID=Asia/Shanghai:20210511T160000
-DESCRIPTION:重新拆装接线柱，并紧固，更换一根已经断裂的加热棒\n因过热，接线部分严重烧化，需要重新制作接线鼻子 并加工胶木板\n需购
- 买 95平方*12.5的接线鼻子\n\n500*500*15 的耐高温胶木板两块 
+DESCRIPTION:重新拆装接线柱，并紧固，更换一根已经断裂的加热棒\n因过热，接线部分严重烧化，需要重新制作接线鼻子 并加工胶木板\n需购买 95平方*12.5的接线鼻子\n\n500*500*15 的耐高温胶木板两块 
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5003,8 +4756,7 @@ SUMMARY:原料煤焦碳氢氮漏气及风扇故障
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210512T093000
 DTEND;TZID=Asia/Shanghai:20210512T103000
-DESCRIPTION:一台碳氢氮漏气，检查后发现为设备的燃烧管密封圈泄漏，让现场更换燃烧管密封圈\n散热风扇停转，更换散热风扇\n另一台碳氢氮
- 机箱内部散热风扇停转，更换
+DESCRIPTION:一台碳氢氮漏气，检查后发现为设备的燃烧管密封圈泄漏，让现场更换燃烧管密封圈\n散热风扇停转，更换散热风扇\n另一台碳氢氮机箱内部散热风扇停转，更换
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5056,8 +4808,7 @@ SUMMARY:煤焦SCO炉报不能加热
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210512T144500
 DTEND;TZID=Asia/Shanghai:20210512T154500
-DESCRIPTION:现场检查，硅碳棒的U、V、W相，其中U相对其他两相，均为电阻无穷大，其他两相之间的阻值为27欧姆、21欧姆，判定为硅碳棒
- 断，已通知现场点检更换
+DESCRIPTION:现场检查，硅碳棒的U、V、W相，其中U相对其他两相，均为电阻无穷大，其他两相之间的阻值为27欧姆、21欧姆，判定为硅碳棒断，已通知现场点检更换
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5070,8 +4821,7 @@ SUMMARY:煤焦马弗炉接触器备件及原料粘度分析仪备件订购
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210512T163000
 DTEND;TZID=Asia/Shanghai:20210512T173000
-DESCRIPTION:\n接触器备件已经联系欧冶采购，目前催促从武汉发货。\n 粘度仪螺钉，垫片，螺母、螺柱、接线鼻子、胶木板由乔国生天猫订购
- ，订单已发出。\n中午去技术中心11号楼，看了同样的粘度仪，他们经常紧固加热棒的螺栓，有一台炉渣粘度仪接线柱加了弹簧垫片
+DESCRIPTION:\n接触器备件已经联系欧冶采购，目前催促从武汉发货。\n 粘度仪螺钉，垫片，螺母、螺柱、接线鼻子、胶木板由乔国生天猫订购，订单已发出。\n中午去技术中心11号楼，看了同样的粘度仪，他们经常紧固加热棒的螺栓，有一台炉渣粘度仪接线柱加了弹簧垫片
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5123,8 +4873,7 @@ SUMMARY:原料2、3烧结强度偏差大
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210520T080000
 DTEND;TZID=Asia/Shanghai:20210520T090000
-DESCRIPTION:出鼓量大于入鼓量，检查强度秤，及三把3、4、5号配鼓秤，均正常，发现4号秤旁存在大量的积料，清除积料后，观察12小时，仅
- 有一个强度试验偏差较大（原先24小时存在2-3个出鼓大于入鼓），继续观察
+DESCRIPTION:出鼓量大于入鼓量，检查强度秤，及三把3、4、5号配鼓秤，均正常，发现4号秤旁存在大量的积料，清除积料后，观察12小时，仅有一个强度试验偏差较大（原先24小时存在2-3个出鼓大于入鼓），继续观察
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5150,8 +4899,7 @@ SUMMARY:四烧结成品试验室取样取样信号异常
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210520T124500
 DTEND;TZID=Asia/Shanghai:20210520T134500
-DESCRIPTION:四烧结中控报无法进行取样，取样系统信号，长期处于取样进行状态。到达现场后，发现试验室画面无异常，设备也无异常，通知现场点
- 检，确认无异常后，按下急停，恢复急停，烧结中控端可以取样。
+DESCRIPTION:四烧结中控报无法进行取样，取样系统信号，长期处于取样进行状态。到达现场后，发现试验室画面无异常，设备也无异常，通知现场点检，确认无异常后，按下急停，恢复急停，烧结中控端可以取样。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5164,8 +4912,7 @@ SUMMARY:原料二三烧结强度偏高
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210521T163000
 DTEND;TZID=Asia/Shanghai:20210521T173000
-DESCRIPTION:强度偏高发生平度比昨天更高。现场检查后发现为4号减量秤排料槽变形，与落料斗相碰，振动时导致传感器受到向上的力，使得配料时
- ，配不准料。导致强度试验偏差严重
+DESCRIPTION:强度偏高发生平度比昨天更高。现场检查后发现为4号减量秤排料槽变形，与落料斗相碰，振动时导致传感器受到向上的力，使得配料时，配不准料。导致强度试验偏差严重
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5191,8 +4938,7 @@ SUMMARY:原料烧结监控光缆排摸
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210525T084500
 DTEND;TZID=Asia/Shanghai:20210525T094500
-DESCRIPTION:经二路纬三路需拆除一些电缆，炼铁厂张龙要求一同确认\n根据“经二路纬三路”和原料检化验楼后面的两部分光缆形态进行比对，暂
- 定判断为不受影响。\n施工单位将在下周一，对线缆进行切割
+DESCRIPTION:经二路纬三路需拆除一些电缆，炼铁厂张龙要求一同确认\n根据“经二路纬三路”和原料检化验楼后面的两部分光缆形态进行比对，暂定判断为不受影响。\n施工单位将在下周一，对线缆进行切割
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5231,8 +4977,7 @@ SUMMARY:电工钢加热炉电流电压异常
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210531T091500
 DTEND;TZID=Asia/Shanghai:20210531T101500
-DESCRIPTION:温控表输出不稳定，从30%到80%来回跳动。更换温控表，故障依旧，重新设定加温程序，故障依旧，判定为设备加热电气系统存在
- 问题，已通知现场点检进行处理，待2天后加热炉完全冷却后，现场点检更换加热炉硅碳棒及可控硅系统
+DESCRIPTION:温控表输出不稳定，从30%到80%来回跳动。更换温控表，故障依旧，重新设定加温程序，故障依旧，判定为设备加热电气系统存在问题，已通知现场点检进行处理，待2天后加热炉完全冷却后，现场点检更换加热炉硅碳棒及可控硅系统
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5245,8 +4990,7 @@ SUMMARY:2030 化学原子吸收故障
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210531T144500
 DTEND;TZID=Asia/Shanghai:20210531T154500
-DESCRIPTION:原子吸收分析仪，报ADC （analogue-to-digital conversion）故障，现场发现空心阴极灯闪烁严
- 重，依据前期维修经验，更换切光器的检测器备件后，故障消除
+DESCRIPTION:原子吸收分析仪，报ADC （analogue-to-digital conversion）故障，现场发现空心阴极灯闪烁严重，依据前期维修经验，更换切光器的检测器备件后，故障消除
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5311,9 +5055,7 @@ SUMMARY:二步项目设备固定资产预编码的碰头会
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20210603T093000
 DTEND;TZID=Asia/Shanghai:20210603T120000
-DESCRIPTION:我们内部邹诚、盛军、张辉一起商量了分工问题，确定我们负责的是5台水分、粒度称（含仪表）和烘箱温控柜。其他（3台皮带流量仪
- 表和2台缩分机称量仪表）不在我们职责范围内，缩分机和皮带本身不属于测量设备，其中的仪表皆为取制样服务，涉及两项高危作业。L1层面网络通讯设备等有
- 拓扑图了另行讨论。
+DESCRIPTION:我们内部邹诚、盛军、张辉一起商量了分工问题，确定我们负责的是5台水分、粒度称（含仪表）和烘箱温控柜。其他（3台皮带流量仪表和2台缩分机称量仪表）不在我们职责范围内，缩分机和皮带本身不属于测量设备，其中的仪表皆为取制样服务，涉及两项高危作业。L1层面网络通讯设备等有拓扑图了另行讨论。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5339,8 +5081,7 @@ SUMMARY:原料两台ND分析仪无法正常试验
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210608T091500
 DTEND;TZID=Asia/Shanghai:20210608T101500
-DESCRIPTION:通过对耐火材料的位置调整，对加热控温热电偶进行位置调整，\n紧固加热导线的紧固，增加弹簧垫片\n待次日升温测试后，验证设
- 备
+DESCRIPTION:通过对耐火材料的位置调整，对加热控温热电偶进行位置调整，\n紧固加热导线的紧固，增加弹簧垫片\n待次日升温测试后，验证设备
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5420,24 +5161,9 @@ DTSTART;TZID=Asia/Shanghai:20210615T140000
 DTEND;TZID=Asia/Shanghai:20210615T150000
 DESCRIPTION:一氧化碳反应气体偏差，可能由多种原因引起，目前建议现场，保证测定气体的取样重复性浓度后，在进行下一步设备仪表调整
 LOCATION:
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN3046/3046/rf6yNED5jcXgxc0TIkC1h7Ld6tqF
- J5wW/原因分析.jpeg;X-SYNO-FILE-SIZE=214054:http://10.3.167.41:5000/webapi/en
- try.cgi/原因分析.jpeg/?api=SYNO.ShareLink.Download&method=download&version=1
- &app_name=%22SYNO.Cal.Application%22&SynoToken=fkrN4Cm2k8Zdo&file_rel_ur
- i=NaN3046%2F3046%2Frf6yNED5jcXgxc0TIkC1h7Ld6tqFJ5wW%2F%E5%8E%9F%E5%9B%A0
- %E5%88%86%E6%9E%90.jpeg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN3046/3046/Y8YfUlEPU97UE6LeyipuCfiW0Jam
- MTf2/测定的袋子.jpeg;X-SYNO-FILE-SIZE=1175766:http://10.3.167.41:5000/webapi/
- entry.cgi/测定的袋子.jpeg/?api=SYNO.ShareLink.Download&method=download&versio
- n=1&app_name=%22SYNO.Cal.Application%22&SynoToken=fkrN4Cm2k8Zdo&file_rel
- _uri=NaN3046%2F3046%2FY8YfUlEPU97UE6LeyipuCfiW0JamMTf2%2F%E6%B5%8B%E5%AE
- %9A%E7%9A%84%E8%A2%8B%E5%AD%90.jpeg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN3046/3046/hMpzu8mwv1UyIw4lv7J7HYFf3Xtu
- xV4w/测定的数据.jpeg;X-SYNO-FILE-SIZE=101141:http://10.3.167.41:5000/webapi/e
- ntry.cgi/测定的数据.jpeg/?api=SYNO.ShareLink.Download&method=download&version
- =1&app_name=%22SYNO.Cal.Application%22&SynoToken=fkrN4Cm2k8Zdo&file_rel_
- uri=NaN3046%2F3046%2FhMpzu8mwv1UyIw4lv7J7HYFf3XtuxV4w%2F%E6%B5%8B%E5%AE%
- 9A%E7%9A%84%E6%95%B0%E6%8D%AE.jpeg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN3046/3046/rf6yNED5jcXgxc0TIkC1h7Ld6tqFJ5wW/原因分析.jpeg;X-SYNO-FILE-SIZE=214054:http://<UPDATE_NAS>:5000/webapi/entry.cgi/原因分析.jpeg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN3046%2F3046%2Frf6yNED5jcXgxc0TIkC1h7Ld6tqFJ5wW%2F%E5%8E%9F%E5%9B%A0%E5%88%86%E6%9E%90.jpeg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN3046/3046/Y8YfUlEPU97UE6LeyipuCfiW0JamMTf2/测定的袋子.jpeg;X-SYNO-FILE-SIZE=1175766:http://<UPDATE_NAS>:5000/webapi/entry.cgi/测定的袋子.jpeg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN3046%2F3046%2FY8YfUlEPU97UE6LeyipuCfiW0JamMTf2%2F%E6%B5%8B%E5%AE%9A%E7%9A%84%E8%A2%8B%E5%AD%90.jpeg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN3046/3046/hMpzu8mwv1UyIw4lv7J7HYFf3XtuxV4w/测定的数据.jpeg;X-SYNO-FILE-SIZE=101141:http://<UPDATE_NAS>:5000/webapi/entry.cgi/测定的数据.jpeg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN3046%2F3046%2FhMpzu8mwv1UyIw4lv7J7HYFf3XtuxV4w%2F%E6%B5%8B%E5%AE%9A%E7%9A%84%E6%95%B0%E6%8D%AE.jpeg
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20210617T150412
@@ -5514,8 +5240,7 @@ SUMMARY:煤焦试验室马弗炉达到保温温度后，无法正常保温
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210622T131500
 DTEND;TZID=Asia/Shanghai:20210622T141500
-DESCRIPTION:准备更换温控表，但是需要设置大量参数，设备拿回办公室后备份程序后，准备导入新的备件仪表中后，还原到马弗炉设备上去\n\n
- 更换备件电源板后，设备恢复正常
+DESCRIPTION:准备更换温控表，但是需要设置大量参数，设备拿回办公室后备份程序后，准备导入新的备件仪表中后，还原到马弗炉设备上去\n\n更换备件电源板后，设备恢复正常
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5554,10 +5279,7 @@ SUMMARY:原料RDI报流量不准的故障
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210630T084500
 DTEND;TZID=Asia/Shanghai:20210630T094500
-DESCRIPTION:经过现场调查发现，该设备编号为633850设备氮气压力显示不准，当减压阀输入压力为0.2Mpa时，仪表盘上显示为过量程。
- \n调整氮气质量流量计从9.5L/min到10.5L/min，CO压力的质量流量计为4.5L/min（没有调整），混气质量流量计不作限定时显示为
- 16L/min，\n如果，对混气质量流量计进行15L/min限定，那么，CO质量流量计将会出现由4.5L/min变化为3.7L/左右的流量。\n
- 保持状态，等待RDI分析结果，看是否有变化。
+DESCRIPTION:经过现场调查发现，该设备编号为633850设备氮气压力显示不准，当减压阀输入压力为0.2Mpa时，仪表盘上显示为过量程。\n调整氮气质量流量计从9.5L/min到10.5L/min，CO压力的质量流量计为4.5L/min（没有调整），混气质量流量计不作限定时显示为16L/min，\n如果，对混气质量流量计进行15L/min限定，那么，CO质量流量计将会出现由4.5L/min变化为3.7L/左右的流量。\n保持状态，等待RDI分析结果，看是否有变化。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5570,8 +5292,7 @@ SUMMARY:粘度分析漏水
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210630T094500
 DTEND;TZID=Asia/Shanghai:20210630T104500
-DESCRIPTION:该漏水存在于新备件炉体的底部，该炉体仅仅升温过两次，地步就存在泪珠样滴水。让中冶看一下如何解决，在通知备件厂家进行理赔几
- 套工具。
+DESCRIPTION:该漏水存在于新备件炉体的底部，该炉体仅仅升温过两次，地步就存在泪珠样滴水。让中冶看一下如何解决，在通知备件厂家进行理赔几套工具。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5597,8 +5318,7 @@ SUMMARY:原料粘度仪旋转无法控制
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210705T091500
 DTEND;TZID=Asia/Shanghai:20210705T101500
-DESCRIPTION:粘度仪PLC有时无法控制设备旋转和升降，联系厂家，准备PLC备件，现场失效时更换PLC\n\n厂家答复，PLC不太可能存
- 在问题，设备的连接线可能存在问题，插拔设备的连接线后，经过0706一天运行，设备未出现问题\n
+DESCRIPTION:粘度仪PLC有时无法控制设备旋转和升降，联系厂家，准备PLC备件，现场失效时更换PLC\n\n厂家答复，PLC不太可能存在问题，设备的连接线可能存在问题，插拔设备的连接线后，经过0706一天运行，设备未出现问题\n
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -5793,8 +5513,7 @@ SUMMARY:建议取消4烧结周期性项目
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210716T120000
 DTEND;TZID=Asia/Shanghai:20210716T123000
-DESCRIPTION:2年前原设立周期性项目是为了，定期结算给刘卫。\n目前，四烧结没周点检，发现问题时通知刘卫检修单位解决。\n容易忘记，引
- 起扣分，建议撤销四烧结周期性项目
+DESCRIPTION:2年前原设立周期性项目是为了，定期结算给刘卫。\n目前，四烧结没周点检，发现问题时通知刘卫检修单位解决。\n容易忘记，引起扣分，建议撤销四烧结周期性项目
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -6067,8 +5786,7 @@ SUMMARY:原料RDI自主管理厂家指导
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210728T090000
 DTEND;TZID=Asia/Shanghai:20210728T113000
-DESCRIPTION:原料福特RDI设备原本准备做自主管理的设备，近期将拆除。现场建议在另一台RDI设备上进性自主管理活动\n更换电磁阀、单向
- 阀、管道、接口，增加高灵敏度 co探头，分区域探测
+DESCRIPTION:原料福特RDI设备原本准备做自主管理的设备，近期将拆除。现场建议在另一台RDI设备上进性自主管理活动\n更换电磁阀、单向阀、管道、接口，增加高灵敏度 co探头，分区域探测
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -6458,14 +6176,7 @@ SUMMARY:上海冬暄测控交流
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210825T130000
 DTEND;TZID=Asia/Shanghai:20210825T154500
-DESCRIPTION:1、3烧结2号秤，称量仪表变化慢，\n其他都换了，传感器接口板问题\n厂家建议把秤体摇一摇，看看有没有什么挡住了传感器\
- n3、秤的传感器的相应时间是否有要求\n\n都有对应的国家彼标准\n\n2、每次排料后的负值与正值残留问题\n可能存在中心偏差，不建议每次复零。
- 厂家建议多次复零后，仍旧存在，程序自动复零\n\n3、大料落料缓冲问题 1，2，3，4 明显\n对于一号秤，上移维工项目，厂家出方案\n其他几个
- 秤，暂时没办法\n\n\n4、排料斗，排料槽上方的摄像头判断有无料问题\n在其他单位做过，效果不好，后期维护复杂\n\n5、料斗秤开关料门的时间
- 统计问题\n可以通过PLC内部做\n\n\n6、放砝码周期，如何制定\n建议一周放一次\n\n7、传感器信号进入小板如何变成一路信号进入仪表\n
- 小板是电阻电桥，对读数起到补偿作用\n\n8、砝码的放置位置\n放置位置，找中心点\n9、传感器过压后，多少时间会失效。\n\n过量程就会坏\n
- \n10、排料槽变形，\n\n暂时没有办法\n\n11、大于50的料斗秤被砸，松动\n上移\n\n12配料电机另外的条件，超时时间。\n软件可以
- 实现\n13负值 问题\n软件实现\n14 强度影响\n转鼓厚薄，转鼓提了筋\n15 筛网\n周期性检查，用卡尺量，横竖测量一排\n\n
+DESCRIPTION:1、3烧结2号秤，称量仪表变化慢，\n其他都换了，传感器接口板问题\n厂家建议把秤体摇一摇，看看有没有什么挡住了传感器\n3、秤的传感器的相应时间是否有要求\n\n都有对应的国家彼标准\n\n2、每次排料后的负值与正值残留问题\n可能存在中心偏差，不建议每次复零。厂家建议多次复零后，仍旧存在，程序自动复零\n\n3、大料落料缓冲问题 1，2，3，4 明显\n对于一号秤，上移维工项目，厂家出方案\n其他几个秤，暂时没办法\n\n\n4、排料斗，排料槽上方的摄像头判断有无料问题\n在其他单位做过，效果不好，后期维护复杂\n\n5、料斗秤开关料门的时间统计问题\n可以通过PLC内部做\n\n\n6、放砝码周期，如何制定\n建议一周放一次\n\n7、传感器信号进入小板如何变成一路信号进入仪表\n小板是电阻电桥，对读数起到补偿作用\n\n8、砝码的放置位置\n放置位置，找中心点\n9、传感器过压后，多少时间会失效。\n\n过量程就会坏\n\n10、排料槽变形，\n\n暂时没有办法\n\n11、大于50的料斗秤被砸，松动\n上移\n\n12配料电机另外的条件，超时时间。\n软件可以实现\n13负值 问题\n软件实现\n14 强度影响\n转鼓厚薄，转鼓提了筋\n15 筛网\n周期性检查，用卡尺量，横竖测量一排\n\n
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -6557,7 +6268,6 @@ TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210908T131500
 DTEND;TZID=Asia/Shanghai:20210908T200000
 DESCRIPTION:工程师上门，更换电源板，CPU板均不能点亮D2灯，测量变压器输出，发现电压值仅为4VAC，判定为变压器失效。没有备件\n
- 
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -6609,8 +6319,7 @@ SUMMARY:原料常规试验室星源达RDI自动进样器故障
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20210915T094500
 DTEND;TZID=Asia/Shanghai:20210915T121500
-DESCRIPTION:经过厂家检查后，判定为设备控制柜中的电气控制板存在问题，厂家调试工程师答应回后，寄该控制板过来，作为备件板借用给我们，我
- 们订购备件板后，返还给星源达厂家
+DESCRIPTION:经过厂家检查后，判定为设备控制柜中的电气控制板存在问题，厂家调试工程师答应回后，寄该控制板过来，作为备件板借用给我们，我们订购备件板后，返还给星源达厂家
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -7273,8 +6982,7 @@ SUMMARY:解决烧结远程监控失效
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20211213T090000
 DTEND;TZID=Asia/Shanghai:20211213T120000
-DESCRIPTION:烧结远程监控失效，连接主干网与烧结试验室的网络的无法正常通讯inode连接几秒后就断开，检查交换机及网卡均正常，发现墙壁
- 上的网络接口被碰松，紧固后，设备恢复正常\n
+DESCRIPTION:烧结远程监控失效，连接主干网与烧结试验室的网络的无法正常通讯inode连接几秒后就断开，检查交换机及网卡均正常，发现墙壁上的网络接口被碰松，紧固后，设备恢复正常\n
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -7365,10 +7073,7 @@ SUMMARY:原料常规进厂料烘箱误差
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220104T091500
 DTEND;TZID=Asia/Shanghai:20220104T114500
-DESCRIPTION:现场使用红外测温枪，测矿石温度，偏高。\n质询烘箱厂家，应使用热电偶或者热电阻测温\n\n检查温控表所有参数，有被改动过
- ，导致有些表头无法设置100度以上的温度。恢复参数后，可正常设置\n 使用手机拍摄，温度补偿操作方法教会现场技术员作业长。\n\n进厂料宾得烘箱
- 均温不好，实际温度比显示温度高出50度，询问厂家后，说咨询的德国后告知，说明书中未提供校准方法。\n\n班里多数不会操作温控表，手机录制操作方法
- 后发给他们
+DESCRIPTION:现场使用红外测温枪，测矿石温度，偏高。\n质询烘箱厂家，应使用热电偶或者热电阻测温\n\n检查温控表所有参数，有被改动过，导致有些表头无法设置100度以上的温度。恢复参数后，可正常设置\n 使用手机拍摄，温度补偿操作方法教会现场技术员作业长。\n\n进厂料宾得烘箱均温不好，实际温度比显示温度高出50度，询问厂家后，说咨询的德国后告知，说明书中未提供校准方法。\n\n班里多数不会操作温控表，手机录制操作方法后发给他们
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -7446,8 +7151,7 @@ SUMMARY:原料常规试验室RDI还原试验
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220107T093000
 DTEND;TZID=Asia/Shanghai:20220107T121500
-DESCRIPTION:做完还原试验后，没有通保护气体置换反应罐中的CO气体，导致作业人员在拆卸矿料的，有残余CO气体，威胁作业人员安全。\n已
- 联系设备厂家，在软件上改进，在还原试验完成后，通氮气置换反应管中的残余气体。
+DESCRIPTION:做完还原试验后，没有通保护气体置换反应罐中的CO气体，导致作业人员在拆卸矿料的，有残余CO气体，威胁作业人员安全。\n已联系设备厂家，在软件上改进，在还原试验完成后，通氮气置换反应管中的残余气体。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -7473,8 +7177,7 @@ SUMMARY:原料煤焦试验室反应性炉
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220111T091500
 DTEND;TZID=Asia/Shanghai:20220111T101500
-DESCRIPTION:反应性炉C相加热异常，故障自行消除\n\n反应性炉房间，在设备通CO2气体，与焦炭进行反应时，房间内CO浓度达到22pp
- m，靠近反应炉发现有泄漏。\n已通知煤焦张杰
+DESCRIPTION:反应性炉C相加热异常，故障自行消除\n\n反应性炉房间，在设备通CO2气体，与焦炭进行反应时，房间内CO浓度达到22ppm，靠近反应炉发现有泄漏。\n已通知煤焦张杰
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -7526,9 +7229,7 @@ SUMMARY:CHN628维护指导
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20220118T104500
 DTEND;TZID=Asia/Shanghai:20220118T153000
-DESCRIPTION:仪器数据不稳，昨天初查气路状态ok，氦气因为外部减压阀问题压力过高难以调整。\n主要问题是坩埚长久未更换，试样残渣已注满
- 坩埚后溢出，坩埚和燃烧管黏连，氧枪也无法进入坩埚，样品实际在氧枪中燃烧，造成氧枪污染和气流不畅。\n指导现场对燃烧管进行解体维护，燃烧管及其中试
- 剂、坩埚、氧枪全部更换操作备件，加样器维护。另外混气罐下方机箱恒温风扇故障，更换备件。
+DESCRIPTION:仪器数据不稳，昨天初查气路状态ok，氦气因为外部减压阀问题压力过高难以调整。\n主要问题是坩埚长久未更换，试样残渣已注满坩埚后溢出，坩埚和燃烧管黏连，氧枪也无法进入坩埚，样品实际在氧枪中燃烧，造成氧枪污染和气流不畅。\n指导现场对燃烧管进行解体维护，燃烧管及其中试剂、坩埚、氧枪全部更换操作备件，加样器维护。另外混气罐下方机箱恒温风扇故障，更换备件。
 LOCATION:煤焦
 END:VEVENT
 BEGIN:VEVENT
@@ -7567,8 +7268,7 @@ SUMMARY:原料煤焦S632硫分析仪分析图像拖尾
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220112T114500
 DTEND;TZID=Asia/Shanghai:20220112T124500
-DESCRIPTION:跟换金属和纸质过滤器，更换干燥剂，仍然拖尾。\n检查加热炉温，加热电流，S反应池电压，喷氧枪流量，气路流量未发现问题\n
- \n重新跟换一瓶新的干燥剂，拖尾现象消除。
+DESCRIPTION:跟换金属和纸质过滤器，更换干燥剂，仍然拖尾。\n检查加热炉温，加热电流，S反应池电压，喷氧枪流量，气路流量未发现问题\n\n重新跟换一瓶新的干燥剂，拖尾现象消除。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -7607,8 +7307,7 @@ SUMMARY:技术中心8号楼蠕变试验机可控硅异常
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220113T094500
 DTEND;TZID=Asia/Shanghai:20220113T104500
-DESCRIPTION:可控硅异常，报OHER过温故障，但是实际，没有过温，电话咨询厂家，判定为该可控硅损坏。准备买一个更换。\n但是，该试验周
- 期为3年以上，需要等试验结束时，才能更换。
+DESCRIPTION:可控硅异常，报OHER过温故障，但是实际，没有过温，电话咨询厂家，判定为该可控硅损坏。准备买一个更换。\n但是，该试验周期为3年以上，需要等试验结束时，才能更换。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -7699,8 +7398,7 @@ SUMMARY:原料三烧结强度异常
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220123T090000
 DTEND;TZID=Asia/Shanghai:20220123T100000
-DESCRIPTION:强度异常偏高，多数分析数据达到84%以上，出鼓量大于入鼓量。\n经过现场对传感器进行校验，没有发现异常。对排料斗进行检查
- 发现为挡板与排料槽之间存在卡料，清除卡料后，设备恢复正常
+DESCRIPTION:强度异常偏高，多数分析数据达到84%以上，出鼓量大于入鼓量。\n经过现场对传感器进行校验，没有发现异常。对排料斗进行检查发现为挡板与排料槽之间存在卡料，清除卡料后，设备恢复正常
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -7713,8 +7411,7 @@ SUMMARY:煤焦两台CHN628/S维护
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220124T090000
 DTEND;TZID=Asia/Shanghai:20220124T100000
-DESCRIPTION:CHN628/S 控制柜清灰，风扇清灰，其中一台常日班用的红外池恒温箱温度异常的解决（上周五报红外池，温度50度异常，说
- 明书上说要在47度），今日风扇清灰后，升温保温后，温度正常。\n清理硫分析仪部分的燃烧管路
+DESCRIPTION:CHN628/S 控制柜清灰，风扇清灰，其中一台常日班用的红外池恒温箱温度异常的解决（上周五报红外池，温度50度异常，说明书上说要在47度），今日风扇清灰后，升温保温后，温度正常。\n清理硫分析仪部分的燃烧管路
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -7792,8 +7489,7 @@ SUMMARY:原料陈刚发现两个烧结强度计算公式不同
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220126T090000
 DTEND;TZID=Asia/Shanghai:20220126T093000
-DESCRIPTION:四烧结以出鼓总重量为分母，大于6.3mm的料为分子，所得的商，为转鼓强度\n二三烧结以 入鼓总重量为分母，大于6.3的料
- 为分子，所得的商，为转鼓强度\n 二三烧结 依据国家标准计算
+DESCRIPTION:四烧结以出鼓总重量为分母，大于6.3mm的料为分子，所得的商，为转鼓强度\n二三烧结以 入鼓总重量为分母，大于6.3的料为分子，所得的商，为转鼓强度\n 二三烧结 依据国家标准计算
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -7806,8 +7502,7 @@ SUMMARY:原料煤焦CHN628捡漏为通过，无法试验
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220127T090000
 DTEND;TZID=Asia/Shanghai:20220127T100000
-DESCRIPTION:经过检查发现为设备的燃烧U型管，未能安装好，指导现场操作人员，重新安装后，首次捡漏通过，单后续发发生配重捡漏不能通过。今
- 天，检查和更换控制柜内的软管后，未能解决问题，准备明天检查配重混气罐
+DESCRIPTION:经过检查发现为设备的燃烧U型管，未能安装好，指导现场操作人员，重新安装后，首次捡漏通过，单后续发发生配重捡漏不能通过。今天，检查和更换控制柜内的软管后，未能解决问题，准备明天检查配重混气罐
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -7872,9 +7567,7 @@ SUMMARY:原料煤焦CHN628漏气继续修
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220128T093000
 DTEND;TZID=Asia/Shanghai:20220128T163000
-DESCRIPTION:分段手工检漏发现为燃烧管路的进口后出口处的管道金属密封不牢，重新制作金属密封，燃烧管路漏气消除。\n继续检查混气罐，发现
- 混气罐的活塞在最底部时，气压仍然继续上升，判定为混气罐管壁与活塞之间的密封泄露，拆解混气罐，更换密封圈，设备问题消除\n\n漏气问题解决，设备可
- 以投入使用
+DESCRIPTION:分段手工检漏发现为燃烧管路的进口后出口处的管道金属密封不牢，重新制作金属密封，燃烧管路漏气消除。\n继续检查混气罐，发现混气罐的活塞在最底部时，气压仍然继续上升，判定为混气罐管壁与活塞之间的密封泄露，拆解混气罐，更换密封圈，设备问题消除\n\n漏气问题解决，设备可以投入使用
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -7887,8 +7580,7 @@ SUMMARY:原料四烧结成品试验室减量秤卡料
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220126T093000
 DTEND;TZID=Asia/Shanghai:20220126T124500
-DESCRIPTION:16-25mm料特别容易卡在排料槽间隙，排料槽本身，有变形，更换排料槽\n支撑减震橡皮头老化坍塌，更换支撑件\n继续观察
- 效果\n运行24小时后，效果良好，未出现出鼓大于入鼓不符合逻辑的现象出现。\n
+DESCRIPTION:16-25mm料特别容易卡在排料槽间隙，排料槽本身，有变形，更换排料槽\n支撑减震橡皮头老化坍塌，更换支撑件\n继续观察效果\n运行24小时后，效果良好，未出现出鼓大于入鼓不符合逻辑的现象出现。\n
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -7928,7 +7620,6 @@ TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220208T090000
 DTEND;TZID=Asia/Shanghai:20220208T100000
 DESCRIPTION:气路堵塞，系统没有流量，无法分析，经检查发现为针阀堵塞。\n针阀内有大量淤泥状反应物，针阀报废\n更换新针阀后，设备恢复
- 
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -8032,8 +7723,7 @@ SUMMARY:原料进厂料binder烘箱计量均匀性不合格
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220211T084500
 DTEND;TZID=Asia/Shanghai:20220211T094500
-DESCRIPTION:检查加热棒电阻丝正常\n进一步减产底部加热丝的功率为两侧加热丝功率的两倍。\n底部没有循环风口，且底部的托盘遮挡发热体部
- 件\n建议现场取出底部托盘继续试验观察温度均匀性
+DESCRIPTION:检查加热棒电阻丝正常\n进一步减产底部加热丝的功率为两侧加热丝功率的两倍。\n底部没有循环风口，且底部的托盘遮挡发热体部件\n建议现场取出底部托盘继续试验观察温度均匀性
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -8046,11 +7736,7 @@ SUMMARY:2050报原子吸收分析仪数据不稳
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220210T090000
 DTEND;TZID=Asia/Shanghai:20220210T100000
-DESCRIPTION:220FS（带FS自动调节压缩空气及乙炔燃气的功能）同一瓶试样原子吸收分析仪吸光度数据，连续做，从第一、第二、第三后续的
- 试样，数据不稳定15，14，13不定，检查雾化器提取量，发现连续三个试样都不均匀。建议现场更换或者彻底清洗雾化器。\n也怀疑，压缩空气及乙炔自动
- 调节阀存在问题，但是，20年的老设备，没有备件\n\n另一台240FS，检查提取量，正常。建议现场启用该设备，并作精度控制。\n现场报该台240
- FS控制电脑，有时无法开启，但是，今日没有重现，建议现场遇到电脑不能重启时，立刻保修，以发现故障所在。\n目前，该设备的现场原吸排风装置，存在问
- 题，排风量太小，现场修复排风有困难\n\n现场建议，将220FS与240FS位置互换。设备搬动位置，让我组织人员负责
+DESCRIPTION:220FS（带FS自动调节压缩空气及乙炔燃气的功能）同一瓶试样原子吸收分析仪吸光度数据，连续做，从第一、第二、第三后续的试样，数据不稳定15，14，13不定，检查雾化器提取量，发现连续三个试样都不均匀。建议现场更换或者彻底清洗雾化器。\n也怀疑，压缩空气及乙炔自动调节阀存在问题，但是，20年的老设备，没有备件\n\n另一台240FS，检查提取量，正常。建议现场启用该设备，并作精度控制。\n现场报该台240FS控制电脑，有时无法开启，但是，今日没有重现，建议现场遇到电脑不能重启时，立刻保修，以发现故障所在。\n目前，该设备的现场原吸排风装置，存在问题，排风量太小，现场修复排风有困难\n\n现场建议，将220FS与240FS位置互换。设备搬动位置，让我组织人员负责
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -8063,8 +7749,7 @@ SUMMARY:原料进厂料binder烘箱内部温差
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220214T091500
 DTEND;TZID=Asia/Shanghai:20220214T101500
-DESCRIPTION:周五取出底部挡板后，设备依旧存在内部温差，设定105度，但是，烘箱上部温度157度，下部108度。\n更换烘箱循环风扇。
- \n
+DESCRIPTION:周五取出底部挡板后，设备依旧存在内部温差，设定105度，但是，烘箱上部温度157度，下部108度。\n更换烘箱循环风扇。\n
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -8090,8 +7775,7 @@ SUMMARY:原料常规粘度分析仪紧固及参数调整
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220214T100000
 DTEND;TZID=Asia/Shanghai:20220214T110000
-DESCRIPTION:粘度分析仪大电流接线桩螺栓紧固，防止松动后发热过温，烧熔\n\n操作人员报温度有偏差，对温控表进行补偿，并将补偿方法教会
- 现场常日班操作
+DESCRIPTION:粘度分析仪大电流接线桩螺栓紧固，防止松动后发热过温，烧熔\n\n操作人员报温度有偏差，对温控表进行补偿，并将补偿方法教会现场常日班操作
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -8117,8 +7801,7 @@ SUMMARY:原料二步项目梅特勒称量设备调研
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220216T091500
 DTEND;TZID=Asia/Shanghai:20220216T101500
-DESCRIPTION:为定备件进行，设备调研\n了解仪表的设置，精度，设置备份方法，水平调整，四角检验称量精度。\n后续梅特勒上海公司工程师（
- 孙中元 18861101255）会给出备件报价，校准资料。
+DESCRIPTION:为定备件进行，设备调研\n了解仪表的设置，精度，设置备份方法，水平调整，四角检验称量精度。\n后续梅特勒上海公司工程师（孙中元 18861101255）会给出备件报价，校准资料。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -8131,8 +7814,7 @@ SUMMARY:原料煤焦SCO炉电控柜门铰链损坏，门无法关上
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220217T083000
 DTEND;TZID=Asia/Shanghai:20220217T093000
-DESCRIPTION:现场查看铰链损坏，更换铰链，恢复\n但是，发现SCO控制电脑无法联网，更换网线，交换机，网卡，均无法解决，最后排查发现为
- PLC模块问题，已通知机电点检更换
+DESCRIPTION:现场查看铰链损坏，更换铰链，恢复\n但是，发现SCO控制电脑无法联网，更换网线，交换机，网卡，均无法解决，最后排查发现为PLC模块问题，已通知机电点检更换
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -8145,8 +7827,7 @@ SUMMARY:煤焦Binder烘箱开机无反应
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220217T094500
 DTEND;TZID=Asia/Shanghai:20220217T104500
-DESCRIPTION:检查为设备控制板损坏，但是，备件板已经改变接线方式，请求区域工程师一同协助解决\n同时让中冶更换了该烘箱已经失效的循环风
- 机
+DESCRIPTION:检查为设备控制板损坏，但是，备件板已经改变接线方式，请求区域工程师一同协助解决\n同时让中冶更换了该烘箱已经失效的循环风机
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -8237,8 +7918,7 @@ SUMMARY:原料3烧结粒度秤数据异常
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20220306T093000
 DTEND;TZID=Asia/Shanghai:20220306T103000
-DESCRIPTION:粒度秤显示负数，现场查看为，开关挡板脱落，进行机械整形后，设备恢复正常\n分析原因为，上方矿筛中存在赌料，导致秤中集中进
- 料，导致设备异常
+DESCRIPTION:粒度秤显示负数，现场查看为，开关挡板脱落，进行机械整形后，设备恢复正常\n分析原因为，上方矿筛中存在赌料，导致秤中集中进料，导致设备异常
 LOCATION:
 END:VEVENT
 BEGIN:VTIMEZONE

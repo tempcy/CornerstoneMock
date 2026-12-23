@@ -67,8 +67,27 @@ BaoClaw/file_store/
 BaoClaw/.reme_store_v1
 BaoClaw/memory_file_metadata.json
 
-# 现场地址对照台账（保留 local-hosts.example.md）
-docs/local-hosts.md
+# 现场文档（网络台账、结题材料、汇报稿；仅本机保留）
+/docs/
+
+# 结题材料：文档、脚本、目录均不上传
+/docs/结题材料/
+/scripts/结题材料/
+/docs/*结题*
+/docs/*挑战赛*
+/docs/*答辩*
+/docs/_build_defense_ppt.py
+/docs/_fill_challenge_report.py
+/docs/_update_challenge_report_trial.py
+/docs/_ppt_assets/
+/docs/_ppt_final_render/
+/docs/_ppt_render/
+/docs/_ppt_unpacked/
+
+# 占位符与真实值对照（仅本机，不上传）
+/docs/local-hosts.md
+/docs/placeholder-map.md
+
 
 # 临时凭据 / SSO 会话
 _tmp_*
@@ -95,6 +114,14 @@ CornerstoneAgent/agent_timeseries.sqlite3-wal
 CornerstoneAgent/agent_timeseries.sqlite3-shm
 CornerstoneAgent/acquisition_snapshots/
 
+# Agent 安装包构建产物
+installer-agent/staging/
+installer-agent/pydist/
+installer-agent/pywork/
+installer-agent/.venv-build/
+installer-agent/dist/
+installer-agent/tools/
+
 # 原始 C# 客户端：不纳入版本库（本地保留）
 Cornerstone_RemoteControlClient/
 
@@ -106,3 +133,7 @@ BaoClaw/knowledge/markdown/manuals/
 BaoClaw/knowledge/markdown/_preview/
 BaoClaw/knowledge/figures/
 BaoClaw/knowledge/catalogs/manuals/
+BaoClaw/knowledge/catalogs/ch*_figures.md
+BaoClaw/knowledge/catalogs/figures_meta.json
+BaoClaw/knowledge/markdown/*.md
+CornerstoneAgent/.cli_creds_local.json

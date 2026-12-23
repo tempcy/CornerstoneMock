@@ -13,9 +13,7 @@ SUMMARY:CS844炉头漏气和高碳锰铁结果异常
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20180928T103000
 DTEND;TZID=Asia/Shanghai:20180928T131500
-DESCRIPTION:分段检漏炉头段失败漏18，对分析结果影响不大\n测试高碳锰铁的低硫图像无强度和峰形，燃烧的坩埚中心有结晶现象，推测样品流
- 动性不佳。\n炉头上刷磨损更换备件；上氧枪流量1L正常；\n调整分析条件：延长硫积分时间至75，增加称样量试样0.25 -> 0.42，纯铁0.
- 5 -> 1.0，助熔剂不变，分析图像恢复正常，坩埚中结晶温度排除。
+DESCRIPTION:分段检漏炉头段失败漏18，对分析结果影响不大\n测试高碳锰铁的低硫图像无强度和峰形，燃烧的坩埚中心有结晶现象，推测样品流动性不佳。\n炉头上刷磨损更换备件；上氧枪流量1L正常；\n调整分析条件：延长硫积分时间至75，增加称样量试样0.25 -> 0.42，纯铁0.5 -> 1.0，助熔剂不变，分析图像恢复正常，坩埚中结晶温度排除。
 LOCATION:2050化学
 END:VEVENT
 BEGIN:VEVENT
@@ -96,9 +94,7 @@ SUMMARY:党小组长会
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191025T100000
 DTEND;TZID=Asia/Shanghai:20191025T110000
-DESCRIPTION:下周一前完成：\n1、4-7篇主题教育的心得体会发给茅书记，同时上传党建平台。\n2、党员检视整改材料发茅书记（党员意识
- 、担当作为、服务群众、遵守纪律、作用发挥方面的问题清单）。\n3、检查一下党小组台账，特别是请假的情况，每季度有一次登高回顾和一次责任区工作交流
- 。\n4、党建知识和主题教育知识复习一下。\n5、三季度党员登高完善。
+DESCRIPTION:下周一前完成：\n1、4-7篇主题教育的心得体会发给茅书记，同时上传党建平台。\n2、党员检视整改材料发茅书记（党员意识、担当作为、服务群众、遵守纪律、作用发挥方面的问题清单）。\n3、检查一下党小组台账，特别是请假的情况，每季度有一次登高回顾和一次责任区工作交流。\n4、党建知识和主题教育知识复习一下。\n5、三季度党员登高完善。
 LOCATION:2050ms
 X-SYNO-EVT-COLOR:#946055
 END:VEVENT
@@ -154,8 +150,7 @@ SUMMARY:TF10不加热
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20191016T090000
 DTEND;TZID=Asia/Shanghai:20191016T100000
-DESCRIPTION:更换加热棒*1，两台炉子温度设定错误（打满），请操作注意日常点检，部分电缆接头打磨，控制单元内部有助熔剂，请操作不要在管
- 式炉上放杂物
+DESCRIPTION:更换加热棒*1，两台炉子温度设定错误（打满），请操作注意日常点检，部分电缆接头打磨，控制单元内部有助熔剂，请操作不要在管式炉上放杂物
 LOCATION:1550化学
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -237,9 +232,7 @@ SUMMARY:CS600#2数据库异常
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20190808T100000
 DTEND;TZID=Asia/Shanghai:20190808T110000
-DESCRIPTION:楼上CS444即将报废下线，该设备准备移位楼上使用，上次还原硬盘后现场丢失系统管理员密码\n解锁系统账户（密码），关闭软
- 件账户权限限制，测试检漏ok，高频工作正常，请现场先做铁样的方法和曲线\n\nTCH600外冷准备将回水直排户外，现场自行处置\n硅钢四期机旁氧
- 氮仪数据不稳，目前系数5~7，流量正常，贾宏已请厂家上门处理
+DESCRIPTION:楼上CS444即将报废下线，该设备准备移位楼上使用，上次还原硬盘后现场丢失系统管理员密码\n解锁系统账户（密码），关闭软件账户权限限制，测试检漏ok，高频工作正常，请现场先做铁样的方法和曲线\n\nTCH600外冷准备将回水直排户外，现场自行处置\n硅钢四期机旁氧氮仪数据不稳，目前系数5~7，流量正常，贾宏已请厂家上门处理
 LOCATION:一炼钢
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -256,27 +249,15 @@ DTEND;TZID=Asia/Shanghai:20180629T090000
 DESCRIPTION:
 LOCATION:
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:admin@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:dongqunchao@local.hos
- t
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:maofuxiang@local.host
- 
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:shengjun@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangke@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.hos
- t
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:fangjin@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:wangweiqi@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:yanxuejun@local.host
-ATTENDEE;CUTYPE=INDIVIDUAL;PARTSTAT=DECLINED;ROLE=REQ-PARTICIPANT;SCHEDU
- LE-STATUS=2.0:mailto:puchenyu@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:dongqunchao@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:maofuxiang@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:shengjun@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangke@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:fangjin@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:wangweiqi@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:yanxuejun@local.host
+ATTENDEE;CUTYPE=INDIVIDUAL;PARTSTAT=DECLINED;ROLE=REQ-PARTICIPANT;SCHEDULE-STATUS=2.0:mailto:puchenyu@local.host
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20180606T182222
@@ -291,60 +272,29 @@ DTEND;VALUE=DATE:20180621
 DESCRIPTION:
 LOCATION:
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:admin@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:chenchao@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:chenyinmin@local.host
- 
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:dongqunchao@local.hos
- t
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:fangjin@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:jinjun@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:lujuan@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:lujun@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:luodejin@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:maofuxiang@local.host
- 
-ATTENDEE;CUTYPE=INDIVIDUAL;PARTSTAT=ACCEPTED;ROLE=REQ-PARTICIPANT;SCHEDU
- LE-STATUS=2.0:mailto:puchenyu@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:shaoxingwei@local.hos
- t
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:shengjun@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:wangping@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:wangweiqi@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:wuhongwei@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:yanxuejun@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.hos
- t
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangdayong@local.hos
- t
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangke@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangliangmei@local.h
- ost
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangyan@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhujiangang@local.hos
- t
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zoucheng@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:chenchao@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:chenyinmin@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:dongqunchao@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:fangjin@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:jinjun@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:lujuan@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:lujun@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:luodejin@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:maofuxiang@local.host
+ATTENDEE;CUTYPE=INDIVIDUAL;PARTSTAT=ACCEPTED;ROLE=REQ-PARTICIPANT;SCHEDULE-STATUS=2.0:mailto:puchenyu@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:shaoxingwei@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:shengjun@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:wangping@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:wangweiqi@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:wuhongwei@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:yanxuejun@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangdayong@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangke@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangliangmei@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangyan@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhujiangang@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zoucheng@local.host
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20180606T225014
@@ -359,30 +309,16 @@ DTEND;VALUE=DATE:20180626
 DESCRIPTION:
 LOCATION:
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:admin@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:chenchao@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:chenyinmin@local.host
- 
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:lujun@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:shaoxingwei@local.hos
- t
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:shengjun@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.hos
- t
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangliangmei@local.h
- ost
-ATTENDEE;CUTYPE=INDIVIDUAL;PARTSTAT=ACCEPTED;ROLE=REQ-PARTICIPANT;SCHEDU
- LE-STATUS=2.0:mailto:zoucheng@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:wuhongwei@local.host
-ATTENDEE;CUTYPE=INDIVIDUAL;PARTSTAT=ACCEPTED;ROLE=REQ-PARTICIPANT;SCHEDU
- LE-STATUS=2.0:mailto:puchenyu@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:chenchao@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:chenyinmin@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:lujun@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:shaoxingwei@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:shengjun@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangliangmei@local.host
+ATTENDEE;CUTYPE=INDIVIDUAL;PARTSTAT=ACCEPTED;ROLE=REQ-PARTICIPANT;SCHEDULE-STATUS=2.0:mailto:zoucheng@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:wuhongwei@local.host
+ATTENDEE;CUTYPE=INDIVIDUAL;PARTSTAT=ACCEPTED;ROLE=REQ-PARTICIPANT;SCHEDULE-STATUS=2.0:mailto:puchenyu@local.host
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20180606T182618
@@ -397,60 +333,29 @@ DTEND;TZID=Asia/Shanghai:20180607T113000
 DESCRIPTION:
 LOCATION:
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:admin@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:chenchao@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:chenyinmin@local.host
- 
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:dongqunchao@local.hos
- t
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:fangjin@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:jinjun@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:lujuan@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:lujun@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:maofuxiang@local.host
- 
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:shengjun@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:wangping@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:wangweiqi@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:wuhongwei@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:yanxuejun@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.hos
- t
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangdayong@local.hos
- t
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhanghui@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangke@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangliangmei@local.h
- ost
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangyan@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhujiangang@local.hos
- t
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zoucheng@local.host
-ATTENDEE;CUTYPE=INDIVIDUAL;PARTSTAT=ACCEPTED;ROLE=REQ-PARTICIPANT;SCHEDU
- LE-STATUS=2.0:mailto:puchenyu@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:shaoxingwei@local.hos
- t
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:chenchao@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:chenyinmin@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:dongqunchao@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:fangjin@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:jinjun@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:lujuan@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:lujun@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:maofuxiang@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:shengjun@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:wangping@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:wangweiqi@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:wuhongwei@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:yanxuejun@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangdayong@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhanghui@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangke@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangliangmei@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhangyan@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zhujiangang@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:zoucheng@local.host
+ATTENDEE;CUTYPE=INDIVIDUAL;PARTSTAT=ACCEPTED;ROLE=REQ-PARTICIPANT;SCHEDULE-STATUS=2.0:mailto:puchenyu@local.host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:admin@local.host";SCHEDULE-STATUS=1.2:mailto:shaoxingwei@local.host
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20180927T120636
@@ -516,7 +421,6 @@ TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20180926T120000
 DTEND;TZID=Asia/Shanghai:20180926T140000
 DESCRIPTION:水温55，仪器精度不佳\n外冷出水和进水非常小，请试验室机电点检更换了进水管球阀，检查外冷水流恢复正常，实测精度ok\n
- 
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -529,8 +433,7 @@ SUMMARY:GO4水箱温度异常
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20180928T084500
 DTEND;TZID=Asia/Shanghai:20180928T103000
-DESCRIPTION:水箱温度指示200，实际温度30+，经查操作早上加水时溢出，导致泵头水温传感器浸水。\n水温传感器吹干后温度指示恢复正常
- ，但是上电极连锁依然报警，环境中电极位置连锁未闭合。\n排查微动开关ok，连锁24V信号正常回到炉控板，吹扫炉控板重启仪器软件后故障排除。
+DESCRIPTION:水箱温度指示200，实际温度30+，经查操作早上加水时溢出，导致泵头水温传感器浸水。\n水温传感器吹干后温度指示恢复正常，但是上电极连锁依然报警，环境中电极位置连锁未闭合。\n排查微动开关ok，连锁24V信号正常回到炉控板，吹扫炉控板重启仪器软件后故障排除。
 LOCATION:二炼钢
 END:VEVENT
 BEGIN:VEVENT
@@ -569,8 +472,7 @@ SUMMARY:QV6 OXSAS死机
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20180929T121500
 DTEND;TZID=Asia/Shanghai:20180929T133000
-DESCRIPTION:OXSAS死机，现场强关后重启程序，现场反映第一点激发斑点发红，第二点死机，氩气重新连接过\nSMS报警记录显示clam
- p和sample stand信号有问题\n维护clamp气缸
+DESCRIPTION:OXSAS死机，现场强关后重启程序，现场反映第一点激发斑点发红，第二点死机，氩气重新连接过\nSMS报警记录显示clamp和sample stand信号有问题\n维护clamp气缸
 LOCATION:二炼钢
 X-SYNO-EVT-COLOR:#946055
 END:VEVENT
@@ -584,8 +486,7 @@ SUMMARY:ICP异响
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20180930T093000
 DTEND;TZID=Asia/Shanghai:20180930T143000
-DESCRIPTION:点火后偶尔有类似烧开水的噗哧声响，来电线圈处\n推测高频线圈漏水导致水流不足，解体高频箱，内冷一快速接头有水迹，从旧板上
- 拆一个快速接头更换，开水泵测试无漏水，请现场继续观察\n
+DESCRIPTION:点火后偶尔有类似烧开水的噗哧声响，来电线圈处\n推测高频线圈漏水导致水流不足，解体高频箱，内冷一快速接头有水迹，从旧板上拆一个快速接头更换，开水泵测试无漏水，请现场继续观察\n
 LOCATION:2030化学
 END:VEVENT
 BEGIN:VEVENT
@@ -733,10 +634,7 @@ SUMMARY:卫生安排
 TRANSP:TRANSPARENT
 DTSTART;VALUE=DATE:20191128
 DTEND;VALUE=DATE:20191129
-DESCRIPTION:楼内非办公区域 责任人（后备）\n========================\n101创新室 王平（张晨曦）\n1
- 03*备件室  盛军（朱建刚）\n104*会议室  颜学君（张辉）\n106*仪器室 张钶（金军）\n一楼走廊与东梯 刘琦（乔国生）\n206男
- 更室 张晨曦（浦辰雨）\n207*会客室 张良妹（浦辰雨）\n208*准备室 张辉（颜学君）\n210资材室 金军（张钶）\n212维修间 浦辰
- 雨（盛军）\n二楼走廊与西梯 乔国生（刘琦）
+DESCRIPTION:楼内非办公区域 责任人（后备）\n========================\n101创新室 王平（张晨曦）\n103*备件室  盛军（朱建刚）\n104*会议室  颜学君（张辉）\n106*仪器室 张钶（金军）\n一楼走廊与东梯 刘琦（乔国生）\n206男更室 张晨曦（浦辰雨）\n207*会客室 张良妹（浦辰雨）\n208*准备室 张辉（颜学君）\n210资材室 金军（张钶）\n212维修间 浦辰雨（盛军）\n二楼走廊与西梯 乔国生（刘琦）
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
@@ -766,9 +664,7 @@ DTEND;TZID=Asia/Shanghai:20181019T220000
 DESCRIPTION:更换备件\n升降气缸轻微漏气导致上行过快，下周更换备件
 LOCATION:二炼钢
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:puchenyu@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zoucheng@local.hos
- t
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zoucheng@local.host
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
 BEGIN:VEVENT
@@ -838,9 +734,7 @@ DTEND;TZID=Asia/Shanghai:20181022T103000
 DESCRIPTION:
 LOCATION:二炼钢
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:puchenyu@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zoucheng@local.hos
- t
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zoucheng@local.host
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
 BEGIN:VEVENT
@@ -1174,8 +1068,7 @@ DTEND;TZID=Asia/Shanghai:20181120T113000
 DESCRIPTION:
 LOCATION:原料
 X-SYNO-EVT-COLOR:#946055
-X-APPLE-STRUCTURED-LOCATION;X-TITLE=原料;VALUE=URI;VALUE=URI:geo:undefined
- ,undefined
+X-APPLE-STRUCTURED-LOCATION;X-TITLE=原料;VALUE=URI;VALUE=URI:geo:undefined,undefined
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20181122T100852
@@ -1365,8 +1258,7 @@ SUMMARY:TC600#3数据异常
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20181203T170000
 DTEND;TZID=Asia/Shanghai:20181203T203000
-DESCRIPTION:氧高氮负，dfc59，不漏气，但分析流量不足，判断SV18处限流器堵塞\n钻穿限流器，在分子筛后级另外加装限流器\n处理
- 后检漏失败，检查炉头进气管密封件变形，明天更换
+DESCRIPTION:氧高氮负，dfc59，不漏气，但分析流量不足，判断SV18处限流器堵塞\n钻穿限流器，在分子筛后级另外加装限流器\n处理后检漏失败，检查炉头进气管密封件变形，明天更换
 LOCATION:1550化学
 X-SYNO-EVT-COLOR:#D92F67
 END:VEVENT
@@ -1463,8 +1355,7 @@ SUMMARY:GO2通讯异常
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20181218T090000
 DTEND;TZID=Asia/Shanghai:20181218T103000
-DESCRIPTION:删除华为拨号连接，关闭TC600程序访问控制（绑定windows用户），恢复CornerStoneCompac设置中复选
- 框“兼容600”
+DESCRIPTION:删除华为拨号连接，关闭TC600程序访问控制（绑定windows用户），恢复CornerStoneCompac设置中复选框“兼容600”
 LOCATION:二炼钢
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -1643,8 +1534,7 @@ SUMMARY:GO1偶尔跳电
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20181229T100000
 DTEND;TZID=Asia/Shanghai:20181229T113000
-DESCRIPTION:原来准备更换SSR，检查冷却水温度高，外冷有进无出，外冷进水阀堵塞。\n解体维护进水阀阀芯，恢复安装进水阀后测试外冷流量
- 正常。
+DESCRIPTION:原来准备更换SSR，检查冷却水温度高，外冷有进无出，外冷进水阀堵塞。\n解体维护进水阀阀芯，恢复安装进水阀后测试外冷流量正常。
 LOCATION:二炼钢
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -1769,8 +1659,7 @@ SUMMARY:GO1未分析状态下跳电
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20190104T090000
 DTEND;TZID=Asia/Shanghai:20190104T110000
-DESCRIPTION:9:04跳电，当时未启动分析，怀疑是仪器断路开关CB3劣化，该开关为50A，不同于400和600的40A开关，暂无备件。
- \n先更换更换90A SSR，发现RC滤波器接头断裂，重新焊接。可能对加功率瞬间跳电问题有改善。\n
+DESCRIPTION:9:04跳电，当时未启动分析，怀疑是仪器断路开关CB3劣化，该开关为50A，不同于400和600的40A开关，暂无备件。\n先更换更换90A SSR，发现RC滤波器接头断裂，重新焊接。可能对加功率瞬间跳电问题有改善。\n
 LOCATION:二炼钢
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -1784,8 +1673,7 @@ SUMMARY:TC600#1有焦味
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20190107T100000
 DTEND;TZID=Asia/Shanghai:20190107T140000
-DESCRIPTION:炉控板电流取样接头至10W电阻部分烧毁\n检查扼流线圈、主变压器、电极电缆均正常，推测电流取样接头处短路引起板子烧毁，热
- 传递10W电阻\n更换炉控板、4P取样接头，测试电极功率正常，取样电流电位正常。
+DESCRIPTION:炉控板电流取样接头至10W电阻部分烧毁\n检查扼流线圈、主变压器、电极电缆均正常，推测电流取样接头处短路引起板子烧毁，热传递10W电阻\n更换炉控板、4P取样接头，测试电极功率正常，取样电流电位正常。
 LOCATION:1550化学
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -1869,8 +1757,7 @@ SUMMARY:ONH836应用软件升级
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20190109T113000
 DTEND;TZID=Asia/Shanghai:20190109T130000
-DESCRIPTION:原程序退出后无法正常关闭系统进程，造成数据库没有解除锁定。\n更新到2.5.5，测试程序关闭和启动恢复正常。\n电极自动
- 清扫不能归位问题处理，调整了下刷位置。
+DESCRIPTION:原程序退出后无法正常关闭系统进程，造成数据库没有解除锁定。\n更新到2.5.5，测试程序关闭和启动恢复正常。\n电极自动清扫不能归位问题处理，调整了下刷位置。
 LOCATION:研究院化学
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -1926,10 +1813,7 @@ SUMMARY:820V精度不佳
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20190709T090000
 DTEND;TZID=Asia/Shanghai:20190709T140000
-DESCRIPTION:设备期间核查未通过，10点重复性不佳，图像曲线有阶跃，还有双峰和拖尾问题。\n清洗红外池，SO2和CO池强度显著提升，重
- 新调整增益。\n分析流量2.2，旁路流量2.8，检漏炉头压降30+。维护炉头气路等，金属网罩无法拆解，更换金属刷；filter试剂下方滤网堵塞，
- 更换备件；炉头炉头压力174偏低，断堵到炉头入口也无法提升，维护炉头气路模块4个毛细管和SV4、SV6，未见堵塞，炉头压力未见升高；但是处理后分
- 析流量增加到2.4。\n请现场重新测试数据情况，进一步反馈分析图像信息。
+DESCRIPTION:设备期间核查未通过，10点重复性不佳，图像曲线有阶跃，还有双峰和拖尾问题。\n清洗红外池，SO2和CO池强度显著提升，重新调整增益。\n分析流量2.2，旁路流量2.8，检漏炉头压降30+。维护炉头气路等，金属网罩无法拆解，更换金属刷；filter试剂下方滤网堵塞，更换备件；炉头炉头压力174偏低，断堵到炉头入口也无法提升，维护炉头气路模块4个毛细管和SV4、SV6，未见堵塞，炉头压力未见升高；但是处理后分析流量增加到2.4。\n请现场重新测试数据情况，进一步反馈分析图像信息。
 LOCATION:2050化学
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -2082,8 +1966,7 @@ SUMMARY:GO3电极功率和低CO2饱和报警
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20190215T093000
 DTEND;TZID=Asia/Shanghai:20190215T103000
-DESCRIPTION:水位不足补水，更换低CO2红外光源，测试仪器运转正常。\n后来现场反映还是偶尔有电极功率报警，下次排查电极位置和泵头压力
- 开关
+DESCRIPTION:水位不足补水，更换低CO2红外光源，测试仪器运转正常。\n后来现场反映还是偶尔有电极功率报警，下次排查电极位置和泵头压力开关
 LOCATION:二炼钢
 X-SYNO-EVT-COLOR:#02F1D2
 END:VEVENT
@@ -2097,8 +1980,7 @@ SUMMARY:CS600#3不燃烧
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20190212T100000
 DTEND;TZID=Asia/Shanghai:20190212T220000
-DESCRIPTION:更换振荡装置，测量取样电阻，再次更换炉控板，灯丝时亮时无。\n最后发现灯丝电缆在高压单元和振荡单元间的绝缘接头脱焊，准备
- 明天更换备件
+DESCRIPTION:更换振荡装置，测量取样电阻，再次更换炉控板，灯丝时亮时无。\n最后发现灯丝电缆在高压单元和振荡单元间的绝缘接头脱焊，准备明天更换备件
 LOCATION:一炼钢
 X-SYNO-EVT-COLOR:#02F1D2
 END:VEVENT
@@ -2533,8 +2415,7 @@ SUMMARY:C600#2操作系统无法启动
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20190308T163000
 DTEND;TZID=Asia/Shanghai:20190308T203000
-DESCRIPTION:硬盘数据故障，导出数据库ok。原硬盘镜像损坏，暂时用WIN7系统的XE2计算机，安装分析软件导入数据库后设备恢复正常运行
- 。下周安排原计算机OP990更换硬盘和安装操作系统后重新上机。
+DESCRIPTION:硬盘数据故障，导出数据库ok。原硬盘镜像损坏，暂时用WIN7系统的XE2计算机，安装分析软件导入数据库后设备恢复正常运行。下周安排原计算机OP990更换硬盘和安装操作系统后重新上机。
 LOCATION:1550化学
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -2604,8 +2485,7 @@ SUMMARY:CS844无法传送
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20190313T103000
 DTEND;TZID=Asia/Shanghai:20190313T164500
-DESCRIPTION:2.1.3软件传送闪退，升级到2.5.5，无法分析，卡在平衡基线，重开空数据库也一样\n经查原来电脑更换前软件为2.1.
- 6，降级到2.1.3再升级2.5.5向控制板中写入程序可能有问题，重新还原2.1.6的数据库后问题排除
+DESCRIPTION:2.1.3软件传送闪退，升级到2.5.5，无法分析，卡在平衡基线，重开空数据库也一样\n经查原来电脑更换前软件为2.1.6，降级到2.1.3再升级2.5.5向控制板中写入程序可能有问题，重新还原2.1.6的数据库后问题排除
 LOCATION:研究院化学
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -2647,8 +2527,7 @@ SUMMARY:GO3水箱温度高和偶尔无电极功率
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20190318T110000
 DTEND;TZID=Asia/Shanghai:20190318T173000
-DESCRIPTION:空气热交换器一风扇劣化，工作中受另一风扇风压推动反转，更换备件\n电缆带断裂3/5，发热严重，更换备件\n内循环水泵偶尔
- 卡死不动，更换备件
+DESCRIPTION:空气热交换器一风扇劣化，工作中受另一风扇风压推动反转，更换备件\n电缆带断裂3/5，发热严重，更换备件\n内循环水泵偶尔卡死不动，更换备件
 LOCATION:二炼钢
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -2716,8 +2595,7 @@ SUMMARY:TCH600电极功率低
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20190320T090000
 DTEND;TZID=Asia/Shanghai:20190320T150000
-DESCRIPTION:RELAY继电器无24V，安全回路24V测量正常，实际泵头压力开关通断特性与水泵启动停止无关，旁路水压开关短接后RELA
- Y正常开启，更换水压开关后电极功率恢复正常。
+DESCRIPTION:RELAY继电器无24V，安全回路24V测量正常，实际泵头压力开关通断特性与水泵启动停止无关，旁路水压开关短接后RELAY正常开启，更换水压开关后电极功率恢复正常。
 LOCATION:一炼钢
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -3260,8 +3138,7 @@ SUMMARY:C600#1数据不稳
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20190505T120000
 DTEND;TZID=Asia/Shanghai:20190505T140000
-DESCRIPTION:造成数据不稳的主要问题是炉头漏气，托盘处积灰未清理。\n氧枪和涤气剂间电磁阀轻微内泄，更换备件\n炉头清扫机构信号板接触
- 不良，部分针脚补焊
+DESCRIPTION:造成数据不稳的主要问题是炉头漏气，托盘处积灰未清理。\n氧枪和涤气剂间电磁阀轻微内泄，更换备件\n炉头清扫机构信号板接触不良，部分针脚补焊
 LOCATION:1550化学
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -3496,8 +3373,7 @@ SUMMARY:CS600#3分析异常
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20190622T090000
 DTEND;TZID=Asia/Shanghai:20190622T130000
-DESCRIPTION:昨晚分析报错，但高频未停止工作，晚上试验室定修，早上操作拆卸炉头时发现炉头温度高，催化炉无温度指示。\n维护机箱通风，重
- 启后检查炉控板、催化炉控制板联机正常，高频单元正常，测试样品燃烧正常。
+DESCRIPTION:昨晚分析报错，但高频未停止工作，晚上试验室定修，早上操作拆卸炉头时发现炉头温度高，催化炉无温度指示。\n维护机箱通风，重启后检查炉控板、催化炉控制板联机正常，高频单元正常，测试样品燃烧正常。
 LOCATION:一炼钢
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -3553,8 +3429,7 @@ SUMMARY:C600#1检测部分漏气
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20190624T090000
 DTEND;TZID=Asia/Shanghai:20190624T110000
-DESCRIPTION:60s漏气量12左右，检查下来基本锁定检测部分入口两个电磁阀SV4和SV1，计划下次更换。\n气路中纤维素和镀铂硅胶布置
- 次序错误，现已更正。
+DESCRIPTION:60s漏气量12左右，检查下来基本锁定检测部分入口两个电磁阀SV4和SV1，计划下次更换。\n气路中纤维素和镀铂硅胶布置次序错误，现已更正。
 LOCATION:1550化学
 X-SYNO-EVT-COLOR:#02F1D2
 END:VEVENT
@@ -3582,8 +3457,7 @@ SUMMARY:C600#1检测气路泄露
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20190627T090000
 DTEND;TZID=Asia/Shanghai:20190627T163000
-DESCRIPTION:先后更换SV1、SV4、SV8和流量控制器，漏气问题未改善，维护过检测入口和出口模块、两个红外池。\n检测出口模块漏气量
- 7.0#30s（维护出口模块前仅1.0#60s），检测入口模块15.0#30s。\n
+DESCRIPTION:先后更换SV1、SV4、SV8和流量控制器，漏气问题未改善，维护过检测入口和出口模块、两个红外池。\n检测出口模块漏气量7.0#30s（维护出口模块前仅1.0#60s），检测入口模块15.0#30s。\n
 LOCATION:1550化学
 X-SYNO-EVT-COLOR:#02F1D2
 END:VEVENT
@@ -3625,8 +3499,7 @@ SUMMARY:TF4报警15停止加热
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20190703T123000
 DTEND;TZID=Asia/Shanghai:20190703T153000
-DESCRIPTION:加热棒电缆烧黑，部分接头加装垫片重新开机，温度上升较慢，偶尔出发15报警。\n测量转接头温度最高140，加热棒电缆280
- ，未测量分压，设备暂时停用，联系LECO进行后续处理。
+DESCRIPTION:加热棒电缆烧黑，部分接头加装垫片重新开机，温度上升较慢，偶尔出发15报警。\n测量转接头温度最高140，加热棒电缆280，未测量分压，设备暂时停用，联系LECO进行后续处理。
 LOCATION:二炼钢
 X-SYNO-EVT-COLOR:#02F1D2
 END:VEVENT
@@ -3710,8 +3583,7 @@ SUMMARY:TCH600水温高
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20190711T093000
 DTEND;TZID=Asia/Shanghai:20190711T103000
-DESCRIPTION:外冷回水彻底堵塞，仪器液体热交换器流量变小，请试验室机电点检检查疏通回水管。\n考虑用水冷机替代循坏水，请现场准备水管和
- 供电。\n设备可用，但建议连续使用。
+DESCRIPTION:外冷回水彻底堵塞，仪器液体热交换器流量变小，请试验室机电点检检查疏通回水管。\n考虑用水冷机替代循坏水，请现场准备水管和供电。\n设备可用，但建议连续使用。
 LOCATION:一炼钢
 X-SYNO-EVT-COLOR:#02F1D2
 END:VEVENT
@@ -4044,8 +3916,7 @@ SUMMARY:操作系统升级和打补丁
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20190801T130000
 DTEND;TZID=Asia/Shanghai:20190801T160000
-DESCRIPTION:气体分析仪计算机全部已安装额外网卡，其中一台C600已联入L1上传结果。\n所有计算机打补丁，两台XP升级SP3并做硬盘
- 备份。
+DESCRIPTION:气体分析仪计算机全部已安装额外网卡，其中一台C600已联入L1上传结果。\n所有计算机打补丁，两台XP升级SP3并做硬盘备份。
 LOCATION:1550化学
 X-SYNO-EVT-COLOR:#FFC300
 END:VEVENT
@@ -4303,8 +4174,7 @@ SUMMARY:EMGA820数据不稳
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20190822T123000
 DTEND;TZID=Asia/Shanghai:20190822T143000
-DESCRIPTION:维护电极和加样器，测试数据ok\n现场制备的试样长度大大超过坩埚高度，可能频繁污染上电极落样通道，请操作适当缩减样品尺寸
- ，对于尺寸减小后可能引起的样品卡在落样漏斗的问题，计划在设备出保后着手研究对落样器进行改造。
+DESCRIPTION:维护电极和加样器，测试数据ok\n现场制备的试样长度大大超过坩埚高度，可能频繁污染上电极落样通道，请操作适当缩减样品尺寸，对于尺寸减小后可能引起的样品卡在落样漏斗的问题，计划在设备出保后着手研究对落样器进行改造。
 LOCATION:硅钢四期机旁
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -4374,8 +4244,7 @@ SUMMARY:1#TC600水位报警不分析
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20190903T130000
 DTEND;TZID=Asia/Shanghai:20190903T143000
-DESCRIPTION:上月更换过水位开关，当时测量确认水位开关信号异常，目前新的水位开关测量信号正常，但是故障现象时有时无，暂时短接水位开关，
- 先观察一段时间。
+DESCRIPTION:上月更换过水位开关，当时测量确认水位开关信号异常，目前新的水位开关测量信号正常，但是故障现象时有时无，暂时短接水位开关，先观察一段时间。
 LOCATION:一炼钢
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -4787,8 +4656,7 @@ SUMMARY:CS844开箱就位
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20191008T090000
 DTEND;TZID=Asia/Shanghai:20191008T160000
-DESCRIPTION:炼铁CS444下线，CS600#2移位至炼铁CS444位置，开机ok，炉头漏气，请现场自行处理。\nCS844开箱就位，
- 部分短期精度指标完成。
+DESCRIPTION:炼铁CS444下线，CS600#2移位至炼铁CS444位置，开机ok，炉头漏气，请现场自行处理。\nCS844开箱就位，部分短期精度指标完成。
 LOCATION:一炼钢
 X-SYNO-EVT-COLOR:#FFC300
 END:VEVENT
@@ -4844,7 +4712,6 @@ TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20191018T100000
 DTEND;TZID=Asia/Shanghai:20191018T110000
 DESCRIPTION:徐斌用，哔声132报警dimm问题，故障指示电源等蓝色常亮+1也表示内存问题，但测试内存条ok，主板故障，准备送修宝信。
- 
 LOCATION:一炼钢
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -4952,8 +4819,7 @@ SUMMARY:CS600#1试样燃烧不佳
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20191024T090000
 DTEND;TZID=Asia/Shanghai:20191024T110000
-DESCRIPTION:更换限流器氧枪流量0.8，已排除电磁阀堵塞等原因，流量传感器可能需要校准。\n更换为2000cc限流器，氧枪流量1.5；
- 坩埚位置和线圈位置调整；\n测试样品燃烧ok，plate350grid30，样品精度准确度ok。
+DESCRIPTION:更换限流器氧枪流量0.8，已排除电磁阀堵塞等原因，流量传感器可能需要校准。\n更换为2000cc限流器，氧枪流量1.5；坩埚位置和线圈位置调整；\n测试样品燃烧ok，plate350grid30，样品精度准确度ok。
 LOCATION:一炼钢
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -5241,8 +5107,7 @@ SUMMARY:CS600#1漏气
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191113T090000
 DTEND;TZID=Asia/Shanghai:20191113T110000
-DESCRIPTION:检查上、下氧枪进炉头前都正常，出炉头无压力和流量。\n维护炉头，更换燃烧管，更换氧枪密封圈、燃烧管密封圈，清理杯托，拆装
- 出口气路管接头。
+DESCRIPTION:检查上、下氧枪进炉头前都正常，出炉头无压力和流量。\n维护炉头，更换燃烧管，更换氧枪密封圈、燃烧管密封圈，清理杯托，拆装出口气路管接头。
 LOCATION:一炼钢
 X-SYNO-EVT-COLOR:#165AA5
 END:VEVENT
@@ -5269,8 +5134,7 @@ SUMMARY:工控系统交流会
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20191122T133000
 DTEND;TZID=Asia/Shanghai:20191122T163000
-DESCRIPTION:上周魏成文副总去宝信调研，要求宝信和股份管理部门编制2020年股份宝山基地网络安全策划书，内容包括信息安全、工控安全、等
- 保、态势感知、运营保障队伍体系等内容。
+DESCRIPTION:上周魏成文副总去宝信调研，要求宝信和股份管理部门编制2020年股份宝山基地网络安全策划书，内容包括信息安全、工控安全、等保、态势感知、运营保障队伍体系等内容。
 LOCATION:通信室会议室
 X-SYNO-EVT-COLOR:#946055
 END:VEVENT
@@ -5364,56 +5228,18 @@ SUMMARY:原料煤焦S632维修
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20191211T090000
 DTEND;TZID=Asia/Shanghai:20191211T110000
-DESCRIPTION:S632分析仪在正常试验完成后，设定温度从1350℃降温到500℃时，温度不降反升，从1350 升到1450 最大值。经
- 过检查控温电路，热电偶，没有发现异常，设备运行时，观察固态继电器上的动态输入输入电压，均未发现问题。\n浦辰雨推测，该固态继电器安装在设备的恒温
- 箱上，该632设备长期运行，恒温箱温度加环境温度易导致固态继电器温度过高（即超过70摄氏度）导致固态继电器在这个温度下，性能劣化。导致固态继电器
- 输出端持续满功率或者接近满功率输出，温度过高，直到设计极限温度后降温。\n目前已要求班里操作人员，出现问题时，用手机记录附件中的画面，进一步判断
- ，问题所在
+DESCRIPTION:S632分析仪在正常试验完成后，设定温度从1350℃降温到500℃时，温度不降反升，从1350 升到1450 最大值。经过检查控温电路，热电偶，没有发现异常，设备运行时，观察固态继电器上的动态输入输入电压，均未发现问题。\n浦辰雨推测，该固态继电器安装在设备的恒温箱上，该632设备长期运行，恒温箱温度加环境温度易导致固态继电器温度过高（即超过70摄氏度）导致固态继电器在这个温度下，性能劣化。导致固态继电器输出端持续满功率或者接近满功率输出，温度过高，直到设计极限温度后降温。\n目前已要求班里操作人员，出现问题时，用手机记录附件中的画面，进一步判断，问题所在
 LOCATION:
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/g2Gy3nJAonBo69oLjEEyx9LRpTgo
- PDPa/1.jpg;X-SYNO-FILE-SIZE=261103:http://10.3.167.41:5000/webapi/entry.
- cgi/1.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_nam
- e=%22SYNO.Cal.Application%22&SynoToken=aHXA69qxo9tBs&file_rel_uri=NaN165
- 8%2F1658%2Fg2Gy3nJAonBo69oLjEEyx9LRpTgoPDPa%2F1.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/5f7oKkWOBjODZ4a6QNysGijC4rxs
- Nqlv/2.jpg;X-SYNO-FILE-SIZE=245537:http://10.3.167.41:5000/webapi/entry.
- cgi/2.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_nam
- e=%22SYNO.Cal.Application%22&SynoToken=aHXA69qxo9tBs&file_rel_uri=NaN165
- 8%2F1658%2F5f7oKkWOBjODZ4a6QNysGijC4rxsNqlv%2F2.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/5dUjz1TntoMRBXCohuCZi6OQofzN
- yfq7/3.jpg;X-SYNO-FILE-SIZE=212573:http://10.3.167.41:5000/webapi/entry.
- cgi/3.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_nam
- e=%22SYNO.Cal.Application%22&SynoToken=aHXA69qxo9tBs&file_rel_uri=NaN165
- 8%2F1658%2F5dUjz1TntoMRBXCohuCZi6OQofzNyfq7%2F3.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/6liCNUAmwsj38gawZSc695BRS0kI
- tERP/4.jpg;X-SYNO-FILE-SIZE=214238:http://10.3.167.41:5000/webapi/entry.
- cgi/4.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_nam
- e=%22SYNO.Cal.Application%22&SynoToken=aHXA69qxo9tBs&file_rel_uri=NaN165
- 8%2F1658%2F6liCNUAmwsj38gawZSc695BRS0kItERP%2F4.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/YHT5qLEskR5eFuvyKu9wHp4v91QC
- PCLE/5.jpg;X-SYNO-FILE-SIZE=164641:http://10.3.167.41:5000/webapi/entry.
- cgi/5.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_nam
- e=%22SYNO.Cal.Application%22&SynoToken=aHXA69qxo9tBs&file_rel_uri=NaN165
- 8%2F1658%2FYHT5qLEskR5eFuvyKu9wHp4v91QCPCLE%2F5.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/I4viCRzP5caAiJUM9mSa3g8bUpDC
- OpT9/6.jpg;X-SYNO-FILE-SIZE=129168:http://10.3.167.41:5000/webapi/entry.
- cgi/6.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_nam
- e=%22SYNO.Cal.Application%22&SynoToken=aHXA69qxo9tBs&file_rel_uri=NaN165
- 8%2F1658%2FI4viCRzP5caAiJUM9mSa3g8bUpDCOpT9%2F6.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/C03lCYm2ggYbp846MLUCmLWG73Wd
- ZvdR/7.jpg;X-SYNO-FILE-SIZE=243142:http://10.3.167.41:5000/webapi/entry.
- cgi/7.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_nam
- e=%22SYNO.Cal.Application%22&SynoToken=aHXA69qxo9tBs&file_rel_uri=NaN165
- 8%2F1658%2FC03lCYm2ggYbp846MLUCmLWG73WdZvdR%2F7.jpg
-ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/zrC5ajM3IdOU9cbSHQVFyL9XTYrz
- xDjQ/8.jpg;X-SYNO-FILE-SIZE=253849:http://10.3.167.41:5000/webapi/entry.
- cgi/8.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_nam
- e=%22SYNO.Cal.Application%22&SynoToken=aHXA69qxo9tBs&file_rel_uri=NaN165
- 8%2F1658%2FzrC5ajM3IdOU9cbSHQVFyL9XTYrzxDjQ%2F8.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/g2Gy3nJAonBo69oLjEEyx9LRpTgoPDPa/1.jpg;X-SYNO-FILE-SIZE=261103:http://<UPDATE_NAS>:5000/webapi/entry.cgi/1.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1658%2F1658%2Fg2Gy3nJAonBo69oLjEEyx9LRpTgoPDPa%2F1.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/5f7oKkWOBjODZ4a6QNysGijC4rxsNqlv/2.jpg;X-SYNO-FILE-SIZE=245537:http://<UPDATE_NAS>:5000/webapi/entry.cgi/2.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1658%2F1658%2F5f7oKkWOBjODZ4a6QNysGijC4rxsNqlv%2F2.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/5dUjz1TntoMRBXCohuCZi6OQofzNyfq7/3.jpg;X-SYNO-FILE-SIZE=212573:http://<UPDATE_NAS>:5000/webapi/entry.cgi/3.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1658%2F1658%2F5dUjz1TntoMRBXCohuCZi6OQofzNyfq7%2F3.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/6liCNUAmwsj38gawZSc695BRS0kItERP/4.jpg;X-SYNO-FILE-SIZE=214238:http://<UPDATE_NAS>:5000/webapi/entry.cgi/4.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1658%2F1658%2F6liCNUAmwsj38gawZSc695BRS0kItERP%2F4.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/YHT5qLEskR5eFuvyKu9wHp4v91QCPCLE/5.jpg;X-SYNO-FILE-SIZE=164641:http://<UPDATE_NAS>:5000/webapi/entry.cgi/5.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1658%2F1658%2FYHT5qLEskR5eFuvyKu9wHp4v91QCPCLE%2F5.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/I4viCRzP5caAiJUM9mSa3g8bUpDCOpT9/6.jpg;X-SYNO-FILE-SIZE=129168:http://<UPDATE_NAS>:5000/webapi/entry.cgi/6.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1658%2F1658%2FI4viCRzP5caAiJUM9mSa3g8bUpDCOpT9%2F6.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/C03lCYm2ggYbp846MLUCmLWG73WdZvdR/7.jpg;X-SYNO-FILE-SIZE=243142:http://<UPDATE_NAS>:5000/webapi/entry.cgi/7.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1658%2F1658%2FC03lCYm2ggYbp846MLUCmLWG73WdZvdR%2F7.jpg
+ATTACH;TYPE=URI;X-SYNO-REL-URI=NaN1658/1658/zrC5ajM3IdOU9cbSHQVFyL9XTYrzxDjQ/8.jpg;X-SYNO-FILE-SIZE=253849:http://<UPDATE_NAS>:5000/webapi/entry.cgi/8.jpg/?api=SYNO.ShareLink.Download&method=download&version=1&app_name=%22SYNO.Cal.Application%22&SynoToken=<NAS_SHARE_TOKEN>&file_rel_uri=NaN1658%2F1658%2FzrC5ajM3IdOU9cbSHQVFyL9XTYrzxDjQ%2F8.jpg
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:zhanghui@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:zhanghui@local.host";SCHEDULE-STATUS=1.2:mailto:puchenyu@local.hos
- t
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:zhanghui@local.host";SCHEDULE-STATUS=1.2:mailto:puchenyu@local.host
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200107T190314
@@ -5623,9 +5449,7 @@ DTEND;TZID=Asia/Shanghai:20200610T160000
 DESCRIPTION:
 LOCATION:http://live.vhall.com/778055428
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:puchenyu@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.
- host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.host
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200521T082114
@@ -5640,9 +5464,7 @@ DTEND;TZID=Asia/Shanghai:20200623T160000
 DESCRIPTION:
 LOCATION:http://live.vhall.com/937399
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:puchenyu@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.
- host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.host
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200521T081738
@@ -5657,9 +5479,7 @@ DTEND;TZID=Asia/Shanghai:20200527T160000
 DESCRIPTION:
 LOCATION:http://live.vhall.com/761359051
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:puchenyu@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.
- host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.host
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200521T081756
@@ -5674,9 +5494,7 @@ DTEND;TZID=Asia/Shanghai:20200529T160000
 DESCRIPTION:
 LOCATION:http://live.vhall.com/743394390
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:puchenyu@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.
- host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.host
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200521T081823
@@ -5691,9 +5509,7 @@ DTEND;TZID=Asia/Shanghai:20200603T160000
 DESCRIPTION:
 LOCATION:http://live.vhall.com/160031100
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:puchenyu@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.
- host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.host
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200521T081846
@@ -5708,9 +5524,7 @@ DTEND;TZID=Asia/Shanghai:20200605T160000
 DESCRIPTION:
 LOCATION:http://live.vhall.com/580700000
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:puchenyu@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.
- host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.host
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200521T081941
@@ -5725,9 +5539,7 @@ DTEND;TZID=Asia/Shanghai:20200612T160000
 DESCRIPTION:
 LOCATION:http://live.vhall.com/203772365
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:puchenyu@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.
- host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.host
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200521T082013
@@ -5742,9 +5554,7 @@ DTEND;TZID=Asia/Shanghai:20200617T160000
 DESCRIPTION:
 LOCATION:http://live.vhall.com/472086946
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:puchenyu@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.
- host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.host
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200521T082040
@@ -5759,9 +5569,7 @@ DTEND;TZID=Asia/Shanghai:20200619T160000
 DESCRIPTION:
 LOCATION:http://live.vhall.com/637392347
 ORGANIZER;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:puchenyu@local.host
-ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="m
- ailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.
- host
+ATTENDEE;RSVP=TRUE;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;SENT-BY="mailto:puchenyu@local.host";SCHEDULE-STATUS=1.2:mailto:zhangchenxi@local.host
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200526T083721
@@ -5983,14 +5791,7 @@ SUMMARY:旅游
 TRANSP:OPAQUE
 UID:E2CC18BE-72F1-4C19-918D-1800BBFD73A1
 URL;VALUE=URI:
-X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS=陈家镇揽海路799弄1号38幢;X-APPLE-
- MAPKIT-HANDLE=CAESjQIIl8QDEMHK9r7npP4BGhIJo6zfTEx3P0AR22lrRDBzXkAiaAoG5L
- it5Zu9EgJDTjIJ5LiK5rW35biCQgnltIfmmI7ljLpSIemZiOWutumVh+aPvea1t+i3rzc5Oe
- W8hDHlj7czOOW5omIh6ZmI5a626ZWH5o+95rW36LevNzk55byEMeWPtzM45bmiKh7kuIrmtb
- fltIfmmI7ph5HojILlh6/mgqbphZLlupcyOeS4reWbveS4iua1t+W4guW0h+aYjuWMuumZiO
- WutumVh+aPvea1t+i3rzc5OeW8hDHlj7czOOW5ojgvWiMKIQjByva+56T+ARISCaOs30xMdz
- 9AEdtpa0Qwc15AGJfEAw==;X-APPLE-RADIUS=75.34354886552873;X-APPLE-REFERENC
- EFRAME=2;X-TITLE=上海崇明金茂凯悦酒店:geo:31.466008,121.799821
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS=陈家镇揽海路799弄1号38幢;X-APPLE-MAPKIT-HANDLE=CAESjQIIl8QDEMHK9r7npP4BGhIJo6zfTEx3P0AR22lrRDBzXkAiaAoG5Lit5Zu9EgJDTjIJ5LiK5rW35biCQgnltIfmmI7ljLpSIemZiOWutumVh+aPvea1t+i3rzc5OeW8hDHlj7czOOW5omIh6ZmI5a626ZWH5o+95rW36LevNzk55byEMeWPtzM45bmiKh7kuIrmtbfltIfmmI7ph5HojILlh6/mgqbphZLlupcyOeS4reWbveS4iua1t+W4guW0h+aYjuWMuumZiOWutumVh+aPvea1t+i3rzc5OeW8hDHlj7czOOW5ojgvWiMKIQjByva+56T+ARISCaOs30xMdz9AEdtpa0Qwc15AGJfEAw==;X-APPLE-RADIUS=75.34354886552873;X-APPLE-REFERENCEFRAME=2;X-TITLE=上海崇明金茂凯悦酒店:geo:31.466008,121.799821
 END:VEVENT
 BEGIN:VEVENT
 CREATED:20200828T135332
@@ -6161,8 +5962,7 @@ SUMMARY:架设ftp服务器调研
 TRANSP:TRANSPARENT
 DTSTART;TZID=Asia/Shanghai:20201020T090000
 DTEND;TZID=Asia/Shanghai:20201020T110000
-DESCRIPTION:原ftp服务器操作系统win7，软件serv-U（非正版），无固定ip。\n请陈胤敏更换新的win10电脑，申请固定ip
- ，计划下次安装免费FileZilla。\n过度期间对原服务器进行win10升级。\n
+DESCRIPTION:原ftp服务器操作系统win7，软件serv-U（非正版），无固定ip。\n请陈胤敏更换新的win10电脑，申请固定ip，计划下次安装免费FileZilla。\n过度期间对原服务器进行win10升级。\n
 LOCATION:检校楼
 END:VEVENT
 BEGIN:VEVENT
@@ -6593,8 +6393,7 @@ SUMMARY:注册第二届数据分析大赛（名单未导入网站）
 TRANSP:OPAQUE
 DTSTART;TZID=Asia/Shanghai:20211012T090000
 DTEND;TZID=Asia/Shanghai:20211012T093000
-DESCRIPTION:在10月12日至10月17日，通过电脑在Python123.io网站进行用户注册后，进入「我的主页」-「课程」页面，点击
- 「加入新课程」按钮，输入课程代码C5676、工号、姓名，加入课程完成报名。请各位比赛选手务必记清登录该平台使用的邮箱账号名。
+DESCRIPTION:在10月12日至10月17日，通过电脑在Python123.io网站进行用户注册后，进入「我的主页」-「课程」页面，点击「加入新课程」按钮，输入课程代码C5676、工号、姓名，加入课程完成报名。请各位比赛选手务必记清登录该平台使用的邮箱账号名。
 LOCATION:
 END:VEVENT
 BEGIN:VEVENT
