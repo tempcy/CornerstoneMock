@@ -307,7 +307,7 @@ A：不冲突。本地固定 `mode = gateway` + Ollama；上线后改为 `orches
 
 - 架构与 A0–A5：[AGENT.md](AGENT.md)
 - 企业生产（星火/盘古/微信）：[ENTERPRISE.md](ENTERPRISE.md)
-- 仓库里程碑：[../PLAN.md](../PLAN.md)（阶段 3 当前聚焦；与 [项目汇报](../docs/Cornerstone项目汇报.md) 对齐）
+- 仓库里程碑：[../PLAN.md](../PLAN.md)（阶段 3 当前聚焦）
 
 ---
 

@@ -4,7 +4,7 @@
 
 与 [AGENT.md](AGENT.md) 的关系：边缘 **Agent 仍只连本机 Bridge**；模型与聊天入口均通过公司侧 **仪器智能体（BaoClaw / 编排服务）** 间接交互，避免每台工控机配置多套大模型密钥。
 
-> 对外汇报摘要：[docs/Cornerstone项目汇报.md](../docs/Cornerstone项目汇报.md)
+> 对外进度以仓库 [README.md](../README.md) 与 [CHANGELOG.md](../CHANGELOG.md) 为准。
 
 ---
 

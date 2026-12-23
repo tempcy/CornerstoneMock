@@ -1,6 +1,6 @@
 # Changelog
 
-安装包版本（仓库根目录 `VERSION`）自 **0.1.17** 之后按三位规则递增，详见 [installer/README.md](installer/README.md)：
+安装包版本（仓库根目录 `VERSION`）自 **1.2.4** 之后按三位规则递增，详见 [installer/README.md](installer/README.md)：
 
 | 位 | 何时 +1 | 重置 |
 | --- | --- | --- |
@@ -12,10 +12,157 @@
 
 ## [Unreleased]
 
-### Agent (0.3.4)
+- 项目说明已按当前版本重写：安装包 **1.3.2**，Agent **0.4.10**。README、计划、安装说明和 Agent 说明补上 COMPAC、软件更新、网桥控制台和 Agent 网关。
 
+## [1.3.2] - 2026-12-23
+
+| 包 | 版本 |
+| --- | --- |
+| cornerstone-bridge | 1.3.2 |
+| cornerstone-web | 1.3.2 |
+| cornerstone-cli | 1.3.2 |
+
+- **TCP 结果转发**（`compac_result_target = "tcp"`，与 COMPAC 串口结果转发二选一）：仍监听仪器 SampleSet XML，按同一套格式预设/自定义格式/字段映射生成电文，经 TCP 发给 LIMS 等接收方。可选长连接或每条发完即断开（`result_tcp_connection_mode`）；只处理均值或只处理单点（`result_tcp_record_mode`，单点可选是否含排除点）；每条等待 ACK（可配 ACK/NAK 内容与超时）或固定延迟（`result_tcp_wait_mode` / `result_tcp_delay_ms`）；另有重发次数与间隔、连接超时、编码、前后缀（支持 `<STX>`/`<CR><LF>` 记号）、KeepAlive、TCP_NODELAY、空闲重连等。配置项见 `cornerstone-bridge.config.example.toml` 的 `result_tcp_*`，Bridge UI 配置页新增「TCP 结果转发」分组，REST `/api/compac/settings` 支持 `resultTarget` 与 `resultTcp*`。
+
+## [1.3.1] - 2026-12-21
+
+| 包 | 版本 |
+| --- | --- |
+| cornerstone-bridge | 1.3.1 |
+| cornerstone-web | 1.3.1 |
+| cornerstone-cli | 1.3.1 |
+
+- **COMPAC 结果转发 · 智能拆单点**（`compac_result_both_mode = "smart_split"`）：只逐条发送包括状态的单点，排除状态的单点不发，超过 2 个包括单点时取最后 2 个；只有一个包括单点或只有均值时复制成两条，供只认单点的 LIMS 取两点平均。状态值兼容中文「已包括 / 已排除」及「包括」、英文 Included/Excluded 与 IsExcluded 布尔写法；支持 `<SampleRep>` 单点标签与 `OxygenConcentration`/`NitrogenConcentration`/`Mass` 字段映射。
+
+## [1.3.0] - 2026-12-20
+
+**定位**：增加 Bridge 能力。中版本 +1，小版本归 0。
+
+| 包 | 版本 |
+| --- | --- |
+| cornerstone-bridge | 1.3.0 |
+| cornerstone-web | 1.3.0 |
+| cornerstone-cli | 1.3.0 |
+
+- **COMPAC 结果转发**：仪器经 TCP 推送 SampleSet XML，Bridge 解析后按可配格式从串口发出。
+- 串口收到试样指令后入队，并按 Sample ID 回显 Sample Type。
+- 输出格式支持正则命名组或占位符模板；内置氧氮 / 碳硫 / 氧氮氢协议定宽与 Compac 逗号分隔预设。
+- 结果串口可与指令共用，或使用独立串口；握手、STX/ETX、BCT/CKS、长度校验均可配。
+- XML 仅有均值则发均值，仅有重复则发重复；两者并存时可选发均值或逐条发重复。
+- 格式所需字段在 XML 中缺失时填空；XML 多出的字段不输出。
+
+### Agent (0.4.10)
+
+- 控制台窗口、托盘和提示改为「Cornerstone Agent网关控制台」。
+- 运维台标题和品牌改为「Cornerstone Agent网关」。
+
+### Agent (0.4.0)
+
+- 版本从 0.3.x 收到 **0.4.0**。`installer-agent\build-release.ps1` 打包前把同一版本号写入 `pyproject.toml` 和 `__version__`，安装包文件名与 `ProductVersion` 使用这个号。
 - **A2 规则引擎首条**：`instrument.daily_maintenance_counters` — 每 4h（可配）经 Bridge `GET /api/instrument/counters` 检查未排除且 `IsExpired` 的维护项；命中写入 `rules_audit.jsonl`。
 - 新增 `rules_eval` job / `eval_instrument_rules` tool、`cornerstone-agent rules eval` CLI、`/api/ui/rules` 查询；默认不自动 `post_operator_notice`。
+
+### Agent (0.4.6)
+
+- 编排先接受 `/health`，再探测 Bridge、再清理时序库。避免启动时整库删除堵住端口，更新窗口一直停在健康检查。
+- 过期样本改为分批删除，单条 SQL 不再塞进全部 id。
+
+### Agent (0.4.9)
+
+- 仪器更新页「保存设置」改到工具栏主按钮，避免被表单网格拉成整行灰条，看起来像没有保存按钮。
+- **安装/升级时一并配置服务启停权限**：`register-agent-service.ps1` 给交互用户 START/STOP；失败则安装报错。控制台普通权限即可重启；静默更新后也会再套一次。若仍被拒绝，控制台会弹一次 UAC 并顺便修好 ACL。
+
+### Agent (0.4.8)
+
+- 运维台读时序库不再等待清理用的写入锁。大库后台清理时，总览仍能列出仪器。
+
+### Agent (0.4.7)
+
+- 时序库清理改到后台线程，并在每批之间让出 CPU。0.4.6 安装包仍在主线程里整库清理，大库会把健康检查和运维台饿死。
+
+---
+
+## [1.2.4] - 2026-12-20
+
+**定位**：界面名称表述。小版本 +1。
+
+| 包 | 版本 |
+| --- | --- |
+| cornerstone-bridge | 1.2.4 |
+| cornerstone-web | 1.2.4 |
+| cornerstone-cli | 1.2.4 |
+
+- Bridge 控制台窗口、托盘和提示改为「Cornerstone Bridge 网桥控制台」。
+- Web 页标题改为「Cornerstone Mock网桥」。
+
+## [1.2.3] - 2026-12-17
+
+**定位**：Bug 修正。升版原因：``-Bump patch``。
+
+| 包 | 版本 |
+| --- | --- |
+| cornerstone-bridge | 1.2.3 |
+| cornerstone-web | 1.2.3 |
+| cornerstone-cli | 1.2.3 |
+
+- 修复 Bridge 控制台打开崩溃：软件更新页缺少 `QProgressBar` / `QApplication` 导入。
+
+## [1.2.2] - 2026-12-17
+
+**定位**：Bug 修正。升版原因：``-Bump patch``。
+
+| 包 | 版本 |
+| --- | --- |
+| cornerstone-bridge | 1.2.2 |
+| cornerstone-web | 1.2.2 |
+| cornerstone-cli | 1.2.2 |
+
+- **加回仪器整包更新接口** `GET/POST /api/admin/software-update`（及 token/apply/dismiss）。1.2.0/1.2.1 源码树里 Bridge 侧丢失，运维台显示「无更新接口」。Agent 推送后仍为 pending，Bridge 控制台「软件更新」页确认安装。
+- Web 代理转发 `X-Cornerstone-*` 头，推送经 8080 到达 Bridge。
+
+## [1.2.1] - 2026-12-17
+
+**定位**：Bug 修正。升版原因：``-Bump patch``。
+
+| 包 | 版本 |
+| --- | --- |
+| cornerstone-bridge | 1.2.1 |
+| cornerstone-web | 1.2.1 |
+| cornerstone-cli | 1.2.1 |
+
+- 分析页文案：纳入/剔除改为**包括/排除**。
+- 传送格式下拉加宽，完整显示 key 与名称。
+- 修复包括/排除后单点状态不刷新：SetReps 真机字段是 ``IsExcluded``（原先只认 ``Excluded``），排除后重查仍显示包括。
+
+---
+
+## [1.2.0] - 2026-12-13
+
+**定位**：Bridge 增加单点包括、排除和重发。发布线从已安装的 **1.1.8** 进一个中版本。
+
+### 单点数据处理
+
+- 分析页可选中一个重复样，包括、排除，或按传送格式重发。
+- `POST /api/instrument/sample-point`。网页指令都带 Cookie。包括和排除的应答只回网页，即使 Cookie 对上上位机也不写回去。传送仍按 Cookie 回上位机。
+- 仪器不在远程控制模式时，按钮禁用，接口不发令。已排除的点不进元素统计。
+- CLI 单次与交互模式增加 `include-samples`、`exclude-samples`、`transmit-samples`。
+
+---
+
+## 0.1.17
+
+**定位**：Bridge 增加操作员建议下行（Agent / 智宝 → 控制台对话框）。本版仍沿用 0.1.x 补丁号；**其后**安装包升版改用上文三位规则。
+
+### Bridge
+
+- **操作员建议 inbox**：REST `GET/POST /api/operator-notices`、单条查询与 `/ack` 确认；内存 + 可选 JSON 落盘；仅展示与确认，不写仪器。
+- **控制台**：新增「运维建议」页签（列表、待确认计数、已读/已处理）；`reject` / `maintain` 级建议弹窗提醒。
+
+| 包 | 版本 |
+| --- | --- |
+| cornerstone-bridge | 0.1.17 |
+| cornerstone-web | 0.1.17 |
+| cornerstone-cli | 0.1.17 |
 
 ---
 

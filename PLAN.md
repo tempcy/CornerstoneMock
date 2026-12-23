@@ -2,17 +2,18 @@
 
 围绕 LECO 气体分析仪器远程运维，构建「稳定通信 + AI 诊断 + 自动处置」能力。基于当前仓库（`cornerstone-cli` + `cornerstone-bridge` + `cornerstone-web` + `CornerstoneQueue` + `CornerstoneAgent`），分阶段落地。
 
-> 与对外汇报对齐：[docs/Cornerstone项目汇报.md](docs/Cornerstone项目汇报.md)
+> 进度与版本以仓库根目录 [README.md](README.md)、[CHANGELOG.md](CHANGELOG.md) 和 [`VERSION`](VERSION) 为准。当前安装包 **1.3.2**，Agent **0.4.10**。
 
-### 进度快照（2026-08）
+### 进度快照（2026-12）
 
 
 | 阶段 | 组件 | 状态 |
 | --- | --- | --- |
-| **0–1** | Bridge / Web / CLI：TCP 网关 + REST + XML 解析、配置拆分、Bridge 控制台、Web 分析页（ECharts） | ✅ 已实现 |
+| **0–1** | Bridge / Web / CLI：TCP 网关 + REST + XML 解析、配置拆分、网桥控制台、Web 分析页（ECharts、单点包括/排除/重发） | ✅ 已实现 |
 | **1b** | CornerstoneQueue：试样代码缓存、Bridge 在线管理与发送、贴边收纳 | ✅ 已实现 |
-| **2** | 边缘 **CornerstoneAgent**：A0 编排 + P0/P1 查数；**A1 长周期 SQLite 时序**；**D0–D2 建议下行 → Bridge 操作员对话框**；**A2 规则首条（日常维护计数器 4h）** | ✅ A0–A1 + 下行 + A2 首条；更多规则 / A3 信息窗口未做 |
-| **3** | 公司内网：**仪器智能体**、**仪器知识库**、**公司大模型**；对话查询分析结果与仪器状态 | ✅ C0–C1（智宝 P0/P1）；C2 检索 / C2+ 反馈 schema 进行中；C3 宝武聊天未做 |
+| **1c** | Bridge：COMPAC 串口指令与结果转发、TCP 结果转发、软件更新接收与控制台确认安装 | ✅ 已实现 |
+| **2** | 边缘 **CornerstoneAgent 0.4.10**：编排 + P0/P1 查数；SQLite 时序；建议下行；A2 规则首条；运维台；仪器整包推送；独立安装包 | ✅ 已实现；更多规则 / A3 信息窗口未做 |
+| **3** | 公司内网：**仪器智能体**、**仪器知识库**、**公司大模型**；对话查询分析结果与仪器状态 | ✅ C0–C1；C2 检索 / C2+ 反馈 schema 进行中；C3 宝武聊天未做 |
 | **远期** | Bridge 北向 Modbus / MQTT | 📋 暂缓 |
 
 
@@ -514,9 +515,9 @@ Schema：`CornerstoneAgent/schemas/kb-feedback.v1.json`；**存储 Plan A**：`B
 | `CornerstoneBridge` / `cornerstone-bridge` | 网关 + 解析 + REST（`cornerstone-bridge`）；`cornerstone-bridge-ui` 桌面控制台；北向 Modbus/MQTT（远期暂缓） |
 | `CornerstoneWeb` / `**cornerstone-web`**   | 静态 UI + 可选 BFF；`web_static` 含 ECharts；入口 `cornerstone-web`、`cornerstone-web-dev`                                       |
 | `CornerstoneQueue`                         | WinUI 3 悬浮窗（M1–M3 + 可选 UI 自动点击 ✅）；`CornerstoneQueue.sln`；设置见 `%LocalAppData%\CornerstoneQueue\settings.json` |
-| `installer/`                               | PyInstaller + Inno Setup：Bridge 必选，Web/Queue/CLI/Bridge 控制台可选；Bridge/Web 可注册系统服务（默认全选） |
-| `CornerstoneAgent`                         | 边缘 Agent + 公司智能体规格；[AGENT.md](CornerstoneAgent/AGENT.md)、[ENTERPRISE.md](CornerstoneAgent/ENTERPRISE.md)、[INTERFACE.md](CornerstoneAgent/INTERFACE.md)、[LOCAL-DEV.md](CornerstoneAgent/LOCAL-DEV.md) |
-| `docs/Cornerstone项目汇报.md`              | 对外汇报稿（与本文进度/后续计划对齐）                                                                   |
+| `installer/`                               | PyInstaller + Inno Setup：Bridge 必选，Web/Queue/CLI/Bridge 控制台可选；Bridge/Web 可注册系统服务（默认全选）。当前安装包 **1.3.2** |
+| `installer-agent/`                         | Agent 独立安装包。当前 Agent **0.4.10** |
+| `CornerstoneAgent`                         | 边缘 Agent 网关 + 公司智能体规格；[AGENT.md](CornerstoneAgent/AGENT.md)、[ENTERPRISE.md](CornerstoneAgent/ENTERPRISE.md)、[INTERFACE.md](CornerstoneAgent/INTERFACE.md)、[LOCAL-DEV.md](CornerstoneAgent/LOCAL-DEV.md) |
 
 
 - 新程序建议**独立目录**（或后续独立仓库），pip 依赖 `cornerstone-cli` 或 HTTP 调用 Bridge。

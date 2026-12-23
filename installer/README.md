@@ -1,10 +1,10 @@
 # Cornerstone Mock 安装程序
 
-**发布版本**由仓库根目录 [`VERSION`](../VERSION) 决定（当前 **0.1.17**）；`build-release.ps1` 与 Inno Setup 均读取该文件。每次打包还会自动生成**构建标识码**（UTC 时间戳 + Git 短哈希，例如 `20250525143000-a1b2c3d`），输出 `CornerstoneMock-Setup-<版本>-<标识码>.exe`。
+**发布版本**由仓库根目录 [`VERSION`](../VERSION) 决定（当前 **1.3.2**）；`build-release.ps1` 与 Inno Setup 均读取该文件。每次打包还会自动生成**构建标识码**（UTC 时间戳 + Git 短哈希，例如 `20250525143000-a1b2c3d`），输出 `CornerstoneMock-Setup-<版本>-<标识码>.exe`。
 
 ### 版本号规则（MAJOR.MINOR.PATCH）
 
-安装包三位版本以 **0.1.17** 为当前基线；**其后**按下列规则递增（用 `installer\bump-version.ps1`）：
+安装包三位版本以当前 [`VERSION`](../VERSION)（**1.3.2**）为基线，按下列规则递增（用 `installer\bump-version.ps1`）：
 
 | 位 | 何时 +1 | 其余位 |
 | --- | --- | --- |
@@ -14,7 +14,7 @@
 
 相对当前 `VERSION`：仅修 bug → 第三位 +1；新增 Bridge 能力 → 第二位 +1 且小版本归 0；架构/界面大更新 → 第一位 +1 且中、小归 0。
 
-`CornerstoneAgent` 使用独立版本（见该包 `pyproject.toml`），不随安装包 `VERSION` 联动。安装包内 `cornerstone-bridge` / `cornerstone-web` / `cornerstone-cli` 与 `VERSION` 保持一致。
+`CornerstoneAgent` 使用独立版本（见该包 `pyproject.toml` 与 `__version__`），不随安装包 `VERSION` 联动。打包时 `installer-agent\build-release.ps1` 会先把同一个版本号写入这两处，再写进安装包文件名和 `ProductVersion`。传入 `-Version x.y.z` 时以该参数为准并回写源码；不传则使用 `pyproject.toml` 里的版本，并强制 `__version__` 与它一致。安装包内 `cornerstone-bridge` / `cornerstone-web` / `cornerstone-cli` 与 `VERSION` 保持一致。
 
 升版：
 
@@ -27,7 +27,7 @@ cd installer
 
 升版后请补全 `CHANGELOG.md` 中新章节的变更说明，再执行 `.\build-release.ps1`。
 
-生成 **Bridge（必选）**、**Web / Queue / CLI（可选）** 的 Windows 安装包；支持将 **Bridge**、**Web** 注册为 Windows 服务（默认勾选）。
+生成 **Bridge（必选）**、**Web / Queue / CLI（可选）** 的 Windows 安装包；支持将 **Bridge**、**Web** 注册为 Windows 服务（默认勾选）。Agent 安装包不在本目录，见 `installer-agent\build-release.ps1`（当前 Agent **0.4.10**）。
 
 `staging/`、`pydist/`、`pywork/`、`.venv-build/`、`_qtest/` 及 `dist/` 安装包为本地构建产物，已列入仓库根目录 `.gitignore`，**不会**提交到 GitHub。
 
@@ -153,7 +153,8 @@ C:\Program Files\CornerstoneMock\
 
 1. 若存在旧版 `%ProgramData%\CornerstoneMock\` 配置，先迁移到 `%APPDATA%\CornerstoneMock\`。
 2. 若 Roaming 下仍有旧版 `.json`，则与安装包内 `config\*.example.toml` **合并**并迁移为 TOML（保留 IP/端口/账号等，仅补全新增项；**样品队列 JSON 不转换**）。
+3. 安装了 Web 时，按 `web_port`（默认 8080）为 `Web\cornerstone-web.exe` 添加入站防火墙规则「Cornerstone Web」。
 
 ## 卸载
 
-卸载时会执行 `scripts\uninstall-services.ps1`：停止 `CornerstoneBridge` / `CornerstoneWeb` 服务、结束 `cornerstone-bridge` / `cornerstone-web` / `CornerstoneQueue` 等进程、移除 NSSM 服务，再删除 `C:\Program Files\CornerstoneMock\`。**用户配置目录 `%APPDATA%\CornerstoneMock\` 默认保留。**
+卸载时会执行 `scripts\uninstall-services.ps1`：停止 `CornerstoneBridge` / `CornerstoneWeb` 服务、结束 `cornerstone-bridge` / `cornerstone-web` / `CornerstoneQueue` 等进程、移除 NSSM 服务、删除「Cornerstone Web」防火墙规则，再删除 `C:\Program Files\CornerstoneMock\`。**用户配置目录 `%APPDATA%\CornerstoneMock\` 默认保留。**

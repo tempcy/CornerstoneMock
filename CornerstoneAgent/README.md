@@ -1,6 +1,6 @@
 # CornerstoneAgent
 
-仪器驻场**边缘执行服务** + C1 编排（P0/P1 tools）+ **A1 长周期 SQLite 时序**。
+当前版本 **0.4.10**。仪器驻场**边缘网关**：编排（P0/P1 tools）、**A1 长周期 SQLite 时序**、A2 规则、运维台、仪器整包推送。运维台标题为「Cornerstone Agent网关」，控制台为「Cornerstone Agent网关控制台」。
 
 - 架构：[AGENT.md](AGENT.md)、[ENTERPRISE.md](ENTERPRISE.md)
 - **接口表**：[INTERFACE.md](INTERFACE.md)
@@ -24,11 +24,13 @@ python3 -m cornerstone_agent run
 | `http://127.0.0.1:8090/health` | 编排健康检查 |
 | `http://127.0.0.1:8090/ui/` | 运维台（状态 + 时序 + 配置/采集任务） |
 | `GET /api/ui/overview` | 状态总览 JSON |
-| `GET /api/ui/config` | 当前配置（采集任务可写） |
+| `GET /api/ui/config` | 当前配置（可在页面生成并修改） |
+| `POST /api/ui/config/generate` | 按页面内容生成配置文件（文件已存在则拒绝覆盖） |
+| `PUT /api/ui/config` | 保存身份 / Bridge / 仪器 / 编排 / 采集任务并热加载 |
 | `GET /api/ui/timeseries` | A1 时序查询（`instrument_id`、`hours`、可选 `metric` / `job_id`） |
 | `GET /api/ui/timeseries/export.csv` | 时序 CSV 导出 |
 | `POST /api/ui/timeseries/collect-once` | 立即采集一票写入 SQLite（可选 `job_id`） |
-| `PUT /api/ui/timeseries/jobs` | 保存采集任务并热加载（不改 `instruments[]`） |
+| `PUT /api/ui/timeseries/jobs` | 只保存采集任务并热加载（无配置文件时会先生成） |
 | `POST /api/ui/instruments/ping` | 探测单台 Bridge |
 | `POST /v1/agents/register` | Agent 注册 |
 | `POST /v1/agents/heartbeat` | 心跳 |
@@ -41,7 +43,9 @@ BaoClaw 技能：`BaoClaw/skills/cornerstone_instrument/`（schema 与 `schemas/
 
 冒烟：`python3 scripts/smoke_c1.py`（步骤详见 [TESTING.md](TESTING.md)）
 
-**当前阶段**：C1 步骤 1–4 已落地（含 P1 `collect_instrument`）；**A1 长周期 SQLite 时序已落地**；**A2 规则引擎首条**（`instrument.daily_maintenance_counters`，每 4h 查维护计数器 IsExpired）已落地；`log_tail` 与更多规则未启动。
+**当前阶段**：C1 查数、A1 时序、A2 规则首条、操作员建议下行、仪器 Mock 整包推送和 Agent 安装包更新已落地。`log_tail` 与更多规则未启动。
+
+安装包由 `installer-agent\build-release.ps1` 生成 `CornerstoneAgent-Setup-0.4.10-<构建标识码>.exe`。仪器侧 Mock 整包推送见 [docs/仪器软件推送更新.md](docs/仪器软件推送更新.md)。
 
 ### A2 规则（首条）
 

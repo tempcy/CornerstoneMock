@@ -1,36 +1,36 @@
-# Cornerstone 远程控制（Python CLI + Bridge + Web）
+# Cornerstone 远程控制（CLI + Bridge + Web + Agent）
 
-**当前版本：0.1.17**（变更见 [CHANGELOG.md](CHANGELOG.md)；安装包版本规则见 [installer/README.md](installer/README.md)）
+**安装包版本：1.3.2**（`CornerstoneCLI` / `CornerstoneBridge` / `CornerstoneWeb` 与仓库根目录 [`VERSION`](VERSION) 一致）。  
+**Agent 版本：0.4.10**（独立编号，见 `CornerstoneAgent/pyproject.toml`）。  
+变更见 [CHANGELOG.md](CHANGELOG.md)；安装包版本规则见 [installer/README.md](installer/README.md)。后续路线见 [PLAN.md](PLAN.md)。
 
-后续开发路线图见 [PLAN.md](PLAN.md)（与 [项目汇报](docs/Cornerstone项目汇报.md) 对齐）。
+本仓库覆盖仪器侧远程控制、网桥、网页、样品队列，以及边缘 Agent。原始 C# WPF 客户端放在本地 `Cornerstone_RemoteControlClient/` 自行对照（该目录已列入 `.gitignore`）。
 
-本仓库为 **Python CLI（`CornerstoneCLI`）**、**Bridge（`CornerstoneBridge`）** 与 **Web UI（`CornerstoneWeb` 目录，包名 `cornerstone-web`）**。原始 C# WPF 客户端请放在本地 `**Cornerstone_RemoteControlClient/`** 目录自行对照（该目录已列入 `.gitignore`，**不会**推送到 Git）。
+- `CornerstoneCLI/`：`cornerstone-cli`（协议与 TCP/HTTP 通信内核）。
+- `CornerstoneBridge/`：`cornerstone-bridge`（TCP 网关、XML 解析、REST、COMPAC 结果转发、软件更新接收）；`cornerstone-bridge-ui`（PySide6 托盘控制台，窗口标题「Cornerstone Bridge 网桥控制台」）。
+- `CornerstoneWeb/`：`cornerstone-web`（静态页 + `/api/*` 代理到 Bridge）；页面标题「Cornerstone Mock网桥」；`cornerstone-web-dev` 一键起 Bridge + Web。
+- `CornerstoneQueue/`：WinUI 3 桌面悬浮窗（缓存样品队列，HTTP 调 Bridge REST；可选仪器 UI 自动点击确认）。
+- `CornerstoneAgent/`：边缘 Agent 网关（编排、P0/P1 查数、SQLite 时序、规则、运维台、仪器整包推送）。说明见 [CornerstoneAgent/README.md](CornerstoneAgent/README.md)。
+- `installer/`：Mock 安装包（Bridge / Web / Queue / CLI）。
+- `installer-agent/`：Agent 安装包，与 Mock 安装包分开构建。
 
-- `**CornerstoneCLI/`**：`cornerstone-cli`（协议与 TCP 通信内核）。
-- `**CornerstoneBridge/`**：`cornerstone-bridge`（TCP 网关、XML 解析、`/api/`* REST）；`cornerstone-bridge-ui`（可选 PySide6 托盘控制台，见 `[ui]` 额外依赖）。
-- `**CornerstoneWeb/`**：`cornerstone-web`（静态页 + 将 `/api/`* 代理到 Bridge）；`cornerstone-web-dev` 一键起 Bridge + Web。
-- `**CornerstoneQueue/`**：WinUI 3 桌面悬浮窗（缓存样品队列，HTTP 调 Bridge REST；可选仪器 UI 自动点击确认）。
-- `**CornerstoneAgent/`**：边缘 Agent（A0 编排 + P0/P1 查数 + **A1 SQLite 时序**）；规则/信息窗口见 [CornerstoneAgent/AGENT.md](CornerstoneAgent/AGENT.md)、[ENTERPRISE.md](CornerstoneAgent/ENTERPRISE.md) 与 [PLAN.md](PLAN.md)。
-
-下文所述 **Python 版通信内核** 与配套工具位于上述三个子目录中，用于替代/复用原客户端中的核心通信逻辑：
+通信内核与原客户端对齐：
 
 - **TCP 通道**：4 字节小端长度前缀 + payload（默认 UTF-16LE，对应 C# `Encoding.Unicode`）
 - **HTTP 通道**：向云端 `https://remote.lecosoftware.com/...` 发送 `text/xml` POST（对应 C# `WebRequestor`）
 
-> 说明：当前版本聚焦“通信层可用、协议一致、可跑通基本命令”。WPF UI/ViewModel 迁移会在此基础上继续推进。
-
 ## CLI / Bridge / Web 概览
 
 
-| 工具            | 入口命令                              | 作用                                                     |
-| ------------- | --------------------------------- | ------------------------------------------------------ |
-| **CLI**       | `cornerstone-cli`                 | 直连仪器 TCP 或云端 HTTP；脚本与协议调试。                             |
-| **Bridge**    | `cornerstone-bridge`              | TCP 网关 + `/api/`* REST（队列、instrument_rq、解析 JSON）。      |
-| **Bridge UI** | `cornerstone-bridge-ui`           | 桌面控制台（系统托盘）：配置、日志（级别筛选/智能滚动）、连接/队列监控、服务启停；连 Bridge REST API。      |
-| **Web**       | `cornerstone-web`                 | 静态 SPA；`/api/`* 反向代理到 Bridge。                          |
-| **Queue**     | `CornerstoneQueue`（VS 生成 exe）     | 精简悬浮窗：队列查看/发送、状态一行、连 Bridge `:8081`；可选 FlaUI 自动点击仪器确认。 |
-| **Agent** | `cornerstone-agent` | 边缘编排 + P0/P1 查数 + A1 长周期时序（SQLite）；经 Bridge REST 取数。 |
-| **本地开发**      | `cornerstone-web-dev` / `dev.ps1` | 同进程启动 Bridge + Web（读 Bridge + Web 两份配置，或兼容旧版单文件）。      |
+| 工具 | 入口命令 | 作用 |
+| --- | --- | --- |
+| **CLI** | `cornerstone-cli` | 直连仪器 TCP 或云端 HTTP；脚本与协议调试。 |
+| **Bridge** | `cornerstone-bridge` | TCP 网关 + REST（队列、查数、COMPAC、软件更新、运维建议）。 |
+| **Bridge UI** | `cornerstone-bridge-ui` | 「Cornerstone Bridge 网桥控制台」：连接/队列、运维建议、软件更新、配置、日志、服务启停。 |
+| **Web** | `cornerstone-web` | 「Cornerstone Mock网桥」静态页；`/api/*` 反向代理到 Bridge。 |
+| **Queue** | `CornerstoneQueue`（VS 生成 exe） | 精简悬浮窗：队列查看/发送、状态一行、连 Bridge `:8081`；可选 FlaUI 自动点击仪器确认。 |
+| **Agent** | `cornerstone-agent` | 「Cornerstone Agent网关」：编排、查数、时序、规则、运维台、向仪器推送 Mock 安装包。 |
+| **本地开发** | `cornerstone-web-dev` / `dev.ps1` | 同进程启动 Bridge + Web（读 Bridge + Web 两份配置，或兼容旧版单文件）。 |
 
 
 **典型组合**：`cornerstone-web-dev` 或分开起 Bridge + Web；TCP 客户端与 `cornerstone-cli tcp …` 的 `--host/--port` 指向配置中的 `**host`/`port`**（网关端口，非 `web_port`）。
@@ -42,9 +42,14 @@
                     │
 CornerstoneQueue ───┤
   (悬浮窗 REST)     ▼
-            cornerstone-bridge :8081  (/api/* REST)
+            cornerstone-bridge :8081 / :8080
                     ├── TCP 网关 :54321  ◄── 远程客户端 / CLI
+                    ├── COMPAC 串口 / TCP 结果转发 ──► LIMS 或上位机
                     └── 上游 TCP ──► Cornerstone 仪器
+
+Cornerstone Agent网关 :8090
+        ├── Bridge REST :8080 ──► 各仪器工控机
+        └── 仪器整包推送 ──► Bridge「软件更新」待确认安装
 ```
 
 配置文件拆为两份（复制对应示例为本地配置后修改）：
@@ -96,7 +101,7 @@ cd installer
 | 安装组件            | 默认           | 说明                                                           |
 | --------------- | ------------ | ------------------------------------------------------------ |
 | **Bridge**      | **必选**（不可取消） | `cornerstone-bridge.exe`（PyInstaller 目录发行版）                  |
-| **Bridge 控制台**  | 选中           | `Bridge\cornerstone-bridge-ui.exe`（托盘：配置、日志筛选、连接/队列监控、服务启停） |
+| **Bridge 控制台**  | 选中           | `Bridge\cornerstone-bridge-ui.exe`（窗口标题「Cornerstone Bridge 网桥控制台」；托盘：连接/队列、运维建议、软件更新、配置、日志、服务启停） |
 | **Web**         | 选中           | `cornerstone-web.exe`                                        |
 | **Queue**       | 选中           | `CornerstoneQueue.exe`（自包含 .NET 8 + WASDK，仪器机无需另装运行时）        |
 | **CLI**         | 选中           | `cornerstone-cli.exe`                                        |
@@ -104,15 +109,19 @@ cd installer
 | **Web 系统服务**    | 选中           | 服务名 `CornerstoneWeb`                                         |
 
 
-安装后请编辑 `%APPDATA%\CornerstoneMock\cornerstone-bridge.config.toml`（或旧版 `.json`）：上游仪器地址、`privileged_add_samples_host`、端口等。开发调试仍可用 pip 可编辑安装，不必使用安装包。
+安装后请编辑 `%APPDATA%\CornerstoneMock\cornerstone-bridge.config.toml`（或旧版 `.json`）：上游仪器地址、`privileged_add_samples_host`、端口、COMPAC 等。开发调试仍可用 pip 可编辑安装，不必使用安装包。
+
+Agent 使用独立安装包，见下文 [Cornerstone Agent](#cornerstone-agent边缘网关)。
 
 ## Bridge 桌面控制台
 
-`cornerstone-bridge-ui` 与 Bridge 同包（`cornerstone_bridge.ui`），需安装 `**[ui]`** 额外依赖（PySide6）。托盘应用与 `cornerstone-web` 浏览器界面互补：
+`cornerstone-bridge-ui` 与 Bridge 同包（`cornerstone_bridge.ui`），需安装 `**[ui]`** 额外依赖（PySide6）。窗口、托盘和提示使用「Cornerstone Bridge 网桥控制台」。托盘应用与网页互补：
 
-- **连接与监控**：上游仪器 TCP、已连接远程客户端列表、`GET /api/monitor`；左下角持续显示 Bridge REST 连接状态；可启停上游连接与 TCP 网关、停止/重启 Bridge 服务（安装版需管理员权限）。
+- **连接监控**：上游仪器 TCP、已连接远程客户端列表、`GET /api/monitor`；可调整客户端 IP 策略；可启停上游连接与 TCP 网关、停止/重启 Bridge 服务（安装版需管理员权限）。
 - **通讯队列**：待发送 AddSamples 列表（`GET /api/queue`）
-- **配置**：编辑 `cornerstone-bridge.config.toml`（或 `.json`）；「**应用到运行中的 Bridge**」可**不重启**更新：上游地址、队列上限、特权 IP、`log_verbose_gateway`、控制台 `log_level`；TCP/REST 监听、长连接模式等须重启服务。
+- **运维建议**：查看并确认 Agent / 智宝下发的操作员建议（`/api/operator-notices`）。
+- **软件更新**：接收 Agent 推送的 Mock 安装包，校验后挂起；本机确认后打开安装向导。每台仪器使用独立 Update Token。
+- **配置**：编辑 `cornerstone-bridge.config.toml`（或 `.json`），含 COMPAC 串口、结果转发和 TCP 结果转发。「**应用到运行中的 Bridge**」可**不重启**更新：上游地址、队列上限、特权 IP、`log_verbose_gateway`、控制台 `log_level`；TCP/REST 监听、长连接模式等须重启服务。
 - **日志**：尾随 `log_file`；可按 **DEBUG / INFO / WARNING / ERROR** 级别筛选；向上查看历史时新日志不会强制滚到底部（仅在已处于底部时自动跟随）。**RQ 类 XML** 默认不进日志文件，须勾选详细日志并「应用」后才会出现在此页。
 - **托盘**：单击图标打开主窗口；支持登录时自启动（安装包可选任务）
 
@@ -123,7 +132,7 @@ py -3.14 -m pip install -e "./CornerstoneBridge[ui]"
 cornerstone-bridge-ui
 ```
 
-> **勿与网关重复启动**：控制台**不会**也**不应**替代 `cornerstone-bridge` / Bridge 服务。请运行 `cornerstone-bridge-ui`（或开始菜单「Bridge 控制台」），**不要**再双击 `cornerstone-bridge.exe`；否则端口 54321 冲突（WinError 10048）。打开控制台**无需**先停止 Bridge 服务。安装版控制台默认请求管理员权限（便于重启服务）。
+> **勿与网关重复启动**：控制台**不会**也**不应**替代 `cornerstone-bridge` / Bridge 服务。请运行 `cornerstone-bridge-ui`（或开始菜单「Bridge 控制台」；窗口标题为「Cornerstone Bridge 网桥控制台」），**不要**再双击 `cornerstone-bridge.exe`；否则端口 54321 冲突（WinError 10048）。打开控制台**无需**先停止 Bridge 服务。安装版控制台默认请求管理员权限（便于重启服务）。
 
 ## 启用 Web
 
@@ -189,7 +198,7 @@ copy cornerstone-web.config.example.toml cornerstone-web.config.toml
 Bridge 配置里 `upstream_host` / `upstream_port`（常见 `127.0.0.1:12345`）必须有人监听。若无真实 Cornerstone，可在**另一个终端**先起占位服务：
 
 ```powershell
-cd D:\work\CornerstoneMock
+cd C:\work\CornerstoneMock
 python scripts\dev-instrument-mock.py
 ```
 
@@ -294,6 +303,9 @@ cornerstone-web-dev --web-port 9000
 | `send`                   | 否                                      | 自定义 XML（自动注入 Cookie/Culture），`--xml` 必填                | 透传                                                                                                                                                                                                                                                                                   |
 | `last-remote-added-sets` | 是                                      | RSL：最近远程添加的 set                                        | 透传                                                                                                                                                                                                                                                                                   |
 | `add-samples`            | 是                                      | RSL：`<AddSamples>`；可 `--xml` 或省略走交互问答                  | 网关：默认截留队列、列表元数据解析；网页发送时调用上游并保留应答                                                                                                                                                                                                                                                     |
+| `include-samples`        | 是                                      | 将指定重复样设为包括                                               | 网页：`POST /api/instrument/sample-point`（`action=include`）                                                                                                                                                                                                                                      |
+| `exclude-samples`        | 是                                      | 将指定重复样设为排除                                               | 网页：`POST /api/instrument/sample-point`（`action=exclude`）                                                                                                                                                                                                                                      |
+| `transmit-samples`       | 是                                      | 按传送格式重发指定重复样                                             | 网页：`POST /api/instrument/sample-point`（`action=transmit`）                                                                                                                                                                                                                                     |
 | `ambients`               | 是                                      | Remote Query：所有 ambient 摘要                             | 网页：`GET /api/environment/ambients`，解析为卡片列表                                                                                                                                                                                                                                           |
 | `ambient`                | 是                                      | Remote Query：单个 ambient，`--key`                        | 透传                                                                                                                                                                                                                                                                                   |
 | `automation-status`      | 是                                      | `--id` 可选                                              | 透传                                                                                                                                                                                                                                                                                   |
@@ -463,10 +475,55 @@ cornerstone-cli tcp logon --host 127.0.0.1 --port 54321 --user demo --password d
 - **静态资源**：`CornerstoneWeb/src/cornerstone_web/web_static/`（`index.html`、`app.js`、`styles.css`、`echarts.min.js`；`/static/`*、`/`）。
 - **API**：浏览器请求 `/api/`* 由 `http_server.py` **原样代理**到 Bridge（`bridge_api_port`），Web 进程内无 `GatewayHub`。
 - **启动**：见上文 [启用 Web](#启用-web)；`cornerstone-web-dev` 或 `python -m cornerstone_web.dev_web`（与 Bridge 共用配置字段，含 `upstream_inner_reassembly_timeout` 等）。
-- **分析页**：Set 列表 / Replicate 表格；选中 Set 后展示各元素均值±1σ、n、RSD%；选中 Replicate 后拉 `rep-plot` / `rep-detail`，各元素卡片内以 **ECharts** 绘制 RepPlot 时间–强度曲线（可点「详情」切换 RepDetail 小卡片）。
-- **其它页**（诊断/设置/仪器等）：与拆分前一致；REST 清单见 Bridge `http_api.py`。`/legacy` 旧版队列页已重定向到 `/`。
+页面标题为「Cornerstone Mock网桥」。
 
-**主要 REST**（均由 Bridge 提供，Web 代理）：`GET /api/queue`、`POST /api/queue/send`、`GET /api/status`、`GET|PUT /api/settings`、`GET /api/config`、`GET /api/environment/ambients`、`GET /api/diagnostic/`*、`GET /api/instrument/`*、`GET /api/settings/transports` 等。
+- **分析页**：Set 列表 / Replicate 表格；选中 Set 后展示各元素均值±1σ、n、RSD%；选中 Replicate 后拉 `rep-plot` / `rep-detail`，各元素卡片内以 **ECharts** 绘制曲线。可对单点做**包括 / 排除 / 重发**；已排除的点不进元素统计。仪器不在远程控制模式时这些按钮不可用。
+- **诊断**：环境参数、数字 IO、状态检查。
+- **设置**：传送、方法、标样。
+- **仪器**：维护计数器、自动、系统参数。
+- `/legacy` 旧版队列页已重定向到 `/`。
+
+**主要 REST**（均由 Bridge 提供，Web 代理）：`GET /api/queue`、`POST /api/queue/send`、`GET /api/status`、`GET|PUT /api/settings`、`GET /api/config`、`GET /api/monitor`、`GET /api/environment/ambients`、`GET /api/diagnostic/*`、`GET /api/instrument/*`、`POST /api/instrument/sample-point`、`GET /api/settings/transports|methods|standards`、`/api/compac/*`、`/api/admin/software-update*`、`/api/operator-notices*`。
+
+## COMPAC 与结果转发
+
+Bridge 可接收 COMPAC 串口试样指令并入队，也可监听仪器推送的 SampleSet XML，按预设或自定义格式转发结果。
+
+- 指令串口与结果串口可共用，也可分开。
+- 结果转发目标二选一：`compac_result_target = "compac"` 走串口，`"tcp"` 走 TCP 发给 LIMS 或上位机。
+- 格式支持正则命名组或占位符模板；内置氧氮 / 碳硫 / 氧氮氢定宽与 Compac 逗号分隔预设。
+- 均值与单点并存时可选发均值、逐条发单点，或 `smart_split` 智能拆单点。
+- TCP 结果转发可配长/短连接、ACK/NAK、重发、编码和前后缀。
+
+配置项见 `cornerstone-bridge.config.example.toml`；控制台「配置」页和 `GET|PUT /api/compac/settings` 可改。
+
+## 软件更新
+
+仪器工控机上的 Bridge 接收 Mock 整包，不自动安装：
+
+1. Agent 从更新源取 `CornerstoneMock-Setup-*.exe`，经仪器 Web `:8080` 推到 Bridge。
+2. Bridge 校验 sha256 后进入 pending。
+3. 操作员在网桥控制台「软件更新」页确认，再打开安装向导。
+
+每台仪器使用独立 `CORNERSTONE_UPDATE_TOKEN`。本机可用 `scripts/set-update-token.ps1` 写入服务环境变量。Agent 自身更新在 Agent 控制台执行，不走仪器整包流程。规格见 [CornerstoneAgent/docs/仪器软件推送更新.md](CornerstoneAgent/docs/仪器软件推送更新.md)。
+
+## Cornerstone Agent（边缘网关）
+
+当前版本 **0.4.10**。部署在实验室边缘主机，经各仪器 Bridge REST 取数，不直连仪器 TCP。
+
+- 编排健康检查：`http://127.0.0.1:8090/health`
+- 运维台：`http://127.0.0.1:8090/ui/`，标题「Cornerstone Agent网关」
+- 控制台窗口：「Cornerstone Agent网关控制台」
+- 能力：P0/P1 查数、A1 SQLite 时序、A2 日常维护计数器规则、操作员建议下行、仪器 Mock 整包推送、Agent 自身安装包更新
+- 安装包：`installer-agent\build-release.ps1`，产物 `CornerstoneAgent-Setup-<版本>-<构建标识码>.exe`
+
+```powershell
+cd CornerstoneAgent
+py -3.14 -m pip install -e .
+python -m cornerstone_agent run
+```
+
+本机配置 `cornerstone-agent.config.json` 含现场地址，不入库；示例见 `cornerstone-agent.config.example.json`。更多接口与测试见 [CornerstoneAgent/README.md](CornerstoneAgent/README.md)。
 
 ## CornerstoneQueue（缓存样品悬浮窗）
 
