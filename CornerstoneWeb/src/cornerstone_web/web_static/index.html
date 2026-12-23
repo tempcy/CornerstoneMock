@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Cornerstone Mock 网关</title>
+  <title>Cornerstone Mock网桥</title>
   <link rel="stylesheet" href="/static/styles.css"/>
 </head>
 <body>
@@ -26,7 +26,7 @@
       </div>
     </div>
     <div class="gateway-status-bar" role="contentinfo">
-      <button type="button" class="footer-cell footer-btn footer-left" id="btn-footer-tcp" title="点击修改网关配置（监听地址等）">
+      <button type="button" class="footer-cell footer-btn footer-left" id="btn-footer-tcp" title="点击修改网桥配置（监听地址等）">
         <span id="footer-tcp"></span>
       </button>
       <button type="button" class="footer-cell footer-btn footer-center" id="btn-footer-user" title="点击修改仪器登录用户/密码">
@@ -149,6 +149,18 @@
           </thead>
           <tbody id="reps-tbody"></tbody>
         </table>
+      </div>
+      <div class="toolbar tight" id="sample-point-toolbar">
+        <button type="button" id="btn-include-sample" class="btn" disabled>包括此点</button>
+        <button type="button" id="btn-exclude-sample" class="btn" disabled>排除此点</button>
+        <label class="inline sample-transport-label">传送
+          <select id="sample-transport" class="inp transport-select">
+            <option value="">选择传送格式</option>
+          </select>
+        </label>
+        <button type="button" id="btn-transmit-set" class="btn" disabled>发送集合</button>
+        <button type="button" id="btn-transmit-rep" class="btn" disabled>发送单点</button>
+        <span id="sample-point-meta" class="meta"></span>
       </div>
       <section id="analysis-viz" class="analysis-viz">
         <h3 class="subh">元素统计与谱图</h3>
@@ -360,14 +372,14 @@
   <div id="modal-gateway-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-gw-title">
     <div class="modal-dialog modal-dialog-wide">
       <div class="modal-header">
-        <h2 id="modal-gw-title" class="modal-title">网关配置</h2>
+        <h2 id="modal-gw-title" class="modal-title">网桥配置</h2>
         <button type="button" id="modal-gw-close" class="modal-close" aria-label="关闭">×</button>
       </div>
       <div class="modal-gw-body">
         <p id="modal-gw-hint" class="modal-gw-hint muted">修改后上游地址会尝试立即重连；客户端/网页监听端口变更须重启 cornerstone-bridge / cornerstone-web 后生效。使用 <code>--config</code> 启动时可将设置写回 JSON。</p>
         <p id="modal-gw-configpath" class="modal-gw-configpath muted"></p>
         <div class="settings-grid">
-          <label class="sett-row-label">客户端监听（TCP 网关）</label>
+          <label class="sett-row-label">客户端监听（TCP 网桥）</label>
           <div class="sett-row-fields">
             <input type="text" id="sett-tcp-host" class="inp sett-inp" placeholder="host" title="与 --host 一致"/>
             <input type="number" id="sett-tcp-port" class="inp sett-inp sett-num" min="1" max="65535" title="与 --port 一致"/>

@@ -69,7 +69,7 @@ $webCfgToml = Join-Path $ConfigDir "cornerstone-web.config.toml"
 $webCfgJson = Join-Path $ConfigDir "cornerstone-web.config.json"
 $queueJson = Join-Path $ConfigDir "cornerstone-bridge.add-samples-queue.json"
 
-Write-Step "--- 1/3 合并配置文件（TOML；旧 JSON 自动迁移） ---"
+Write-Step "--- 1/4 合并配置文件（TOML；旧 JSON 自动迁移） ---"
 
 if ($InstallBridge -eq "1") {
     if (-not (Test-Path $bridgeExampleToml)) {
@@ -112,7 +112,7 @@ if ((Test-Path $bridgeCfgToml) -and -not (Test-Path $queueJson)) {
 }
 
 $validate = Join-Path $AppDir "scripts\validate-install.ps1"
-Write-Step "--- 2/3 端口与网络检查 ---"
+Write-Step "--- 2/4 端口与网络检查 ---"
 if (Test-Path $validate) {
     try {
         & $validate -ConfigDir $ConfigDir -InstallBridge $InstallBridge -InstallWeb $InstallWeb -InstallQueue $InstallQueue -NonInteractive
@@ -125,9 +125,20 @@ if (Test-Path $validate) {
     Write-Step "未找到 validate-install.ps1，已跳过"
 }
 
+Write-Step "--- 3/4 放行 Web 防火墙 ---"
+if ($InstallWeb -eq "1") {
+    $firewall = Join-Path $PSScriptRoot "open-web-firewall.ps1"
+    if (-not (Test-Path -LiteralPath $firewall)) {
+        throw "open-web-firewall.ps1 not found: $firewall"
+    }
+    & $firewall -AppDir $AppDir -ConfigDir $ConfigDir -Action open
+} else {
+    Write-Step "未安装 Web，跳过防火墙"
+}
+
 $doBridge = $InstallBridgeSvc -eq "1"
 $doWeb = $InstallWebSvc -eq "1"
-Write-Step "--- 3/3 注册 Windows 服务 (Bridge=$doBridge Web=$doWeb) ---"
+Write-Step "--- 4/4 注册 Windows 服务 (Bridge=$doBridge Web=$doWeb) ---"
 
 if ($doBridge -or $doWeb) {
     $installer = Join-Path $AppDir "scripts\install-services.ps1"

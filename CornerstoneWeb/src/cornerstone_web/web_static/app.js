@@ -10,6 +10,14 @@
 
   function $(id) { return document.getElementById(id); }
 
+  // 聚焦的数字框在滚轮下会改值：失焦后滚轮只滚动页面
+  document.addEventListener("wheel", function (e) {
+    var t = e.target;
+    if (t && t.tagName === "INPUT" && t.type === "number" && document.activeElement === t) {
+      t.blur();
+    }
+  }, { passive: true });
+
   function show(el, on) {
     if (!el) return;
     el.classList.toggle("hidden", !on);
@@ -67,10 +75,12 @@
       tip += " · " + data.remoteControlStateError;
     }
     if (box) box.title = tip;
+    var raw = (data.remoteControlState && String(data.remoteControlState).trim().toLowerCase()) || "";
+    remoteControlActive = raw === "true" || raw === "1" || raw === "yes";
+    updateSamplePointButtons();
     if (dot) {
       dot.classList.remove("rcs-state-true", "rcs-state-false", "rcs-state-unknown");
-      var raw = (data.remoteControlState && String(data.remoteControlState).trim().toLowerCase()) || "";
-      if (raw === "true" || raw === "1" || raw === "yes") {
+      if (remoteControlActive) {
         dot.classList.add("rcs-state-true");
       } else if (raw === "false" || raw === "0" || raw === "no") {
         dot.classList.add("rcs-state-false");
@@ -1013,13 +1023,13 @@
       var ft = $("footer-tcp");
       var fu = $("footer-user");
       var fua = $("footer-upstream-addr");
-      if (ft) ft.textContent = c.tcpListen ? ("本地网关 " + c.tcpListen) : "本地网关 —";
+      if (ft) ft.textContent = c.tcpListen ? ("本地网桥 " + c.tcpListen) : "本地网桥 —";
       if (fu) fu.textContent = c.webUser ? ("用户 " + c.webUser) : "用户 —";
       if (fua) fua.textContent = "上游 " + (c.upstream || "—");
       if (!c.hasWebCredentials) {
         setBanner(
           "queue-banner",
-          "未配置网关 --web-user / --web-password 时：网页发送到仪器、环境参数拉数可能失败。",
+          "未配置网桥 --web-user / --web-password 时：网页发送到仪器、环境参数拉数可能失败。",
           "warn"
         );
         setBanner(
@@ -2317,6 +2327,8 @@
   });
 
   var selectedSetKey = "";
+  var remoteControlActive = false;
+  var samplePointBusy = false;
   var selectedRepTag = null;
   var lastReps = [];
   var lastSetsPagination = null;
@@ -2346,7 +2358,7 @@
   }
 
   function repsColspan() {
-    return 5 + (lastRepAnalyteColumns && lastRepAnalyteColumns.length ? lastRepAnalyteColumns.length : 0);
+    return 6 + (lastRepAnalyteColumns && lastRepAnalyteColumns.length ? lastRepAnalyteColumns.length : 0);
   }
 
   function renderSetsThead() {
@@ -2374,6 +2386,7 @@
     var parts = [
       '<th class="col-radio">选</th>',
       "<th>Tag</th>",
+      "<th>包括</th>",
       "<th>质量（样品量 / 值状态）</th>",
       "<th>注释</th>",
     ];
@@ -2474,8 +2487,12 @@
     }
     lastReps.forEach(function (rep, idx) {
       var tr = document.createElement("tr");
+      if (rep.excluded) tr.className = "rep-excluded";
       var tag = rep.tag != null ? String(rep.tag) : "";
       var fld = rep.fields || {};
+      var flag = rep.excluded
+        ? '<span class="rep-flag excluded">排除</span>'
+        : '<span class="rep-flag">包括</span>';
       var dyn = "";
       (lastRepAnalyteColumns || []).forEach(function (c) {
         var rid = c.registryId || "";
@@ -2486,6 +2503,9 @@
         "<td><code>" +
         escapeHtml(tag) +
         "</code></td>" +
+        "<td>" +
+        flag +
+        "</td>" +
         "<td>" +
         escapeHtml(formatRepQualityCell(rep)) +
         "</td>" +
@@ -2503,6 +2523,114 @@
       });
       tb.appendChild(tr);
     });
+    updateSamplePointButtons();
+  }
+
+  function updateSamplePointButtons() {
+    var hasSet = selectedSetKey != null && String(selectedSetKey) !== "";
+    var hasRep = selectedRepTag != null && String(selectedRepTag) !== "";
+    var includeBtn = $("btn-include-sample");
+    var excludeBtn = $("btn-exclude-sample");
+    var transmitSetBtn = $("btn-transmit-set");
+    var transmitRepBtn = $("btn-transmit-rep");
+    var transport = $("sample-transport");
+    var meta = $("sample-point-meta");
+    var canWriteRep = remoteControlActive && hasRep && !samplePointBusy;
+    var canWriteSet = remoteControlActive && hasSet && !samplePointBusy;
+    if (includeBtn) includeBtn.disabled = !canWriteRep;
+    if (excludeBtn) excludeBtn.disabled = !canWriteRep;
+    if (transport) transport.disabled = samplePointBusy;
+    var hasTransport = transport && String(transport.value || "") !== "";
+    if (transmitSetBtn) transmitSetBtn.disabled = !(canWriteSet && hasTransport);
+    if (transmitRepBtn) transmitRepBtn.disabled = !(canWriteSet && canWriteRep && hasTransport);
+    if (meta) {
+      if (!remoteControlActive) meta.textContent = "仪器不在远程控制模式";
+      else if (!hasSet) meta.textContent = "先选中一条 Set";
+      else if (!hasRep) meta.textContent = "Set " + selectedSetKey;
+      else meta.textContent = "Set " + selectedSetKey + " · Tag " + selectedRepTag;
+    }
+  }
+
+  async function ensureSampleTransports() {
+    var sel = $("sample-transport");
+    if (!sel || sel.dataset.loaded === "1") return;
+    var data = await fetchJson("/api/settings/transports");
+    var current = sel.value;
+    sel.innerHTML = '<option value="">选择传送格式</option>';
+    if (data && data.ok && data.items) {
+      data.items.forEach(function (it) {
+        if (it.excluded) return;
+        var key = it.key != null ? String(it.key) : "";
+        if (!key) return;
+        var opt = document.createElement("option");
+        opt.value = key;
+        var name = it.name || it.label || it.description || "";
+        opt.textContent = name ? key + " · " + name : key;
+        sel.appendChild(opt);
+      });
+      sel.dataset.loaded = "1";
+    }
+    if (current) sel.value = current;
+    updateSamplePointButtons();
+  }
+
+  async function postSamplePoint(action, transmitLevel) {
+    if (samplePointBusy || !selectedSetKey) return;
+    var isTransmit = action === "transmit";
+    var isTransmitRep = isTransmit && transmitLevel === "rep";
+    if ((!isTransmit || isTransmitRep) && (selectedRepTag == null || selectedRepTag === "")) return;
+    var transportKey = "";
+    if (isTransmit) {
+      transportKey = ($("sample-transport") && $("sample-transport").value) || "";
+      if (!transportKey) {
+        setSetsBanner("先选择传送格式", "warn");
+        return;
+      }
+    }
+    var verb =
+      action === "include"
+        ? "包括"
+        : action === "exclude"
+          ? "排除"
+          : isTransmitRep
+            ? "发送单点"
+            : "发送集合";
+    var keepTag = isTransmit && !isTransmitRep ? "" : String(selectedRepTag);
+    var promptText = isTransmitRep
+      ? verb + " Set " + selectedSetKey + " Tag " + keepTag + "（传送 " + transportKey + "）？"
+      : isTransmit
+        ? verb + " Set " + selectedSetKey + "（传送 " + transportKey + "）？"
+        : verb + " Set " + selectedSetKey + " Tag " + keepTag + "？";
+    if (!window.confirm(promptText)) return;
+    samplePointBusy = true;
+    updateSamplePointButtons();
+    setSetsBanner("正在" + verb + "…", "warn");
+    var data = await fetchJson("/api/instrument/sample-point", {
+      method: "POST",
+      headers: { "Content-Type": "application/json;charset=utf-8" },
+      body: JSON.stringify({
+        action: action,
+        set_key: selectedSetKey,
+        tag: keepTag,
+        transport_key: transportKey,
+      }),
+    });
+    samplePointBusy = false;
+    if (data && data.ok) {
+      if (isTransmit) {
+        setSetsBanner(
+          verb + "完成 · Set " + selectedSetKey + (isTransmitRep ? " Tag " + keepTag : ""),
+          "ok",
+        );
+        updateSamplePointButtons();
+      } else {
+        await loadRepsInternal({ preserveBanner: true, selectTag: keepTag });
+        setSetsBanner(verb + "完成 · Set " + selectedSetKey + " Tag " + keepTag, "ok");
+      }
+    } else {
+      setSetsBanner((data && data.error) || verb + "失败", "err");
+      updateSamplePointButtons();
+    }
   }
 
   function showSetLevelViz() {
@@ -3090,7 +3218,8 @@
     });
   }
 
-  async function loadRepsInternal() {
+  async function loadRepsInternal(opts) {
+    opts = opts || {};
     if (!selectedSetKey) return;
     var q =
       "?set_key=" +
@@ -3102,10 +3231,13 @@
       lastElementStats = data.elementStats || [];
       renderRepsThead();
       renderRepsTbody(data.replicates);
-      setSetsBanner("", "");
+      if (!opts.preserveBanner) setSetsBanner("", "");
       buildElementPanels();
       showSetLevelViz();
       clearAllElemPlots();
+      if (opts.selectTag != null && String(opts.selectTag) !== "") {
+        restoreRepSelection(String(opts.selectTag));
+      }
     } else {
       lastRepAnalyteColumns = [];
       lastElementStats = [];
@@ -3116,17 +3248,35 @@
     }
   }
 
+  function restoreRepSelection(tag) {
+    selectedRepTag = tag;
+    var found = false;
+    document.querySelectorAll(".reppick").forEach(function (inp) {
+      var idx = parseInt(inp.value, 10);
+      var rep = lastReps[idx];
+      var match = rep && String(rep.tag) === String(tag);
+      inp.checked = !!match;
+      if (match) found = true;
+    });
+    if (!found) selectedRepTag = null;
+    updateSamplePointButtons();
+  }
+
   async function onSetSelected(sk) {
     selectedSetKey = sk;
     selectedRepTag = null;
     document.querySelectorAll(".reppick").forEach(function (x) {
       x.checked = false;
     });
+    updateSamplePointButtons();
+    void ensureSampleTransports();
     await loadRepsInternal();
   }
 
   async function onRepSelected(tag) {
     selectedRepTag = tag;
+    updateSamplePointButtons();
+    void ensureSampleTransports();
     showSetLevelViz();
     elemPanelView = {};
     document.querySelectorAll(".elem-plot-stack").forEach(function (el) {
@@ -3155,6 +3305,7 @@
     if (emptySetsHint != null) {
       renderSetsTbody([], emptySetsHint);
     }
+    updateSamplePointButtons();
   }
 
   function applySetsListPayload(data, emptyHint) {
@@ -3189,7 +3340,7 @@
       );
       setSetsBanner("", "");
     } else {
-      renderSetsTbody([], "查询失败，请查看上方提示或网关日志。");
+      renderSetsTbody([], "查询失败，请查看上方提示或网桥日志。");
       setSetsBanner((data && data.error) || "Sets 查询失败", "err");
       updateSetsPaginationButtons({});
     }
@@ -3291,6 +3442,32 @@
   });
 
   $("btn-load-sets").addEventListener("click", loadSets);
+  if ($("btn-include-sample")) {
+    $("btn-include-sample").addEventListener("click", function () {
+      void postSamplePoint("include");
+    });
+  }
+  if ($("btn-exclude-sample")) {
+    $("btn-exclude-sample").addEventListener("click", function () {
+      void postSamplePoint("exclude");
+    });
+  }
+  if ($("btn-transmit-set")) {
+    $("btn-transmit-set").addEventListener("click", function () {
+      void postSamplePoint("transmit", "set");
+    });
+  }
+  if ($("btn-transmit-rep")) {
+    $("btn-transmit-rep").addEventListener("click", function () {
+      void postSamplePoint("transmit", "rep");
+    });
+  }
+  if ($("sample-transport")) {
+    $("sample-transport").addEventListener("change", updateSamplePointButtons);
+    $("sample-transport").addEventListener("focus", function () {
+      void ensureSampleTransports();
+    });
+  }
   if ($("btn-sets-next")) {
     $("btn-sets-next").addEventListener("click", function () {
       var p = lastSetsPagination;

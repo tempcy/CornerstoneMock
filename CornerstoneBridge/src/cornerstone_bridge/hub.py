@@ -196,6 +196,8 @@ class GatewayHub:
 
         self._cookie_to_target: Dict[str, Union[asyncio.StreamWriter, _FutureWaiter]] = {}
         self._cookie_lock = asyncio.Lock()
+        # 包括/排除只由网页发起。应答没有 Cookie，或 Cookie 对上了上位机时，仍交给这次网页等待，不写回 TCP 客户端。
+        self._pending_web_sample_cmd: Dict[str, Tuple[str, _FutureWaiter]] = {}
 
         self._logon_seen_upstream_success = False
         self._upstream_session_authenticated = False
@@ -1237,6 +1239,41 @@ class GatewayHub:
         assert self._upstream_reader is not None and self._upstream_writer is not None
         return self._upstream_reader, self._upstream_writer
 
+    async def _deliver_include_exclude_reply(
+        self, text: str, *, cookie: str, local_l: str, tag: str
+    ) -> None:
+        """包括/排除应答只交给网页等待者，不写入任何 TCP 客户端。"""
+        async with self._cookie_lock:
+            mapped = self._cookie_to_target.get(cookie) if cookie else None
+            pending = self._pending_web_sample_cmd.get(local_l)
+            target: Optional[_FutureWaiter] = None
+            if isinstance(mapped, _FutureWaiter):
+                self._cookie_to_target.pop(cookie, None)
+                target = mapped
+                if pending and pending[1] is mapped:
+                    self._pending_web_sample_cmd.pop(local_l, None)
+            elif pending is not None:
+                p_cookie, p_waiter = pending
+                target = p_waiter
+                self._pending_web_sample_cmd.pop(local_l, None)
+                registered = self._cookie_to_target.get(p_cookie)
+                if registered is p_waiter:
+                    self._cookie_to_target.pop(p_cookie, None)
+        if isinstance(target, _FutureWaiter):
+            if not target.fut.done():
+                target.fut.set_result(text)
+            self._classify_upstream_command_response(text, tag=tag)
+            return
+        preview = (text or "").strip()
+        if len(preview) > 400:
+            preview = preview[:400] + "…"
+        _log.warning(
+            "include/exclude reply kept off TCP clients tag=%r cookie=%r payload=%r",
+            tag or local_l,
+            cookie or "",
+            preview,
+        )
+
     async def _dispatch_upstream_xml_text(self, text: str) -> None:
         cookie = _parse_cookie_from_payload(text)
         tag = _root_tag(text)
@@ -1251,6 +1288,11 @@ class GatewayHub:
                 self._upstream_session_authenticated = True
 
         log_gateway_xml(_log, "upstream IN", text)
+        if (local or "").lower() in ("includesamples", "excludesamples"):
+            await self._deliver_include_exclude_reply(
+                text, cookie=cookie, local_l=(local or "").lower(), tag=tag
+            )
+            return
         async with self._cookie_lock:
             target = self._cookie_to_target.pop(cookie, None) if cookie else None
         if target is None:
@@ -1718,7 +1760,54 @@ class GatewayHub:
             }
         return {"ok": True, "error": "", "xml": r, "rootTag": root.tag}
 
-    async def _instrument_rq_upstream_long(self, command_xml: str, *, timeout_s: float) -> Dict[str, Any]:
+    async def instrument_sample_point(
+        self,
+        action: str,
+        set_key: str,
+        rep_tag: str = "",
+        transport_key: str = "",
+        *,
+        timeout_s: float = 120.0,
+    ) -> Dict[str, Any]:
+        """网页单点包括、排除或重发。始终走已建立的上游长连接，并在根节点写入新 Cookie。"""
+        from cornerstone_cli.cli import _build_sample_point_xml
+
+        cmd = {
+            "include": "IncludeSamples",
+            "exclude": "ExcludeSamples",
+            "transmit": "TransmitSamples",
+        }.get((action or "").strip().lower(), "")
+        if not cmd:
+            return {"ok": False, "error": "未知操作", "xml": "", "rootTag": ""}
+        if not self._remote_control_active:
+            return {
+                "ok": False,
+                "error": "仪器不在 Remote Control 模式，未发送指令",
+                "xml": "",
+                "rootTag": "",
+            }
+        try:
+            xml = _build_sample_point_xml(cmd, set_key, rep_tag, transport_key)
+        except ValueError as ex:
+            return {"ok": False, "error": str(ex), "xml": "", "rootTag": ""}
+        claim = cmd.lower() if cmd in ("IncludeSamples", "ExcludeSamples") else ""
+        result = await self._instrument_rq_upstream_long(
+            xml, timeout_s=timeout_s, claim_cookieless_tag=claim
+        )
+        result["action"] = (action or "").strip().lower()
+        result["setKey"] = (set_key or "").strip()
+        result["tag"] = str(rep_tag if rep_tag is not None else "").strip()
+        if cmd == "TransmitSamples":
+            result["transportKey"] = (transport_key or "").strip()
+        return result
+
+    async def _instrument_rq_upstream_long(
+        self,
+        command_xml: str,
+        *,
+        timeout_s: float,
+        claim_cookieless_tag: str = "",
+    ) -> Dict[str, Any]:
         """经网关已建立的 Cornerstone 上游连接发 Remote Query（与网页 AddSamples 同路径）。"""
         if not self.web_user or not self.web_password:
             return {"ok": False, "error": "未配置 --web-user / --web-password", "xml": "", "rootTag": ""}
@@ -1733,38 +1822,54 @@ class GatewayHub:
         except ET.ParseError as e:
             return {"ok": False, "error": f"无效 XML: {e}", "xml": "", "rootTag": ""}
         text = self._inject_cookie_culture((command_xml or "").strip(), web_cookie)
-        await self._register(web_cookie, _FutureWaiter(fut))
+        waiter = _FutureWaiter(fut)
+        await self._register(web_cookie, waiter)
+        claim = (claim_cookieless_tag or "").strip().lower()
+        if claim in ("includesamples", "excludesamples"):
+            async with self._cookie_lock:
+                self._pending_web_sample_cmd[claim] = (web_cookie, waiter)
         resp = ""
         try:
-            await self._ensure_upstream()
-            uw = self._upstream_writer
-            assert uw is not None
-            async with self._write_upstream_lock:
-                log_gateway_xml(_log, "web instrument_rq OUT", text, web_rq=True)
-                uw.write(_frame(text, self.encoding))
-                await uw.drain()
-            resp = await asyncio.wait_for(fut, timeout=timeout_s)
-        except asyncio.TimeoutError:
-            async with self._cookie_lock:
-                self._cookie_to_target.pop(web_cookie, None)
-            self._record_upstream_command_failure("instrument_rq_timeout")
-            return {"ok": False, "error": "上游等待应答超时", "xml": "", "rootTag": ""}
-        except OSError as e:
-            async with self._cookie_lock:
-                self._cookie_to_target.pop(web_cookie, None)
-            self._record_upstream_command_failure(f"instrument_rq_os:{e}")
-            return {"ok": False, "error": f"上游: {e}", "xml": "", "rootTag": ""}
-        except Exception as e:
-            async with self._cookie_lock:
-                self._cookie_to_target.pop(web_cookie, None)
-            self._record_upstream_command_failure(f"instrument_rq:{e}")
-            return {"ok": False, "error": str(e), "xml": (resp or "")[:4000], "rootTag": ""}
-        result = GatewayHub._instrument_response_dict(resp)
-        if result["ok"]:
-            self._record_upstream_command_success()
-        else:
-            self._record_upstream_command_failure(result.get("error") or "instrument_rq_bad_response")
-        return result
+            try:
+                await self._ensure_upstream()
+                uw = self._upstream_writer
+                assert uw is not None
+                async with self._write_upstream_lock:
+                    log_gateway_xml(_log, "web instrument_rq OUT", text, web_rq=True)
+                    uw.write(_frame(text, self.encoding))
+                    await uw.drain()
+                resp = await asyncio.wait_for(fut, timeout=timeout_s)
+            except asyncio.TimeoutError:
+                async with self._cookie_lock:
+                    self._cookie_to_target.pop(web_cookie, None)
+                self._record_upstream_command_failure("instrument_rq_timeout")
+                return {"ok": False, "error": "上游等待应答超时", "xml": "", "rootTag": ""}
+            except OSError as e:
+                async with self._cookie_lock:
+                    self._cookie_to_target.pop(web_cookie, None)
+                self._record_upstream_command_failure(f"instrument_rq_os:{e}")
+                return {"ok": False, "error": f"上游: {e}", "xml": "", "rootTag": ""}
+            except Exception as e:
+                async with self._cookie_lock:
+                    self._cookie_to_target.pop(web_cookie, None)
+                self._record_upstream_command_failure(f"instrument_rq:{e}")
+                return {"ok": False, "error": str(e), "xml": (resp or "")[:4000], "rootTag": ""}
+            result = GatewayHub._instrument_response_dict(resp)
+            if result["ok"]:
+                self._record_upstream_command_success()
+            else:
+                self._record_upstream_command_failure(result.get("error") or "instrument_rq_bad_response")
+            return result
+        finally:
+            await self._clear_web_sample_claim(claim, web_cookie)
+
+    async def _clear_web_sample_claim(self, claim: str, web_cookie: str) -> None:
+        if claim not in ("includesamples", "excludesamples"):
+            return
+        async with self._cookie_lock:
+            cur = self._pending_web_sample_cmd.get(claim)
+            if cur and cur[0] == web_cookie:
+                self._pending_web_sample_cmd.pop(claim, None)
 
     async def _instrument_rq_tcp_short(self, command_xml: str, *, timeout_s: float) -> Dict[str, Any]:
         """独立 TCP 会话：Logon + 一条命令（与 cornerstone-cli 一致）；与上游长连接并存。"""

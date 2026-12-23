@@ -65,6 +65,14 @@ foreach ($procName in $processNames) {
     }
 }
 
+$firewall = Join-Path $AppDir "scripts\open-web-firewall.ps1"
+if (Test-Path -LiteralPath $firewall) {
+    & $firewall -AppDir $AppDir -ConfigDir $ConfigDir -Action remove
+    Write-UninstallLog "removed firewall rule Cornerstone Web"
+} else {
+    Write-UninstallLog "open-web-firewall.ps1 not found; firewall rule left in place"
+}
+
 if ($PreserveConfig -eq "1") {
     Write-UninstallLog "preserved config dir: $ConfigDir (json/queue not deleted by this script)"
 } else {

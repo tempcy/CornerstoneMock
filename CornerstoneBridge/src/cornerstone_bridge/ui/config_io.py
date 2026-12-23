@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import time
 from pathlib import Path
 from typing import Any, Dict, Optional
 
@@ -93,3 +94,35 @@ def log_file_path(cfg: Dict[str, Any]) -> Path:
     if not raw:
         return appdata_cornerstone_dir() / "logs" / "bridge.log"
     return Path(expand_config_path(raw)).resolve()
+
+
+_SECRET_CONFIG_KEYS = frozenset({"web_password"})
+
+
+def config_diff_summary(before: Dict[str, Any], after: Dict[str, Any]) -> str:
+    parts = []
+    for key in sorted(set(before) | set(after)):
+        old, new = before.get(key), after.get(key)
+        if old == new:
+            continue
+        if key in _SECRET_CONFIG_KEYS:
+            parts.append(f"{key}=<changed>")
+        else:
+            parts.append(f"{key}: {old!r} -> {new!r}")
+    return "; ".join(parts)
+
+
+def append_ui_log(cfg: Dict[str, Any], message: str, level: str = "INFO") -> None:
+    """UI 进程的人员操作追加到 Bridge 轮转日志（服务停止时也能记录）。"""
+    line = "%s %-8s [cornerstone.bridge.ui] %s\n" % (
+        time.strftime("%Y-%m-%d %H:%M:%S"),
+        level.upper(),
+        message,
+    )
+    try:
+        path = log_file_path(cfg)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(line)
+    except OSError:
+        pass

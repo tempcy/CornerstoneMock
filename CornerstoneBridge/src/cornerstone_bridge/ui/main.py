@@ -25,14 +25,14 @@ def main() -> int:
     from .single_instance import SingleInstanceGuard
 
     app = QApplication(sys.argv)
-    app.setApplicationName("Cornerstone Bridge 控制台")
+    app.setApplicationName("Cornerstone Bridge 网桥控制台")
     app.setQuitOnLastWindowClosed(False)
 
     guard = SingleInstanceGuard()
     if not guard.try_acquire():
         QMessageBox.information(
             None,
-            "Cornerstone Bridge 控制台",
+            "Cornerstone Bridge 网桥控制台",
             "控制台已在运行，已在托盘中激活。",
         )
         return 0
@@ -47,7 +47,7 @@ def main() -> int:
                 window,
                 "Bridge 未连接",
                 "本程序是管理控制台，通过 REST API 连接已在运行的 Bridge，"
-                "不会再次启动 TCP 网关。\n\n"
+                "不会再次启动 TCP 网桥。\n\n"
                 "• 请保持 Windows 服务「CornerstoneBridge」运行（或单独运行 cornerstone-bridge）\n"
                 "• 无需为打开控制台而停止该服务\n"
                 "• 若出现端口 54321 被占用，说明误运行了 cornerstone-bridge.exe，"
@@ -59,7 +59,7 @@ def main() -> int:
     style = app.style()
     if style:
         tray.setIcon(style.standardIcon(style.StandardPixmap.SP_ComputerIcon))
-    tray.setToolTip("Cornerstone Bridge 控制台")
+    tray.setToolTip("Cornerstone Bridge 网桥控制台")
 
     menu = QMenu()
     act_show = QAction("打开控制台", menu)

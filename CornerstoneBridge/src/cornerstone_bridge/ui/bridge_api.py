@@ -111,3 +111,34 @@ class BridgeApiClient:
             f"/api/operator-notices/{notice_id}/ack",
             body={"action": action, "acked_by": acked_by, "note": note},
         )
+
+    def get_software_update(self) -> Dict[str, Any]:
+        return self._request("GET", "/api/admin/software-update")
+
+    def post_software_update_apply(self, *, client_spawn: bool = True) -> Dict[str, Any]:
+        return self._request(
+            "POST",
+            "/api/admin/software-update/apply",
+            body={"client_spawn": bool(client_spawn)},
+        )
+
+    def post_software_update_dismiss(self) -> Dict[str, Any]:
+        return self._request("POST", "/api/admin/software-update/dismiss", body={})
+
+    def get_update_token(self, *, reveal: bool = False) -> Dict[str, Any]:
+        q = "?reveal=1" if reveal else ""
+        return self._request("GET", f"/api/admin/software-update/token{q}")
+
+    def post_update_token(
+        self,
+        *,
+        token: str = "",
+        generate: bool = False,
+        restart: bool = False,
+    ) -> Dict[str, Any]:
+        body: Dict[str, Any] = {"restart": bool(restart)}
+        if generate:
+            body["generate"] = True
+        else:
+            body["token"] = token
+        return self._request("POST", "/api/admin/software-update/token", body=body)

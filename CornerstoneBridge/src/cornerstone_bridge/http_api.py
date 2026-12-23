@@ -11,8 +11,30 @@ from typing import Any, Dict, List, Optional, Tuple
 from .config import write_bridge_config_file
 from .hub import GatewayHub
 from .hub_types import PendingAddSamples
-from .bridge_logging import get_log_verbose_gateway, set_console_log_level, set_log_verbose_gateway
+from .bridge_logging import (
+    get_log_verbose_gateway,
+    get_logger,
+    set_console_log_level,
+    set_log_verbose_gateway,
+)
 from .protocol import _async_close_stream_writer, _safe_stream_drain
+
+_log = get_logger("api")
+_SECRET_SETTING_KEYS = frozenset({"webPassword"})
+
+
+def _settings_diff(before: Dict[str, Any], after: Dict[str, Any]) -> str:
+    """配置前后差异摘要（敏感项只标记已修改）。"""
+    parts: List[str] = []
+    for key in sorted(set(before) | set(after)):
+        old, new = before.get(key), after.get(key)
+        if old == new:
+            continue
+        if key in _SECRET_SETTING_KEYS:
+            parts.append(f"{key}=<changed>")
+        else:
+            parts.append(f"{key}: {old!r} -> {new!r}")
+    return "; ".join(parts)
 
 
 def _bridge_package_version() -> str:
@@ -169,6 +191,11 @@ async def handle_bridge_http(
         path_only, _, qstr = raw_target.partition("?")
         path = path_only.split("#", 1)[0]
         qparams: Dict[str, str] = dict(urllib.parse.parse_qsl(qstr, keep_blank_values=True)) if qstr else {}
+        try:
+            _peer = writer.get_extra_info("peername")
+            req_peer = str(_peer[0]) if _peer else "?"
+        except Exception:  # noqa: BLE001
+            req_peer = "?"
 
         # 静态资源（SPA）
         if method == "GET" and path == "/api/queue":
@@ -310,6 +337,11 @@ async def handle_bridge_http(
                     "application/json; charset=utf-8",
                 )
                 return
+            before_settings = {
+                **_hub_settings_public_dict(hub),
+                "webPassword": hub.web_password,
+                "logVerboseGateway": get_log_verbose_gateway(),
+            }
             restart_required = False
             notes: List[str] = []
             upstream_addr_changed = False
@@ -376,19 +408,43 @@ async def handle_bridge_http(
             if "logLevel" in obj:
                 set_console_log_level(str(obj.get("logLevel") or "info"))
                 notes.append("控制台 log_level 已即时生效。")
+            diff = _settings_diff(
+                before_settings,
+                {
+                    **_hub_settings_public_dict(hub),
+                    "webPassword": hub.web_password,
+                    "logVerboseGateway": get_log_verbose_gateway(),
+                },
+            )
+            _log.info(
+                "settings updated by %s: %s%s",
+                req_peer,
+                diff or "no change",
+                " (restart required)" if restart_required else "",
+            )
             reco_ok = True
             reco_err = ""
             if upstream_addr_changed:
                 reco_ok, reco_err = await hub.reconnect_upstream_with_current_target()
                 if reco_ok:
                     notes.append("上游 TCP 已按新地址重连。")
+                    _log.info(
+                        "upstream reconnected to %s:%s after settings change",
+                        hub._upstream_host,
+                        hub._upstream_port,
+                    )
                 else:
                     notes.append(f"上游重连失败: {reco_err}")
+                    _log.warning("upstream reconnect after settings change failed: %s", reco_err)
             persist_ok = False
             persist_err = ""
             want_persist = bool(obj.get("persistToConfigFile", True))
             if want_persist and hub._config_file_path is not None:
                 persist_ok, persist_err = _persist_hub_settings_to_config(hub)
+                if persist_ok:
+                    _log.info("settings written to %s", hub._config_file_path)
+                else:
+                    _log.warning("settings write-back failed: %s", persist_err)
             elif want_persist:
                 persist_err = "未使用 --config 启动，跳过写回文件"
             out = {
@@ -441,6 +497,210 @@ async def handle_bridge_http(
                 writer,
                 200,
                 json.dumps(st, ensure_ascii=False).encode("utf-8"),
+                "application/json; charset=utf-8",
+            )
+            return
+
+
+        if method == "GET" and path == "/api/admin/software-update":
+            from .software_update import snapshot as software_update_snapshot
+
+            await _http_send(
+                writer,
+                200,
+                json.dumps(software_update_snapshot(), ensure_ascii=False).encode("utf-8"),
+                "application/json; charset=utf-8",
+            )
+            return
+
+        if method == "POST" and path == "/api/admin/software-update":
+            from .software_update import accept_upload, authorize_token
+
+            token = headers.get("x-cornerstone-update-token") or headers.get("authorization") or ""
+            if token.lower().startswith("bearer "):
+                token = token[7:].strip()
+            if not authorize_token(token):
+                _log.warning("software update upload rejected from %s: unauthorized", req_peer)
+                await _http_send(
+                    writer,
+                    401,
+                    json.dumps(
+                        {
+                            "ok": False,
+                            "error": "unauthorized",
+                            "message": "需要有效的 X-Cornerstone-Update-Token（Bridge 侧 CORNERSTONE_UPDATE_TOKEN）",
+                        },
+                        ensure_ascii=False,
+                    ).encode("utf-8"),
+                    "application/json; charset=utf-8",
+                )
+                return
+            result = accept_upload(
+                body,
+                setup_name=headers.get("x-cornerstone-setup-name") or "",
+                sha256_hex=headers.get("x-cornerstone-sha256") or "",
+                version=headers.get("x-cornerstone-version") or "",
+                build_id=headers.get("x-cornerstone-build-id") or "",
+            )
+            if result.get("ok"):
+                _log.info(
+                    "software update package received from %s: setup=%r version=%r bytes=%d",
+                    req_peer,
+                    headers.get("x-cornerstone-setup-name") or "",
+                    headers.get("x-cornerstone-version") or "",
+                    len(body),
+                )
+            else:
+                _log.warning(
+                    "software update package from %s rejected: %s",
+                    req_peer,
+                    result.get("message") or result.get("error"),
+                )
+            status = 202 if result.get("ok") else (409 if result.get("error") == "busy" else 400)
+            await _http_send(
+                writer,
+                status,
+                json.dumps(result, ensure_ascii=False).encode("utf-8"),
+                "application/json; charset=utf-8",
+            )
+            return
+
+        def _peer_is_loopback() -> bool:
+            try:
+                peer = writer.get_extra_info("peername")
+                host = peer[0] if peer else ""
+            except Exception:  # noqa: BLE001
+                host = ""
+            return host in ("127.0.0.1", "::1", "localhost")
+
+        if method in ("GET", "POST") and path == "/api/admin/software-update/token":
+            from .software_update import (
+                authorize_token,
+                generate_update_token,
+                get_update_token,
+                set_update_token,
+            )
+
+            token_hdr = headers.get("x-cornerstone-update-token") or headers.get("authorization") or ""
+            if token_hdr.lower().startswith("bearer "):
+                token_hdr = token_hdr[7:].strip()
+            if not (_peer_is_loopback() or authorize_token(token_hdr)):
+                await _http_send(
+                    writer,
+                    401,
+                    json.dumps(
+                        {
+                            "ok": False,
+                            "error": "unauthorized",
+                            "message": "需要本机访问或有效的 X-Cornerstone-Update-Token",
+                        },
+                        ensure_ascii=False,
+                    ).encode("utf-8"),
+                    "application/json; charset=utf-8",
+                )
+                return
+            if method == "GET":
+                reveal = (qparams.get("reveal") or "").strip().lower() in ("1", "true", "yes")
+                if reveal and not _peer_is_loopback():
+                    reveal = False
+                result = get_update_token(reveal=reveal)
+                if reveal:
+                    _log.info("update token revealed to %s", req_peer)
+                await _http_send(
+                    writer,
+                    200,
+                    json.dumps(result, ensure_ascii=False).encode("utf-8"),
+                    "application/json; charset=utf-8",
+                )
+                return
+            try:
+                payload = json.loads(body.decode("utf-8") or "{}") if body else {}
+            except json.JSONDecodeError:
+                payload = {}
+            if not isinstance(payload, dict):
+                payload = {}
+            if bool(payload.get("generate")):
+                new_tok = generate_update_token()
+            else:
+                new_tok = str(payload.get("token") or "").strip()
+            result = set_update_token(
+                new_tok,
+                restart_service=bool(payload.get("restart")) and _peer_is_loopback(),
+            )
+            if result.get("ok"):
+                _log.info(
+                    "update token %s by %s",
+                    "regenerated" if bool(payload.get("generate")) else "changed",
+                    req_peer,
+                )
+            else:
+                _log.warning(
+                    "update token change by %s failed: %s",
+                    req_peer,
+                    result.get("message") or result.get("error"),
+                )
+            if result.get("ok") and _peer_is_loopback():
+                from .software_update import update_token_expected as _tok_now
+
+                result["token"] = _tok_now()
+            status = 200 if result.get("ok") else 400
+            await _http_send(
+                writer,
+                status,
+                json.dumps(result, ensure_ascii=False).encode("utf-8"),
+                "application/json; charset=utf-8",
+            )
+            return
+
+        if method == "POST" and path in (
+            "/api/admin/software-update/apply",
+            "/api/admin/software-update/dismiss",
+        ):
+            from .software_update import authorize_token, confirm_install, dismiss_pending
+
+            token = headers.get("x-cornerstone-update-token") or headers.get("authorization") or ""
+            if token.lower().startswith("bearer "):
+                token = token[7:].strip()
+            if not (_peer_is_loopback() or authorize_token(token)):
+                await _http_send(
+                    writer,
+                    401,
+                    json.dumps(
+                        {
+                            "ok": False,
+                            "error": "unauthorized",
+                            "message": "需要本机访问或有效的 X-Cornerstone-Update-Token",
+                        },
+                        ensure_ascii=False,
+                    ).encode("utf-8"),
+                    "application/json; charset=utf-8",
+                )
+                return
+            if path.endswith("/dismiss"):
+                result = dismiss_pending()
+            else:
+                try:
+                    apply_payload = json.loads(body.decode("utf-8") or "{}") if body else {}
+                except json.JSONDecodeError:
+                    apply_payload = {}
+                if not isinstance(apply_payload, dict):
+                    apply_payload = {}
+                result = confirm_install(client_spawn=bool(apply_payload.get("client_spawn")))
+            op = "dismiss" if path.endswith("/dismiss") else "apply"
+            if result.get("ok"):
+                _log.info("software update %s requested by %s", op, req_peer)
+            else:
+                _log.warning(
+                    "software update %s by %s failed: %s",
+                    op,
+                    req_peer,
+                    result.get("message") or result.get("error"),
+                )
+            status = 202 if result.get("ok") else (409 if result.get("error") == "busy" else 400)
+            await _http_send(
+                writer,
+                status,
+                json.dumps(result, ensure_ascii=False).encode("utf-8"),
                 "application/json; charset=utf-8",
             )
             return
@@ -608,6 +868,15 @@ async def handle_bridge_http(
                 )
                 return
             persist_ok, persist_err = hub.persist_ip_policy_to_config()
+            _log.info(
+                "ip policy %s %r by %s: %s",
+                action,
+                peer_host,
+                req_peer,
+                "; ".join(notes) or "no change",
+            )
+            if not persist_ok and persist_err:
+                _log.warning("ip policy write-back failed: %s", persist_err)
             out = {
                 "ok": True,
                 "action": action,
@@ -658,6 +927,8 @@ async def handle_bridge_http(
                 en = bool(obj.get("tcpGatewayEnabled"))
                 await hub.set_tcp_gateway_enabled(en)
                 notes.append("TCP 网关已" + ("启用" if en else "关闭（已断开现有客户端）"))
+            if notes:
+                _log.info("connections changed by %s: %s", req_peer, "; ".join(notes))
             out = {
                 "ok": True,
                 "notes": notes,
@@ -804,6 +1075,48 @@ async def handle_bridge_http(
             )
             return
 
+        if method == "POST" and path == "/api/instrument/sample-point":
+            try:
+                obj = json.loads(body.decode("utf-8", errors="replace") or "{}")
+            except json.JSONDecodeError:
+                await _http_send(
+                    writer,
+                    400,
+                    json.dumps({"ok": False, "error": "无效 JSON"}, ensure_ascii=False).encode("utf-8"),
+                    "application/json; charset=utf-8",
+                )
+                return
+            if not isinstance(obj, dict):
+                await _http_send(
+                    writer,
+                    400,
+                    json.dumps({"ok": False, "error": "无效 JSON"}, ensure_ascii=False).encode("utf-8"),
+                    "application/json; charset=utf-8",
+                )
+                return
+            data = await hub.instrument_sample_point(
+                str(obj.get("action") or ""),
+                str(obj.get("set_key") or obj.get("setKey") or ""),
+                str(obj.get("tag") if obj.get("tag") is not None else ""),
+                str(obj.get("transport_key") or obj.get("transportKey") or ""),
+            )
+            sp_log = _log.info if data.get("ok") else _log.warning
+            sp_log(
+                "sample point %s set=%r tag=%r by %s: %s",
+                data.get("action") or obj.get("action"),
+                data.get("setKey") or obj.get("set_key") or obj.get("setKey"),
+                data.get("tag"),
+                req_peer,
+                "ok" if data.get("ok") else data.get("error"),
+            )
+            await _http_send(
+                writer,
+                200,
+                json.dumps(data, ensure_ascii=False).encode("utf-8"),
+                "application/json; charset=utf-8",
+            )
+            return
+
         if method == "GET" and path == "/api/instrument/rep-detail":
             sk = (qparams.get("set_key") or "").strip()
             tg = (qparams.get("tag") or "").strip()
@@ -876,7 +1189,7 @@ async def handle_bridge_http(
                     "application/json; charset=utf-8",
                 )
                 return
-            data = await hub.compac_apply_settings(obj)
+            data = await hub.compac_apply_settings(obj, operator=req_peer)
             await _http_send(
                 writer,
                 200,
@@ -897,6 +1210,7 @@ async def handle_bridge_http(
                 )
                 return
             enabled = bool(obj.get("listenEnabled")) if isinstance(obj, dict) else False
+            _log.info("COMPAC listen %s requested by %s", "on" if enabled else "off", req_peer)
             data = await hub.compac_set_listen(enabled)
             await _http_send(
                 writer,
@@ -964,6 +1278,12 @@ async def handle_bridge_http(
                 )
                 return
             entry = hub.compac_enqueue(sid, stype, source=str(obj.get("source") or "api"))
+            _log.info(
+                "COMPAC queue add id=%r type=%r by %s",
+                entry.sample_id,
+                entry.sample_type,
+                req_peer,
+            )
             out = {
                 "ok": True,
                 "item": {
@@ -992,6 +1312,7 @@ async def handle_bridge_http(
                 )
                 return
             ids = set(obj.get("ids") or [])
+            _log.info("COMPAC queue send %d item(s) requested by %s", len(ids), req_peer)
             data = await hub.compac_send_queued(ids)
             await _http_send(
                 writer,
@@ -1022,6 +1343,7 @@ async def handle_bridge_http(
                     "application/json; charset=utf-8",
                 )
                 return
+            _log.info("COMPAC send sample id=%r type=%r requested by %s", sid, stype, req_peer)
             data = await hub.compac_send_sample(sid, stype)
             await _http_send(
                 writer,
@@ -1074,6 +1396,15 @@ async def handle_bridge_http(
             for p in selected:
                 r = await hub.forward_add_samples_web(p.payload_xml)
                 results.append({"id": p.entry_id, "upstreamResponse": r})
+                failed = (r or "").lstrip().startswith("<Error")
+                (_log.warning if failed else _log.info)(
+                    "AddSamples queue send name=%r desc=%r peer=%s by %s: %s",
+                    p.sample_name,
+                    p.sample_description,
+                    p.source_peer,
+                    req_peer,
+                    (r or "")[:200] if failed else "forwarded",
+                )
             out = {"ok": True, "results": results, "queueKept": True}
             if not selected:
                 out = {"ok": False, "error": "未选择任何条目或 ID 无效", "results": []}
@@ -1123,6 +1454,15 @@ async def handle_bridge_http(
                 )
                 return
             data = hub.operator_notice_upsert(obj)
+            if data.get("ok"):
+                notice = data.get("notice") or {}
+                _log.info(
+                    "operator notice %s from %s: id=%s title=%r",
+                    "created" if data.get("created") else "updated",
+                    req_peer,
+                    notice.get("noticeId"),
+                    notice.get("title"),
+                )
             code = 200 if data.get("ok") else 400
             await _http_send(
                 writer,
@@ -1162,6 +1502,14 @@ async def handle_bridge_http(
                 acked_by=str(obj.get("acked_by") or obj.get("ackedBy") or ""),
                 note=str(obj.get("note") or obj.get("ack_note") or obj.get("ackNote") or ""),
             )
+            if data.get("ok"):
+                _log.info(
+                    "operator notice %s %s by %s (%s)",
+                    mid,
+                    str(obj.get("action") or obj.get("status") or "acked"),
+                    str(obj.get("acked_by") or obj.get("ackedBy") or "-"),
+                    req_peer,
+                )
             code = 200 if data.get("ok") else 404
             await _http_send(
                 writer,

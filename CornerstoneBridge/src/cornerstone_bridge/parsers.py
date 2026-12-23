@@ -1283,9 +1283,13 @@ def _sample_stddev(vals: List[float]) -> float:
 def _element_stats_for_replicates(
     replicates: List[Dict[str, Any]], column_defs: List[Dict[str, str]]
 ) -> List[Dict[str, Any]]:
-    """仅 ``AnalysisState==Analyzed`` 的 Replicate；各元素含量：均值±1σ、n、RSD%。"""
+    """仅未排除且 ``AnalysisState==Analyzed`` 的 Replicate；各元素含量：均值±1σ、n、RSD%。"""
     out: List[Dict[str, Any]] = []
-    done = [r for r in replicates if (r.get("analysisState") or "").strip().lower() == "analyzed"]
+    done = [
+        r
+        for r in replicates
+        if (r.get("analysisState") or "").strip().lower() == "analyzed" and not r.get("excluded")
+    ]
     for col in column_defs:
         rid = col.get("registryId") or ""
         vals: List[float] = []
@@ -1851,6 +1855,60 @@ def _header_field_value_status(hf: Optional[ET.Element], registry_id: str) -> st
     return ""
 
 
+def _xml_bool(raw: str) -> Optional[bool]:
+    s = (raw or "").strip().lower()
+    if s in ("1", "true", "yes"):
+        return True
+    if s in ("0", "false", "no"):
+        return False
+    return None
+
+
+def _replicate_excluded(r: ET.Element, fields: Dict[str, str]) -> bool:
+    """Replicate 是否被排除。真机 SetReps 用 ``IsExcluded``；其它列表常用 ``Excluded``。"""
+    # 官方 Remote Control 文档 SetReps 示例：<IsExcluded>false</IsExcluded>
+    for key in ("IsExcluded", "isExcluded", "Excluded", "excluded"):
+        if key in r.attrib:
+            parsed = _xml_bool(r.attrib.get(key) or "")
+            if parsed is not None:
+                return parsed
+    for local in ("IsExcluded", "Excluded"):
+        child = _first_child_by_local(r, local)
+        if child is None:
+            continue
+        parsed = _xml_bool(_element_text(child))
+        if parsed is None:
+            parsed = _xml_bool(child.attrib.get("Value") or child.attrib.get("value") or "")
+        if parsed is not None:
+            return parsed
+    for key in ("IsExcluded", "isExcluded", "Excluded", "excluded"):
+        if key in fields:
+            parsed = _xml_bool(fields.get(key) or "")
+            if parsed is not None:
+                return parsed
+    # 少数应答用 Included / IsIncluded 表示“是否包括”
+    for key in ("IsIncluded", "isIncluded", "Included", "included"):
+        if key in r.attrib:
+            parsed = _xml_bool(r.attrib.get(key) or "")
+            if parsed is not None:
+                return not parsed
+    for local in ("IsIncluded", "Included"):
+        child = _first_child_by_local(r, local)
+        if child is None:
+            continue
+        parsed = _xml_bool(_element_text(child))
+        if parsed is None:
+            parsed = _xml_bool(child.attrib.get("Value") or child.attrib.get("value") or "")
+        if parsed is not None:
+            return not parsed
+    for key in ("IsIncluded", "isIncluded", "Included", "included"):
+        if key in fields:
+            parsed = _xml_bool(fields.get(key) or "")
+            if parsed is not None:
+                return not parsed
+    return False
+
+
 def _parse_one_replicate_row(r: ET.Element) -> Dict[str, Any]:
     """解析单个 ``<Replicate>``：``<Tag>`` 子元素、``<HeaderFields>`` 内 ``<Field>``。"""
     tag = (r.attrib.get("Tag") or r.attrib.get("tag") or "").strip()
@@ -1892,6 +1950,7 @@ def _parse_one_replicate_row(r: ET.Element) -> Dict[str, Any]:
 
     return {
         "tag": tag,
+        "excluded": _replicate_excluded(r, fields),
         "fields": fields,
         "mass": mass,
         "comments": comments,

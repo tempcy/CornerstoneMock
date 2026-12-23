@@ -25,6 +25,16 @@ from .config_tooltips import load_bridge_config_tooltips
 _GRID_COLS = 4
 
 
+class _NoWheelSpinBox(QSpinBox):
+    def wheelEvent(self, event) -> None:  # noqa: N802
+        event.ignore()
+
+
+class _NoWheelDoubleSpinBox(QDoubleSpinBox):
+    def wheelEvent(self, event) -> None:  # noqa: N802
+        event.ignore()
+
+
 @dataclass(frozen=True)
 class _FieldSpec:
     key: str
@@ -48,7 +58,7 @@ def _sections() -> Tuple[_SectionSpec, ...]:
     z = _FieldSpec
     return (
         _SectionSpec(
-            "TCP 网关",
+            "TCP 网桥",
             (
                 z("host", "监听地址", "text", 2),
                 z("port", "监听端口", "int", 1, int_range=(1, 65535)),
@@ -171,7 +181,7 @@ def _sections() -> Tuple[_SectionSpec, ...]:
                     1,
                     combo_items=("debug", "info", "warning", "error"),
                 ),
-                z("log_verbose_gateway", "网关详细日志", "bool", 1),
+                z("log_verbose_gateway", "网桥详细日志", "bool", 1),
                 z("log_file", "日志文件路径", "text", 4),
                 z(
                     "log_file_level",
@@ -470,7 +480,8 @@ class ConfigFormPanel(QWidget):
             self._getters[spec.key] = lambda e=editor: bool(e.isChecked())
             self._setters[spec.key] = lambda v, e=editor: e.setChecked(bool(v))
         elif spec.kind == "int":
-            spin = QSpinBox()
+            spin = _NoWheelSpinBox()
+            spin.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
             spin.setRange(spec.int_range[0], spec.int_range[1])
             if spec.zero_label:
                 spin.setSpecialValueText(spec.zero_label)
@@ -478,7 +489,8 @@ class ConfigFormPanel(QWidget):
             self._getters[spec.key] = lambda s=spin: int(s.value())
             self._setters[spec.key] = lambda v, s=spin: s.setValue(int(v))
         elif spec.kind == "float":
-            spin = QDoubleSpinBox()
+            spin = _NoWheelDoubleSpinBox()
+            spin.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
             spin.setRange(spec.float_range[0], spec.float_range[1])
             spin.setDecimals(2 if spec.float_step < 1 else 1)
             spin.setSingleStep(spec.float_step)

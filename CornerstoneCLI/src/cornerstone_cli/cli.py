@@ -176,6 +176,9 @@ _TCP_CMDS_REQUIRE_LOGON: frozenset[str] = frozenset(
         "transport",
         "transports",
         "valve-states",
+        "include-samples",
+        "exclude-samples",
+        "transmit-samples",
     }
 )
 
@@ -236,6 +239,9 @@ _XML_ROOT_TAGS_REQUIRE_LOGON: frozenset[str] = frozenset(
         "Transport",
         "Transports",
         "ValveStates",
+        "IncludeSamples",
+        "ExcludeSamples",
+        "TransmitSamples",
     }
 )
 
@@ -271,6 +277,43 @@ def _build_attr_xml(tag: str, attrs: dict[str, object | None]) -> str:
         parts.append(f' {k}="{_xml_escape(s)}"')
     parts.append("/>")
     return "".join(parts)
+
+
+def _xml_attr(value: object) -> str:
+    return _xml_escape(str(value), {'"': "&quot;", "'": "&apos;"})
+
+
+def _build_sample_point_xml(
+    command: str,
+    set_key: str,
+    rep_tag: str = "",
+    transport_key: str | None = None,
+) -> str:
+    """样品点包括 / 排除，或按 Set（或单点）传送。Cookie 由发送端注入，不写在这里。"""
+    cmd = (command or "").strip()
+    if cmd not in ("IncludeSamples", "ExcludeSamples", "TransmitSamples"):
+        raise ValueError(f"未知样品点指令: {command}")
+    sk = (set_key or "").strip()
+    tg = str(rep_tag if rep_tag is not None else "").strip()
+    if cmd == "TransmitSamples":
+        if not sk:
+            raise ValueError("缺少 SetKey")
+        tk = (transport_key or "").strip()
+        if not tk:
+            raise ValueError("缺少传送 Key")
+        inner = (
+            f'<Replicate SetKey="{_xml_attr(sk)}" Tag="{_xml_attr(tg)}"/>'
+            if tg != ""
+            else f'<Set Key="{_xml_attr(sk)}"/>'
+        )
+        return f'<TransmitSamples Key="{_xml_attr(tk)}">{inner}</TransmitSamples>'
+    if not sk or tg == "":
+        raise ValueError("缺少 SetKey 或 Tag")
+    return (
+        f"<{cmd}>"
+        f'<Replicate SetKey="{_xml_attr(sk)}" Tag="{_xml_attr(tg)}"/>'
+        f"</{cmd}>"
+    )
 
 
 def _build_sets_ex_xml(keys: list[str]) -> str:
@@ -674,6 +717,25 @@ async def _run_tcp(args: argparse.Namespace) -> int:
             resp = await engine.send_xml(args.xml, timeout_s=args.timeout)
             if resp:
                 print(resp)
+        elif args.tcp_cmd in ("include-samples", "exclude-samples", "transmit-samples"):
+            cmd_name = {
+                "include-samples": "IncludeSamples",
+                "exclude-samples": "ExcludeSamples",
+                "transmit-samples": "TransmitSamples",
+            }[args.tcp_cmd]
+            try:
+                xml = _build_sample_point_xml(
+                    cmd_name,
+                    args.set_key,
+                    str(args.tag),
+                    getattr(args, "transport_key", "") or "",
+                )
+            except ValueError as e:
+                print(str(e), file=sys.stderr)
+                return 1
+            resp = await engine.send_xml(xml, timeout_s=args.timeout)
+            if resp:
+                print(resp)
         elif args.tcp_cmd == "last-remote-added-sets":
             resp = await engine.send_xml("<LastRemoteAddedSets/>", cookie="LastRemoteAddedSets", timeout_s=args.timeout)
             if resp:
@@ -734,6 +796,40 @@ SESSION_PROMPT_SET_REPS = "__PROMPT_SET_REPS__"
 SESSION_PROMPT_SETS = "__PROMPT_SETS__"
 SESSION_PROMPT_SETS_EX = "__PROMPT_SETS_EX__"
 SESSION_PROMPT_STATUS = "__PROMPT_STATUS__"
+SESSION_PROMPT_INCLUDE_SAMPLES = "__PROMPT_INCLUDE_SAMPLES__"
+SESSION_PROMPT_EXCLUDE_SAMPLES = "__PROMPT_EXCLUDE_SAMPLES__"
+SESSION_PROMPT_TRANSMIT_SAMPLES = "__PROMPT_TRANSMIT_SAMPLES__"
+
+
+def _session_parse_sample_point(line: str) -> tuple[str, str] | None:
+    """解析 session 中的包括 / 排除 / 重发。参数不全时返回提示占位；格式不对返回 None。"""
+    parts = line.split()
+    if not parts:
+        return None
+    name = parts[0].lower()
+    spec = {
+        "include-samples": ("IncludeSamples", False, SESSION_PROMPT_INCLUDE_SAMPLES),
+        "exclude-samples": ("ExcludeSamples", False, SESSION_PROMPT_EXCLUDE_SAMPLES),
+        "transmit-samples": ("TransmitSamples", True, SESSION_PROMPT_TRANSMIT_SAMPLES),
+    }.get(name)
+    if spec is None:
+        return None
+    command, need_transport, prompt = spec
+    if len(parts) == 1:
+        return "", prompt
+    expect = 4 if need_transport else 3
+    if len(parts) != expect:
+        return None
+    try:
+        xml = _build_sample_point_xml(
+            command,
+            parts[1],
+            parts[2],
+            parts[3] if need_transport else None,
+        )
+    except ValueError:
+        return None
+    return xml, ""
 
 
 def _session_parse_line(line: str) -> tuple[str, str] | None:
@@ -853,6 +949,13 @@ def _session_parse_line(line: str) -> tuple[str, str] | None:
         return "", SESSION_PROMPT_SETS_EX
     if lower == "status":
         return "", SESSION_PROMPT_STATUS
+    sample_point = _session_parse_sample_point(line)
+    if sample_point is not None or lower.split(None, 1)[0] in (
+        "include-samples",
+        "exclude-samples",
+        "transmit-samples",
+    ):
+        return sample_point
     if lower == "logon":
         # 无参数：由 session 逐行提示 User / Password
         return "", SESSION_PROMPT_LOGON
@@ -981,6 +1084,23 @@ async def _session_prompt_sets_ex_keys(loop: asyncio.AbstractEventLoop) -> list[
     if not keys:
         raise ValueError("至少需要一个 Set Key。")
     return keys
+
+
+async def _session_prompt_sample_point(
+    loop: asyncio.AbstractEventLoop, *, need_transport: bool
+) -> tuple[str, str, str]:
+    set_key = await _prompt_optional(loop, "SetKey", "")
+    if not set_key:
+        raise ValueError("SetKey 不能为空。")
+    tag = await _prompt_optional(loop, "Tag", "")
+    if tag == "":
+        raise ValueError("Tag 不能为空。")
+    transport = ""
+    if need_transport:
+        transport = await _prompt_optional(loop, "Transport Key", "")
+        if not transport:
+            raise ValueError("传送 Key 不能为空。")
+    return set_key, tag, transport
 
 
 async def _session_prompt_status(loop: asyncio.AbstractEventLoop) -> tuple[bool, bool, bool]:
@@ -1164,8 +1284,9 @@ async def _run_tcp_session(args: argparse.Namespace) -> int:
         "qc-status METHODKEY, rep-detail SETKEY TAG, rep-plot SETKEY TAG, report KEY, reports, sequence NAME, sequences, "
         "set KEY, set-keys-ex2, set-reps, sets, sets-ex KEY [KEY ...], solenoid KEY, solenoids, standard KEY, standards, status, "
         "string-value KEY, string-values, switch KEY, switches, system-parameters, transport KEY, transports, valve-states, "
+        "include-samples SETKEY TAG, exclude-samples SETKEY TAG, transmit-samples SETKEY TAG TRANSPORTKEY, "
         "logon [USER PASSWORD], logoff, add-samples, last-remote-added-sets；或直接输入 XML。"
-        " logon/add-samples 可只输入命令名，将逐行提示参数。",
+        " logon/add-samples/include-samples/exclude-samples/transmit-samples 可只输入命令名，将逐行提示参数。",
         file=sys.stderr,
     )
     loop = asyncio.get_running_loop()
@@ -1182,7 +1303,13 @@ async def _run_tcp_session(args: argparse.Namespace) -> int:
             parsed = _session_parse_line(line)
             if parsed is None:
                 if stripped:
-                    print("未知命令。输入: version, instrument-info, logon [USER PWD], logoff, add-samples, last-remote-added-sets, 或 XML（如 <AddSamples>...</AddSamples>）。", file=sys.stderr)
+                    print(
+                        "未知命令。输入: version, instrument-info, logon [USER PWD], logoff, add-samples, "
+                        "include-samples SETKEY TAG, exclude-samples SETKEY TAG, "
+                        "transmit-samples SETKEY TAG TRANSPORTKEY, last-remote-added-sets, "
+                        "或 XML（如 <AddSamples>...</AddSamples>）。",
+                        file=sys.stderr,
+                    )
                 continue
             xml, cookie = parsed
             # 需逐行提示参数的命令
@@ -1257,6 +1384,31 @@ async def _run_tcp_session(args: argparse.Namespace) -> int:
                 try:
                     keys = await _session_prompt_sets_ex_keys(loop)
                     xml, cookie = _build_sets_ex_xml(keys), ""
+                except (EOFError, KeyboardInterrupt):
+                    print("已取消。", file=sys.stderr)
+                    continue
+                except ValueError as e:
+                    print(e, file=sys.stderr)
+                    continue
+            elif cookie in (
+                SESSION_PROMPT_INCLUDE_SAMPLES,
+                SESSION_PROMPT_EXCLUDE_SAMPLES,
+                SESSION_PROMPT_TRANSMIT_SAMPLES,
+            ):
+                try:
+                    need_transport = cookie == SESSION_PROMPT_TRANSMIT_SAMPLES
+                    command = {
+                        SESSION_PROMPT_INCLUDE_SAMPLES: "IncludeSamples",
+                        SESSION_PROMPT_EXCLUDE_SAMPLES: "ExcludeSamples",
+                        SESSION_PROMPT_TRANSMIT_SAMPLES: "TransmitSamples",
+                    }[cookie]
+                    set_key, tag, transport = await _session_prompt_sample_point(
+                        loop, need_transport=need_transport
+                    )
+                    xml, cookie = (
+                        _build_sample_point_xml(command, set_key, tag, transport or None),
+                        "",
+                    )
                 except (EOFError, KeyboardInterrupt):
                     print("已取消。", file=sys.stderr)
                     continue
@@ -1561,6 +1713,31 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     p_send = tcp_sub.add_parser("send", help="发送自定义 XML（自动注入 Cookie/Culture）", parents=[tcp_common])
     p_send.add_argument("--xml", required=True)
+
+    p_include_samples = tcp_sub.add_parser(
+        "include-samples",
+        help="Remote Control：<IncludeSamples><Replicate SetKey Tag/></IncludeSamples>",
+        parents=[tcp_common, tcp_requires_logon],
+    )
+    p_include_samples.add_argument("--set-key", required=True, help="Set Key")
+    p_include_samples.add_argument("--tag", required=True, help="Replicate Tag")
+
+    p_exclude_samples = tcp_sub.add_parser(
+        "exclude-samples",
+        help="Remote Control：<ExcludeSamples><Replicate SetKey Tag/></ExcludeSamples>",
+        parents=[tcp_common, tcp_requires_logon],
+    )
+    p_exclude_samples.add_argument("--set-key", required=True, help="Set Key")
+    p_exclude_samples.add_argument("--tag", required=True, help="Replicate Tag")
+
+    p_transmit_samples = tcp_sub.add_parser(
+        "transmit-samples",
+        help="Remote Control：<TransmitSamples Key><Replicate SetKey Tag/></TransmitSamples>",
+        parents=[tcp_common, tcp_requires_logon],
+    )
+    p_transmit_samples.add_argument("--set-key", required=True, help="Set Key")
+    p_transmit_samples.add_argument("--tag", required=True, help="Replicate Tag")
+    p_transmit_samples.add_argument("--transport-key", required=True, help="传送格式 Key")
 
     # HTTP
     p_http = sub.add_parser("http", help="通过云端 HTTP 转发")

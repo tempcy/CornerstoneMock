@@ -10,15 +10,19 @@ from typing import Any, Dict, List, Optional
 from PySide6.QtCore import QObject, Qt, QTimer
 from PySide6.QtGui import QAction, QTextCursor
 from PySide6.QtWidgets import (
+    QApplication,
     QCheckBox,
     QGridLayout,
     QGroupBox,
     QHBoxLayout,
     QHeaderView,
+    QInputDialog,
     QLabel,
+    QLineEdit,
     QMainWindow,
     QMenu,
     QMessageBox,
+    QProgressBar,
     QPushButton,
     QSizePolicy,
     QTabWidget,
@@ -67,6 +71,8 @@ class _MenuToolButtonSync(QObject):
 from .config_form_panel import ConfigFormPanel
 from .config_io import (
     api_base_url,
+    append_ui_log,
+    config_diff_summary,
     load_config_dict,
     log_file_path,
     merge_config_update,
@@ -81,7 +87,7 @@ from .win_admin import (
 
 
 class MainWindow(QMainWindow):
-    _APP_TITLE = "Cornerstone Bridge 控制台"
+    _APP_TITLE = "Cornerstone Bridge 网桥控制台"
     _LOG_LEVEL_RE = re.compile(
         r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} (DEBUG|INFO|WARNING|ERROR|CRITICAL)\s"
     )
@@ -97,6 +103,7 @@ class MainWindow(QMainWindow):
         self._log_offset = 0
         self._connections_syncing = False
         self._api_connected = False
+        self._pending_update_notified = False
 
         self._tabs = QTabWidget()
         self.setCentralWidget(self._tabs)
@@ -110,6 +117,7 @@ class MainWindow(QMainWindow):
         self._build_monitor_tab()
         self._build_queue_tab()
         self._build_notices_tab()
+        self._build_update_tab()
         self._build_config_tab()
         self._build_logs_tab()
 
@@ -206,7 +214,7 @@ class MainWindow(QMainWindow):
         sw_lay.addLayout(up_row)
 
         gw_row = QHBoxLayout()
-        gw_row.addWidget(QLabel("TCP 网关"))
+        gw_row.addWidget(QLabel("TCP 网桥"))
         self._chk_tcp_gateway = QCheckBox("接受客户端")
         self._chk_tcp_gateway.setChecked(True)
         self._chk_tcp_gateway.toggled.connect(self._on_tcp_gateway_toggled)
@@ -272,6 +280,352 @@ class MainWindow(QMainWindow):
         self._tabs.addTab(w, "通讯队列")
 
     # --- 配置 ---
+    def _build_update_tab(self) -> None:
+        w = QWidget()
+        layout = QVBoxLayout(w)
+
+        tok_box = QGroupBox("本机更新 Token")
+        tok_lay = QVBoxLayout(tok_box)
+        self._lbl_update_token = QLabel("Token: —")
+        self._lbl_update_token.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self._lbl_update_token.setWordWrap(True)
+        tok_lay.addWidget(self._lbl_update_token)
+        tok_row = QHBoxLayout()
+        self._btn_token_show = QPushButton("显示/复制")
+        self._btn_token_show.clicked.connect(self._show_update_token)
+        self._btn_token_edit = QPushButton("修改 Token")
+        self._btn_token_edit.clicked.connect(self._edit_update_token)
+        self._btn_token_gen = QPushButton("随机生成")
+        self._btn_token_gen.clicked.connect(self._generate_update_token)
+        tok_row.addWidget(self._btn_token_show)
+        tok_row.addWidget(self._btn_token_edit)
+        tok_row.addWidget(self._btn_token_gen)
+        tok_row.addStretch(1)
+        tok_lay.addLayout(tok_row)
+        tok_hint = QLabel(
+            "每台仪器使用独立 Token。修改后请把新值填到 Agent「仪器整包推送 → 设置勾选仪器 Token」。"
+        )
+        tok_hint.setWordWrap(True)
+        tok_hint.setStyleSheet("color:#5c6773;")
+        tok_lay.addWidget(tok_hint)
+        layout.addWidget(tok_box)
+
+        box = QGroupBox("Agent 推送的整包更新")
+        box_lay = QVBoxLayout(box)
+        self._lbl_update_local = QLabel("本机版本: —")
+        self._lbl_update_phase = QLabel("状态: —")
+        self._lbl_update_pkg = QLabel("待装包: —")
+        self._lbl_update_pkg.setWordWrap(True)
+        self._lbl_update_msg = QLabel("")
+        self._lbl_update_msg.setWordWrap(True)
+        box_lay.addWidget(self._lbl_update_local)
+        box_lay.addWidget(self._lbl_update_phase)
+        box_lay.addWidget(self._lbl_update_pkg)
+        box_lay.addWidget(self._lbl_update_msg)
+
+        self._bar_update = QProgressBar()
+        self._bar_update.setRange(0, 100)
+        self._bar_update.setValue(0)
+        self._bar_update.setTextVisible(True)
+        box_lay.addWidget(self._bar_update)
+
+        row = QHBoxLayout()
+        self._btn_update_refresh = QPushButton("刷新")
+        self._btn_update_refresh.clicked.connect(lambda: self._refresh_software_update(notify=True))
+        self._btn_update_apply = QPushButton("确认安装")
+        self._btn_update_apply.clicked.connect(self._apply_software_update)
+        self._btn_update_dismiss = QPushButton("取消待装包")
+        self._btn_update_dismiss.clicked.connect(self._dismiss_software_update)
+        row.addWidget(self._btn_update_refresh)
+        row.addWidget(self._btn_update_apply)
+        row.addWidget(self._btn_update_dismiss)
+        row.addStretch(1)
+        box_lay.addLayout(row)
+
+        hint = QLabel(
+            "说明：Agent 推送后不会自动安装。确认后以当前用户打开安装向导；"
+            "由安装程序卸载旧版（关 UI/停服务）再装新版，配置保留在当前用户目录。"
+        )
+        hint.setWordWrap(True)
+        hint.setStyleSheet("color:#5c6773;")
+        box_lay.addWidget(hint)
+        layout.addWidget(box)
+        layout.addStretch(1)
+
+        # 0 连接 / 1 队列 / 2 运维建议 → 插入为「软件更新」
+        self._tabs.insertTab(3, w, "软件更新")
+        self._token_revealed = ""
+
+    def _on_poll(self) -> None:
+        self._update_bridge_connection_status()
+        self._poll_operator_notices()
+        self._refresh_software_update(notify=False)
+        if not self._chk_auto.isChecked():
+            return
+        idx = self._tabs.currentIndex()
+        if idx == 0:
+            self._refresh_monitor()
+        elif idx == 1:
+            self._refresh_queue()
+        elif idx == 2:
+            self._refresh_notices()
+        # 3=软件更新（上方已刷）；4=配置；5=日志
+        if idx == 5:
+            self._refresh_logs()
+
+    def _refresh_all(self) -> None:
+        self._reload_api_client()
+        self._refresh_monitor()
+        self._refresh_queue()
+        self._refresh_notices()
+        self._refresh_software_update(notify=False)
+        self._refresh_logs()
+
+    def _refresh_current_tab(self) -> None:
+        idx = self._tabs.currentIndex()
+        if idx == 0:
+            self._refresh_monitor()
+        elif idx == 1:
+            self._refresh_queue()
+        elif idx == 2:
+            self._refresh_notices(notify=True)
+        elif idx == 3:
+            self._refresh_software_update(notify=True)
+        elif idx == 5:
+            self._refresh_logs(force_full=True)
+
+    def _refresh_software_update(self, *, notify: bool = False) -> None:
+        if not hasattr(self, "_lbl_update_phase"):
+            return
+        if not self._api_connected:
+            self._lbl_update_phase.setText("状态: Bridge 未连接")
+            self._btn_update_apply.setEnabled(False)
+            self._btn_update_dismiss.setEnabled(False)
+            if notify:
+                QMessageBox.warning(self, "软件更新", f"无法连接 Bridge API ({api_base_url(self._cfg)})")
+            return
+        try:
+            data = self._api.get_software_update()
+        except BridgeApiError as e:
+            self._lbl_update_phase.setText("状态: 读取失败")
+            self._btn_update_apply.setEnabled(False)
+            self._btn_update_dismiss.setEnabled(False)
+            if notify:
+                QMessageBox.warning(self, "软件更新", str(e))
+            return
+
+        local = data.get("local") or {}
+        phase = str(data.get("phase") or "idle")
+        pending = phase == "pending" or bool(data.get("pending"))
+        setup = str(data.get("setup_name") or "—")
+        ver = str(data.get("version") or "")
+        bid = str(data.get("build_id") or "")
+        msg = str(data.get("message") or data.get("error") or "")
+        progress = data.get("progress")
+        try:
+            prog_i = int(progress) if progress is not None else (5 if phase == "installing" else (100 if phase in ("done", "error") else 0))
+        except (TypeError, ValueError):
+            prog_i = 0
+
+        masked = str(data.get("token_masked") or "")
+        tlen = data.get("token_length")
+        if data.get("tokenConfigured"):
+            self._lbl_update_token.setText(
+                f"Token: {masked or '已配置'}    长度 {tlen if tlen is not None else '—'}"
+            )
+        else:
+            self._lbl_update_token.setText("Token: 未配置")
+
+        self._lbl_update_local.setText(
+            f"本机版本: {local.get('version') or '—'}    构建 {local.get('build_id') or '—'}"
+        )
+        self._lbl_update_phase.setText(f"状态: {phase}")
+        pkg_line = f"待装包: {setup}"
+        if ver or bid:
+            pkg_line += f"    {ver} {bid}".rstrip()
+        self._lbl_update_pkg.setText(pkg_line)
+        self._lbl_update_msg.setText(msg)
+        self._bar_update.setValue(max(0, min(100, prog_i)))
+        self._btn_update_apply.setEnabled(pending)
+        self._btn_update_dismiss.setEnabled(pending)
+
+        if pending and not self._pending_update_notified:
+            self._pending_update_notified = True
+            # 切到软件更新页，避免漏看
+            for i in range(self._tabs.count()):
+                if self._tabs.tabText(i) == "软件更新":
+                    self._tabs.setCurrentIndex(i)
+                    break
+        if phase in ("idle", "done", "error") and not pending:
+            self._pending_update_notified = False
+
+        if notify:
+            QMessageBox.information(self, "软件更新", f"状态 {phase}\n{msg or setup}")
+
+    def _show_update_token(self) -> None:
+        try:
+            data = self._api.get_update_token(reveal=True)
+        except BridgeApiError as e:
+            QMessageBox.warning(self, "更新 Token", str(e))
+            return
+        tok = str(data.get("token") or "")
+        if not tok:
+            QMessageBox.information(self, "更新 Token", "当前未配置 Token。")
+            return
+        self._token_revealed = tok
+        self._lbl_update_token.setText(f"Token: {tok}")
+        QApplication.clipboard().setText(tok)
+        QMessageBox.information(self, "更新 Token", "已显示并复制到剪贴板。\n请同步到 Agent 该仪器的专属 Token。")
+
+    def _edit_update_token(self) -> None:
+        text, ok = QInputDialog.getText(
+            self,
+            "修改更新 Token",
+            "输入新的 CORNERSTONE_UPDATE_TOKEN（将写入本机并即时生效）：",
+            QLineEdit.EchoMode.Normal,
+            self._token_revealed or "",
+        )
+        if not ok:
+            return
+        self._apply_token_change(token=text.strip(), generate=False)
+
+    def _generate_update_token(self) -> None:
+        answer = QMessageBox.question(
+            self,
+            "随机生成 Token",
+            "将生成新 Token 并覆盖本机配置。旧 Token 立即失效，需同步到 Agent。是否继续？",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        self._apply_token_change(token="", generate=True)
+
+    def _apply_token_change(self, *, token: str, generate: bool) -> None:
+        try:
+            result = self._api.post_update_token(token=token, generate=generate, restart=False)
+        except BridgeApiError as e:
+            QMessageBox.warning(self, "更新 Token", str(e))
+            return
+        if not result.get("ok"):
+            QMessageBox.warning(self, "更新 Token", str(result.get("message") or result.get("error") or "失败"))
+            return
+        new_tok = str(result.get("token") or token or "")
+        if new_tok:
+            self._token_revealed = new_tok
+            self._lbl_update_token.setText(f"Token: {new_tok}")
+            QApplication.clipboard().setText(new_tok)
+        self._refresh_software_update()
+        extra = str(result.get("message") or "")
+        if not result.get("nssm_ok"):
+            extra += "\n提示: NSSM 未更新成功时，服务重启后可能回退；可用 scripts\\set-update-token.ps1。"
+        QMessageBox.information(
+            self,
+            "更新 Token",
+            (extra or "已更新") + ("\n新 Token 已复制到剪贴板。" if new_tok else ""),
+        )
+
+    def _kill_leftover_setups(self) -> None:
+        try:
+            subprocess.run(
+                [
+                    "powershell",
+                    "-NoProfile",
+                    "-Command",
+                    "Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |"
+                    " Where-Object { $_.Name -like 'CornerstoneMock-Setup*' } |"
+                    " ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }",
+                ],
+                check=False,
+                capture_output=True,
+                timeout=30,
+            )
+        except Exception:  # noqa: BLE001
+            pass
+
+    def _launch_setup_wizard_local(self, setup_path: str) -> None:
+        """以当前登录用户打开 Inno 向导（同桌面）。
+
+        不在此停服务/杀进程：由安装程序检测旧版 → 卸载（关 UI/停服务）→ 再装新版，
+        这样 post-install 的 ``{userappdata}`` 一定是当前用户，避免配置落到 systemprofile。
+        """
+        setup = Path(setup_path)
+        if not setup.is_file():
+            raise BridgeApiError(f"安装包不存在: {setup}")
+
+        self._kill_leftover_setups()
+
+        creationflags = 0
+        if hasattr(subprocess, "CREATE_NEW_PROCESS_GROUP"):
+            creationflags |= int(subprocess.CREATE_NEW_PROCESS_GROUP)
+        proc = subprocess.Popen(
+            [str(setup)],
+            cwd=str(setup.parent),
+            close_fds=True,
+            creationflags=creationflags,
+        )
+        if proc.poll() is not None and (proc.returncode or 0) != 0:
+            raise BridgeApiError(f"安装向导立即退出（码 {proc.returncode}）")
+
+    def _apply_software_update(self) -> None:
+        answer = QMessageBox.question(
+            self,
+            "确认安装",
+            "将以当前用户打开安装向导（非静默）。\n"
+            "请在向导中确认卸载旧版后再安装；卸载会关闭本控制台并停止服务。\n"
+            "用户配置（%APPDATA%\\CornerstoneMock）会保留。\n\n是否继续？",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        try:
+            result = self._api.post_software_update_apply(client_spawn=True)
+        except BridgeApiError as e:
+            QMessageBox.warning(self, "软件更新", str(e))
+            return
+        if not result.get("ok"):
+            QMessageBox.warning(self, "软件更新", str(result.get("message") or result.get("error") or "失败"))
+            self._refresh_software_update()
+            return
+        setup = str(result.get("setup_path") or "").strip()
+        if not setup:
+            QMessageBox.warning(self, "软件更新", "服务未返回安装包路径")
+            self._refresh_software_update()
+            return
+        try:
+            self._launch_setup_wizard_local(setup)
+        except Exception as exc:  # noqa: BLE001
+            QMessageBox.warning(self, "软件更新", f"打开安装向导失败: {exc}")
+            self._refresh_software_update()
+            return
+        QMessageBox.information(
+            self,
+            "软件更新",
+            "安装向导已打开。请按提示先卸载再安装；本控制台可保持打开，"
+            "卸载步骤会自动关闭相关界面。",
+        )
+
+    def _dismiss_software_update(self) -> None:
+        answer = QMessageBox.question(
+            self,
+            "取消待装包",
+            "确定取消 Agent 已推送、尚未安装的整包？",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        try:
+            result = self._api.post_software_update_dismiss()
+        except BridgeApiError as e:
+            QMessageBox.warning(self, "软件更新", str(e))
+            return
+        if not result.get("ok"):
+            QMessageBox.warning(self, "软件更新", str(result.get("message") or result.get("error") or "失败"))
+        self._pending_update_notified = False
+        self._refresh_software_update()
+
     def _build_config_tab(self) -> None:
         w = QWidget()
         outer = QVBoxLayout(w)
@@ -407,40 +761,6 @@ class MainWindow(QMainWindow):
         )
         self._tabs.insertTab(2, w, "运维建议")
         self._notice_rows: List[Dict[str, Any]] = []
-
-    def _on_poll(self) -> None:
-        self._update_bridge_connection_status()
-        self._poll_operator_notices()
-        if not self._chk_auto.isChecked():
-            return
-        idx = self._tabs.currentIndex()
-        if idx == 0:
-            self._refresh_monitor()
-        elif idx == 1:
-            self._refresh_queue()
-        elif idx == 2:
-            self._refresh_notices()
-        # 配置=3；日志=4（插入运维建议后）
-        if idx == 4:
-            self._refresh_logs()
-
-    def _refresh_all(self) -> None:
-        self._reload_api_client()
-        self._refresh_monitor()
-        self._refresh_queue()
-        self._refresh_notices()
-        self._refresh_logs()
-
-    def _refresh_current_tab(self) -> None:
-        idx = self._tabs.currentIndex()
-        if idx == 0:
-            self._refresh_monitor()
-        elif idx == 1:
-            self._refresh_queue()
-        elif idx == 2:
-            self._refresh_notices(notify=True)
-        elif idx == 4:
-            self._refresh_logs(force_full=True)
 
     def _apply_offline_placeholders(self) -> None:
         """Bridge 未连接时在页面上显示占位，后台轮询不弹窗。"""
@@ -671,7 +991,7 @@ class MainWindow(QMainWindow):
                 "仅列表内 IP 的 Logon / Logoff 可转发仪器或合成应答。"
             )
         elif action == "unblockConnect":
-            msg = f"将 {peer_host} 从连接阻止列表移除？移除后该 IP 可重新连接 TCP 网关。"
+            msg = f"将 {peer_host} 从连接阻止列表移除？移除后该 IP 可重新连接 TCP 网桥。"
         elif action == "disallowLogon":
             msg = f"将 {peer_host} 从登录允许列表移除？移除后该 IP 的 Logon / Logoff 将被丢弃。"
         elif action == "allowQuery":
@@ -727,7 +1047,7 @@ class MainWindow(QMainWindow):
             if (
                 QMessageBox.question(
                     self,
-                    "TCP 网关",
+                    "TCP 网桥",
                     "关闭后将断开所有已连接的 TCP 客户端，并拒绝新连接。继续？",
                 )
                 != QMessageBox.StandardButton.Yes
@@ -798,14 +1118,20 @@ class MainWindow(QMainWindow):
 
     def _save_config_file(self) -> None:
         updates = self._form_to_updates()
-        merged = merge_config_update(load_config_dict(self._config_path), updates)
+        before = load_config_dict(self._config_path)
+        merged = merge_config_update(before, updates)
         try:
             path = save_config_dict(merged, self._config_path)
         except OSError as e:
+            append_ui_log(self._cfg, f"UI save config {self._config_path} failed: {e}", "WARNING")
             QMessageBox.critical(self, "保存配置", str(e))
             return
         self._config_path = path
         self._cfg = merged
+        append_ui_log(
+            merged,
+            f"UI save config {path}: {config_diff_summary(before, merged) or 'no change'}",
+        )
         QMessageBox.information(
             self,
             "保存配置",
@@ -815,13 +1141,20 @@ class MainWindow(QMainWindow):
 
     def _apply_runtime_settings(self) -> None:
         updates = self._form_to_updates()
-        merged = merge_config_update(load_config_dict(self._config_path), updates)
+        before = load_config_dict(self._config_path)
+        merged = merge_config_update(before, updates)
         try:
             save_config_dict(merged, self._config_path)
         except OSError as e:
+            append_ui_log(self._cfg, f"UI apply settings: save {self._config_path} failed: {e}", "WARNING")
             QMessageBox.critical(self, "应用设置", f"保存配置失败: {e}")
             return
         self._cfg = merged
+        append_ui_log(
+            merged,
+            f"UI apply settings, saved {self._config_path}: "
+            f"{config_diff_summary(before, merged) or 'no change'}",
+        )
         self._reload_api_client()
 
         body = {
@@ -884,10 +1217,13 @@ class MainWindow(QMainWindow):
             != QMessageBox.StandardButton.Yes
         ):
             return
+        append_ui_log(self._cfg, f"UI stop service {svc} requested")
         ok, err = windows_service_stop(svc)
         if not ok:
+            append_ui_log(self._cfg, f"UI stop service {svc} failed: {err}", "WARNING")
             QMessageBox.warning(self, "停止服务", f"停止失败:\n{err}")
             return
+        append_ui_log(self._cfg, f"UI stop service {svc} done")
         QMessageBox.information(self, "停止服务", f"{svc} 服务已停止。")
         self._reload_api_client()
 
@@ -909,19 +1245,24 @@ class MainWindow(QMainWindow):
             != QMessageBox.StandardButton.Yes
         ):
             return
+        op = "start" if was_stopped else "restart"
+        append_ui_log(self._cfg, f"UI {op} service {svc} requested")
         if not was_stopped:
             ok, err = windows_service_stop(svc)
             if not ok:
+                append_ui_log(self._cfg, f"UI restart service {svc}: stop failed: {err}", "WARNING")
                 QMessageBox.warning(self, "重启服务", f"停止失败:\n{err}")
                 return
         ok, err = windows_service_start(svc)
         if not ok:
+            append_ui_log(self._cfg, f"UI {op} service {svc}: start failed: {err}", "WARNING")
             QMessageBox.warning(
                 self,
                 title,
                 f"{'启动' if was_stopped else '启动（重启）'}失败:\n{err}",
             )
             return
+        append_ui_log(self._cfg, f"UI {op} service {svc} done")
         done = f"{svc} 服务已启动。" if was_stopped else f"{svc} 服务已重启。"
         QMessageBox.information(self, title, done)
         time.sleep(1.0)

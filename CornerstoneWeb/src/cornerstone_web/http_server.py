@@ -123,12 +123,16 @@ async def _proxy_to_bridge(
         msg = f"Bridge 不可达 ({bridge_base_url}): {e}".encode("utf-8")
         await _http_send(writer, 502, msg, "text/plain; charset=utf-8")
         return
+    # Forward update token / setup metadata for Agent instrument push.
+    _forward_exact = {"authorization", "content-type", "accept"}
     hop = []
-    if req_headers.get("host"):
-        hop.append(f"Host: {req_headers['host']}\r\n")
-    ct = req_headers.get("content-type")
-    if ct:
-        hop.append(f"Content-Type: {ct}\r\n")
+    for key, val in req_headers.items():
+        lk = (key or "").lower()
+        if not lk or val is None:
+            continue
+        if lk.startswith("x-cornerstone-") or lk in _forward_exact:
+            name = "-".join(p.capitalize() for p in lk.split("-"))
+            hop.append(f"{name}: {val}\r\n")
     req = (
         f"{method} {target} HTTP/1.1\r\n"
         f"Host: {host}:{port}\r\n"

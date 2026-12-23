@@ -464,6 +464,28 @@ body {
 
 .btn:hover { border-color: var(--accent-dim); color: var(--accent); }
 
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sample-transport-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  flex: 1 1 22rem;
+}
+.transport-select {
+  width: min(36rem, 100%);
+  min-width: 22rem;
+  max-width: 100%;
+}
+
+tr.rep-excluded td { color: #a89898; }
+
+.rep-flag.excluded { color: #d7a0a0; }
+
 .btn.primary {
   border-color: var(--accent);
   background: #2a2415;
@@ -717,6 +739,12 @@ button.footer-btn:hover {
   background: #3a2a10;
   border: 1px solid var(--accent-dim);
   color: #ecb;
+}
+
+.banner.ok {
+  background: #14301a;
+  border: 1px solid #3d6b45;
+  color: #c9e7cf;
 }
 
 .banner.err {
