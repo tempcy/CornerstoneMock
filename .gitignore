@@ -95,6 +95,9 @@ BaoClaw/memory_file_metadata.json
 /tools/update_report_ppt.py
 /Cornerstone项目汇报*.pptx
 
+# 本地工具与原始客户端链接（仅本机保留）
+/tools/
+
 # 占位符与真实值对照（仅本机，不上传）
 /docs/local-hosts.md
 /docs/placeholder-map.md
