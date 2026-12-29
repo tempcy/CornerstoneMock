@@ -16,6 +16,8 @@ class BridgeApiClient:
     def __init__(self, base_url: str, *, timeout_s: float = 2.0) -> None:
         self._base = base_url.rstrip("/")
         self._timeout = timeout_s
+        # 本机 Bridge REST（如 127.0.0.1:8081）须直连，不走 HTTP(S)_PROXY / 系统代理。
+        self._opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
     def _request(
         self,
@@ -32,7 +34,7 @@ class BridgeApiClient:
             headers["Content-Type"] = "application/json; charset=utf-8"
         req = urllib.request.Request(url, data=data, method=method.upper(), headers=headers)
         try:
-            with urllib.request.urlopen(req, timeout=self._timeout) as resp:
+            with self._opener.open(req, timeout=self._timeout) as resp:
                 raw = resp.read()
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8", errors="replace")

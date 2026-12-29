@@ -373,6 +373,7 @@ foreach ($scriptName in @(
         "uninstall-services.ps1",
         "post-install.ps1",
         "open-web-firewall.ps1",
+        "open-bridge-firewall.ps1",
         "merge-config.ps1",
         "validate-install.ps1",
         "register-services.cmd"

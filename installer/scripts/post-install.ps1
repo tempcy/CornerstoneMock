@@ -125,7 +125,7 @@ if (Test-Path $validate) {
     Write-Step "未找到 validate-install.ps1，已跳过"
 }
 
-Write-Step "--- 3/4 放行 Web 防火墙 ---"
+Write-Step "--- 3/4 防火墙入站放行 ---"
 if ($InstallWeb -eq "1") {
     $firewall = Join-Path $PSScriptRoot "open-web-firewall.ps1"
     if (-not (Test-Path -LiteralPath $firewall)) {
@@ -133,7 +133,16 @@ if ($InstallWeb -eq "1") {
     }
     & $firewall -AppDir $AppDir -ConfigDir $ConfigDir -Action open
 } else {
-    Write-Step "未安装 Web，跳过防火墙"
+    Write-Step "未安装 Web，跳过 Web 防火墙"
+}
+if ($InstallBridge -eq "1") {
+    $bridgeFirewall = Join-Path $PSScriptRoot "open-bridge-firewall.ps1"
+    if (-not (Test-Path -LiteralPath $bridgeFirewall)) {
+        throw "open-bridge-firewall.ps1 not found: $bridgeFirewall"
+    }
+    & $bridgeFirewall -AppDir $AppDir -ConfigDir $ConfigDir -Action open
+} else {
+    Write-Step "未安装 Bridge，跳过 Bridge TCP 防火墙"
 }
 
 $doBridge = $InstallBridgeSvc -eq "1"
