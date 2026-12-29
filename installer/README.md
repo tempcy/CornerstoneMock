@@ -154,7 +154,8 @@ C:\Program Files\CornerstoneMock\
 1. 若存在旧版 `%ProgramData%\CornerstoneMock\` 配置，先迁移到 `%APPDATA%\CornerstoneMock\`。
 2. 若 Roaming 下仍有旧版 `.json`，则与安装包内 `config\*.example.toml` **合并**并迁移为 TOML（保留 IP/端口/账号等，仅补全新增项；**样品队列 JSON 不转换**）。
 3. 安装了 Web 时，按 `web_port`（默认 8080）为 `Web\cornerstone-web.exe` 添加入站防火墙规则「Cornerstone Web」。
+4. 安装了 Bridge 时，按配置项 `port`（默认 54321）为 `Bridge\cornerstone-bridge.exe` 添加入站防火墙规则「Cornerstone Bridge TCP」（先删后增，重装幂等）。
 
 ## 卸载
 
-卸载时会执行 `scripts\uninstall-services.ps1`：停止 `CornerstoneBridge` / `CornerstoneWeb` 服务、结束 `cornerstone-bridge` / `cornerstone-web` / `CornerstoneQueue` 等进程、移除 NSSM 服务、删除「Cornerstone Web」防火墙规则，再删除 `C:\Program Files\CornerstoneMock\`。**用户配置目录 `%APPDATA%\CornerstoneMock\` 默认保留。**
+卸载时会执行 `scripts\uninstall-services.ps1`：停止 `CornerstoneBridge` / `CornerstoneWeb` 服务、结束 `cornerstone-bridge` / `cornerstone-web` / `CornerstoneQueue` 等进程、移除 NSSM 服务、删除「Cornerstone Web」与「Cornerstone Bridge TCP」防火墙规则，再删除 `C:\Program Files\CornerstoneMock\`。**用户配置目录 `%APPDATA%\CornerstoneMock\` 默认保留。**

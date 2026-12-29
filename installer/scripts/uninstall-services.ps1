@@ -73,6 +73,14 @@ if (Test-Path -LiteralPath $firewall) {
     Write-UninstallLog "open-web-firewall.ps1 not found; firewall rule left in place"
 }
 
+$bridgeFirewall = Join-Path $AppDir "scripts\open-bridge-firewall.ps1"
+if (Test-Path -LiteralPath $bridgeFirewall) {
+    & $bridgeFirewall -AppDir $AppDir -ConfigDir $ConfigDir -Action remove
+    Write-UninstallLog "removed firewall rule Cornerstone Bridge TCP"
+} else {
+    Write-UninstallLog "open-bridge-firewall.ps1 not found; Bridge TCP firewall rule left in place"
+}
+
 if ($PreserveConfig -eq "1") {
     Write-UninstallLog "preserved config dir: $ConfigDir (json/queue not deleted by this script)"
 } else {
